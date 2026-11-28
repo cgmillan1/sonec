@@ -249,6 +249,7 @@ begin
   if coalesce(trim(who), '') = '' or (coalesce(trim(tel), '') = '' and coalesce(trim(mail), '') = '') then
     raise exception 'invalid';
   end if;
+  -- per sender caps: see supabase/migrations/abuse_limits.sql (replaces this function)
   if (select count(*) from leads where created_at > now() - interval '1 hour') >= 30 then
     raise exception 'too many requests';
   end if;
