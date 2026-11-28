@@ -205,3 +205,12 @@ form [aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(
 /* mobile: larger tap targets in the footer, frame the kitchen in the hero */
 .foot a{display:inline-block;padding:10px 0;min-height:44px}
 @media(max-width:700px){.hero img,.hero video{object-position:40% 55%}}
+
+/* glow: light border that turns around the main call to action (one per screen) */
+@property --ga{syntax:'<angle>';initial-value:0deg;inherits:false}
+.btn.glow{position:relative;isolation:isolate}
+.btn.glow::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--ga),transparent 62%,#ffe6d3 80%,var(--cul) 90%,transparent);animation:gspin 3.6s linear infinite}
+.btn.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:inherit}
+@keyframes gspin{to{--ga:360deg}}
+
+@media (prefers-reduced-motion:reduce){.btn.glow::before{animation:none}}

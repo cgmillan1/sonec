@@ -379,3 +379,18 @@ details.menu .pop a:hover,details.menu .pop button:hover{background:var(--soft)}
 .pcard{padding:16px}
 .pcard h3{font-size:20px}
 .pcard dl{font-size:14px;gap:4px 10px}
+
+/* copy button morph */
+button[data-copylink],button[data-copy]{transition:width .26s cubic-bezier(.2,.7,.1,1),background-color .2s,color .2s;white-space:nowrap;overflow:hidden}
+button.copied{background:#1f7a46!important;color:#fff!important;border-color:#1f7a46!important;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.copied .ck path{stroke-dasharray:24;stroke-dashoffset:24;animation:ckdraw .32s .05s ease-out forwards}
+@keyframes ckdraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){button[data-copylink],button[data-copy]{transition:none}button.copied .ck path{animation:none;stroke-dashoffset:0}}
+
+/* glow: light border that turns around the one action the client must take (pending change order) */
+@property --ga{syntax:'<angle>';initial-value:0deg;inherits:false}
+button.glow{position:relative;isolation:isolate}
+button.glow::before{content:"";position:absolute;inset:-2px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--ga),transparent 62%,#fff 80%,var(--cu) 90%,transparent);animation:gspin 3.6s linear infinite}
+button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:inherit}
+@keyframes gspin{to{--ga:360deg}}
+@media (prefers-reduced-motion:reduce){button.glow::before{animation:none}}
