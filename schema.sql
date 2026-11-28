@@ -386,13 +386,13 @@ $$;
 revoke all on function public.owns_project_folder(text) from public;
 grant execute on function public.owns_project_folder(text) to authenticated;
 
-insert into storage.buckets (id, name, public) values ('photos', 'photos', true)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('photos', 'photos', false, 52428800, array['image/*','video/*'])
   on conflict (id) do nothing;
-insert into storage.buckets (id, name, public) values ('receipts', 'receipts', false)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('receipts', 'receipts', false, 15728640, array['image/*','application/pdf'])
   on conflict (id) do nothing;
 -- docs: PDFs firmados. Igual que las fotos: nombres imposibles de adivinar, para
 -- que el cliente los descargue desde su enlace privado sin iniciar sesión.
-insert into storage.buckets (id, name, public) values ('docs', 'docs', true)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('docs', 'docs', false, 20971520, array['application/pdf'])
   on conflict (id) do nothing;
 
 drop policy if exists sonec_photos_write on storage.objects;
