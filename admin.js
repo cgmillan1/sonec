@@ -43,7 +43,7 @@ function login() {
   <p class="legal" style="margin-top:14px;font-size:13px;opacity:.75"><a href="${S.L === 'en' ? 'privacy.html' : 'privacidad.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Privacy' : 'Privacidad'}</a> · <a href="${S.L === 'en' ? 'terms.html' : 'terminos.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Terms' : 'Términos'}</a></p>
   <div style="margin-top:16px">${S.langSeg()}</div></form></div>`;
 }
-const offBar = () => offline ? `<div class="offbar" role="status">${t('offline').replace('{t}', new Date(offline).toLocaleString(S.L === 'en' ? 'en-US' : 'es-MX', { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}</div>` : '';
+const offBar = () => !offline && refreshing ? `<div class="offbar fresh" role="status">${t('refreshing')}</div>` : offline ? `<div class="offbar" role="status">${t('offline').replace('{t}', new Date(offline).toLocaleString(S.L === 'en' ? 'en-US' : 'es-MX', { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}</div>` : '';
 const topbar = () => offBar() + S.header(`<span id="savedot" class="savedot" aria-live="polite"></span><button class="ghost" data-logout style="min-height:40px;padding:6px 12px">${t('logout')}</button>`, `<span class="role">${esc(settings.contact_name || settings.company || t('contractor'))}</span>`);
 
 function home() {
@@ -347,16 +347,30 @@ function render() {
 /* sin señal: se abre con la última copia guardada en el teléfono */
 let offline = false;
 const CACHE_K = 'sonec-last-data';
+// the saved copy belongs to one user: another account on the same phone never sees it
+const myCache = uid => { let c = null; try { c = JSON.parse(localStorage.getItem(CACHE_K) || 'null'); } catch (_) {} return c && uid && c.uid === uid ? c : null; };
+let refreshing = false;
 async function loadAll() {
+  const s = await API.session().catch(() => null), uid = s && s.user ? s.user.id : null;
   try {
     [settings, B, leads] = await Promise.all([API.getSettings(), API.loadAll(), API.listLeads().catch(() => [])]);
     offline = false;
-    try { localStorage.setItem(CACHE_K, JSON.stringify({ at: Date.now(), settings, B, leads })); } catch (_) {}
+    try { localStorage.setItem(CACHE_K, JSON.stringify({ at: Date.now(), uid, settings, B, leads })); } catch (_) {}
   } catch (x) {
-    let c = null; try { c = JSON.parse(localStorage.getItem(CACHE_K) || 'null'); } catch (_) {}
+    const c = myCache(uid);
     if (!c || !(navigator.onLine === false || /fetch|network|load failed/i.test(x.message || ''))) throw x;
     ({ settings, B, leads } = c); offline = c.at;
   }
+}
+/* fast start: paint the saved copy at once, then bring the fresh data and repaint (never under someone typing) */
+async function freshInBackground() {
+  try { const id = cur && cur.project.id, tab = ctab; await loadAll(); ctab = tab; if (id) cur = B.find(b => b.project.id === id) || cur; if (view === 'project' && !cur) view = 'home'; } catch (_) {}
+  refreshing = false;
+  const busy = () => document.activeElement && document.activeElement.closest('input, textarea, select, [contenteditable="true"], dialog[open]');
+  const paint = () => { if (view === 'project' && cur) openProject(cur.project.id); else render(); };
+  if (!busy()) return paint();
+  const bar = document.querySelector('.offbar.fresh'); if (bar) bar.remove();
+  document.addEventListener('focusout', function again() { setTimeout(() => { if (busy()) return; document.removeEventListener('focusout', again); paint(); }, 50); });
 }
 addEventListener('online', async () => { if (!offline) return; try { await loadAll(); if (view === 'home' || view === 'biz') render(); else if (view === 'project' && cur) openProject(cur.project.id); S.toast(t('backOnline')); } catch (_) {} });
 /* notificaciones al celular */
@@ -483,7 +497,7 @@ app.addEventListener('click', async e => {
   if (guard) { b.dataset.busy = '1'; b.disabled = true; }
   try {
     if (d.lang) { S.setLang(d.lang); render(); }
-    else if ('logout' in d) { await API.signOut(); B = []; cur = null; view = 'login'; render(); }
+    else if ('logout' in d) { await API.signOut(); try { localStorage.removeItem(CACHE_K); } catch (_) {} B = []; cur = null; view = 'login'; render(); }
     else if ('hideinstall' in d) { try { localStorage.setItem('sonec-noinstall', '1'); } catch (_) {} render(); }
     else if (d.visit) { visitFor = d.visit; render(); $('#vf-at')?.focus(); }
     else if ('visitcancel' in d) { visitFor = null; render(); }
@@ -644,6 +658,13 @@ async function makeSample() {
   try {
     const s = await API.session();
     if (!s) { view = 'login'; return render(); }
+    const c = myCache(s.user && s.user.id);
+    if (c && navigator.onLine !== false) {
+      ({ settings, B, leads } = c); view = 'home'; refreshing = true;
+      const h0 = location.hash.slice(1); if (h0 && B.some(b => b.project.id === h0)) openProject(h0); else render();
+      checkPush();
+      return freshInBackground();
+    }
     await loadAll(); view = 'home';
     checkPush();
     const h = location.hash.slice(1); if (h && B.some(b => b.project.id === h)) return openProject(h);

@@ -432,6 +432,7 @@ button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-
 .taxsel{display:grid;gap:6px;font-weight:600;margin:12px 0;max-width:320px}
 .rcpick small{font-weight:400}
 .offbar{position:sticky;top:0;z-index:60;background:#6b4a12;color:#fff;padding:10px 16px;font-size:.9rem;text-align:center}
+.offbar.fresh{position:fixed;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(20,20,20,.78);border-radius:99px;padding:6px 14px;font-size:.8rem;pointer-events:none}
 .pushc{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:4px solid var(--accent,#c9682e)}
 .pushc>div:first-child{flex:1 1 240px}
 
