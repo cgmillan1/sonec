@@ -620,3 +620,12 @@ alter table public.leads add constraint leads_pipeline_check check (
   and char_length(coalesce(lost_reason, '')) <= 200
   and (quote_amount is null or (quote_amount >= 0 and quote_amount <= 10000000))
 );
+-- ---------- Versión 7: notificaciones al celular y resumen de los lunes ----------
+-- (aplicada en Supabase como v7_push_and_weekly)
+-- private_config: hook_secret (aleatorio) y llaves VAPID que crea la función notify; solo el servidor la lee.
+-- push_subscriptions: un renglón por teléfono, cada usuario ve y borra solo los suyos.
+-- send_push(): la usan los triggers leads_push, comments_push (mensajes del cliente),
+--   documents_push (firma del cliente) y change_orders_push (cambio aprobado o rechazado).
+-- push_public_key(): devuelve la llave pública VAPID a usuarios con sesión.
+-- settings.weekly_sent_at / weekly_email: la función weekly-summary manda máximo uno cada 6 días.
+-- pg_cron: sonec-weekly-a y -b los lunes 13:10 y 14:10 UTC (7:10 am en Utah, invierno y verano).

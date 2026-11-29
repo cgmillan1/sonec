@@ -31,7 +31,7 @@ document.addEventListener('click', e => { document.querySelectorAll('details.men
 const showInstall = () => { try { if (localStorage.getItem('sonec-noinstall')) return false; } catch (_) {} return /iPhone|iPad|iPod/.test(navigator.userAgent) && !(navigator.standalone || matchMedia('(display-mode: standalone)').matches); };
 const unseen = b => b.comments.filter(c => c.author === 'client' && !c.seen).length;
 const setDot = s => { const d = $('#savedot'); if (d) d.textContent = s; };
-const fail = e => { console.error(e); if (!/fetch|network/i.test(e.message || '') && API.logError) API.logError(e.message || e, e.stack || ''); S.toast(/fetch|network/i.test(e.message || '') ? t('saveFail') : t('error') + ': ' + (e.message || e)); };
+const fail = e => { console.error(e); if (!/fetch|network/i.test(e.message || '') && API.logError) API.logError(e.message || e, e.stack || ''); S.toast(navigator.onLine === false || offline ? t('offlineSave') : /fetch|network/i.test(e.message || '') ? t('saveFail') : t('error') + ': ' + (e.message || e)); };
 
 /* ---------- screens ---------- */
 function setup() { return `<div class="lock"><div class="box">${S.MARK('l')}<h1>${t('setupT')}</h1><p>${t('setupS')}</p></div></div>`; }
@@ -43,7 +43,8 @@ function login() {
   <p class="legal" style="margin-top:14px;font-size:13px;opacity:.75"><a href="${S.L === 'en' ? 'privacy.html' : 'privacidad.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Privacy' : 'Privacidad'}</a> · <a href="${S.L === 'en' ? 'terms.html' : 'terminos.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Terms' : 'Términos'}</a></p>
   <div style="margin-top:16px">${S.langSeg()}</div></form></div>`;
 }
-const topbar = () => S.header(`<span id="savedot" class="savedot" aria-live="polite"></span><button class="ghost" data-logout style="min-height:40px;padding:6px 12px">${t('logout')}</button>`, `<span class="role">${esc(settings.contact_name || settings.company || t('contractor'))}</span>`);
+const offBar = () => offline ? `<div class="offbar" role="status">${t('offline').replace('{t}', new Date(offline).toLocaleString(S.L === 'en' ? 'en-US' : 'es-MX', { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}</div>` : '';
+const topbar = () => offBar() + S.header(`<span id="savedot" class="savedot" aria-live="polite"></span><button class="ghost" data-logout style="min-height:40px;padding:6px 12px">${t('logout')}</button>`, `<span class="role">${esc(settings.contact_name || settings.company || t('contractor'))}</span>`);
 
 function home() {
   const shown = B.filter(b => pfilter === 'all' || stOf(b.project) === pfilter);
@@ -52,12 +53,13 @@ function home() {
   const today = S.today(), lim = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
   const up = B.flatMap(b => b.steps.filter(s => !s.done && s.due_date && s.due_date <= lim).map(s => ({ ...s, pt: b.project.title, late: s.due_date < today }))).sort((a, b) => a.due_date.localeCompare(b.due_date));
   return topbar() + `<main><div class="wrap">
-  <div class="secthead"><h1>${t('projects')}</h1>${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div>
+  <div class="secthead"><h1>${t('projects')}</h1><div class="acts" style="margin:0">${B.length ? `<button class="btn2" data-biz>${t('bizBtn')}</button>` : ''}${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div></div>
   ${creating ? newForm() : ''}
   ${B.length ? `<div class="filters" role="group" aria-label="${t('status')}">${['all', ...STATUSES].map(s => `<button data-pf="${s}" class="${pfilter === s ? 'on' : ''}" aria-pressed="${pfilter === s}">${s === 'all' ? t('all') : t('st_' + s)} <span class="cnt">${s === 'all' ? B.length : count(s)}</span></button>`).join('')}</div>` : ''}
   ${showInstall() ? `<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img src="icon-180.png" alt="" width="48" height="48" style="border-radius:11px"><div style="flex:1 1 220px"><b>${t('installT')}</b><p class="sub" style="margin:2px 0 0">${t('installS')}</p></div><button class="btn2" data-hideinstall>${t('hide')}</button></div>` : ''}
   ${B.length ? `<section class="card sum"><div class="sts">${stat(t('receivable'), sum('bal'))}${stat(t('profit'), sum('profit'), sum('profit') < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contracts'), sum('tot'))}${line(t('collected'), sum('paid'))}${line(t('spent'), sum('spent'))}</div>${(() => { const sh = cs.map(shareOf), tot = k => sh.reduce((x, y) => x + y[k], 0); return shareFold({ s: tot('s'), earned: tot('earned'), pending: tot('pending'), after: tot('after') }); })()}</section>` : ''}
   ${up.length ? `<div class="card week"><h2>${t('uiNeeds')}</h2><ul>${up.slice(0, 5).map(s => `<li><time style="${s.late ? 'color:#d0503a' : ''}">${new Date(s.due_date + 'T12:00').toLocaleDateString(S.L === 'en' ? 'en-US' : 'es-MX', { month: 'short', day: 'numeric' })}</time><div><b>${esc(s.title)}</b><small>${esc(s.pt)}</small></div></li>`).join('')}</ul></div>` : ''}
+  ${pushCard()}<button class="btn2" data-pwa-install hidden style="margin-bottom:12px">${t('installApp')}</button>
   ${leadsCard()}
   <div class="plist">${shown.length ? '' : (B.length ? `<p class="sub">${t('noneInStatus')}</p>` : '')}${shown.map((b, i) => { const c = cs[i], u = unseen(b); return `<button class="pcard" data-open="${b.project.id}">${u ? `<span class="badge" title="${t('unread')}">${u}</span>` : ''}
     <span class="who2">${esc(b.project.client_name || '·')}</span><h3>${esc(b.project.title || t('project'))}</h3><span class="pill st-${stOf(b.project)}">${t('st_' + stOf(b.project))}</span>
@@ -159,8 +161,24 @@ function buyForm() {
   <label class="wide">${t('desc')}<input id="xe-desc" type="text"></label><label>${t('amt')}<input id="xe-amt" type="number" step="any" inputmode="decimal"></label><label>${t('date')}<input id="xe-date" type="date" value="${S.today()}"></label>
   <label>${t('cat')}<select id="xe-cat">${budOpts().map(([v, l], i) => `<option value="${esc(v)}"${i === 1 ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label><label>${t('store')}<input id="xe-store" type="text"></label>
   <label class="wide">${t('linkMat')}<select id="xe-mat"><option value="">${t('noMat')}</option>${cur.materials.filter(m => !m.purchased).map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></label>
-  <label class="wide">${t('receipt')}<input id="xe-file" type="file" accept="image/*,application/pdf"></label>
+  <label class="wide rcpick">${t('receipt')}<input id="xe-file" type="file" accept="image/*,application/pdf"><small class="sub" id="xe-read" aria-live="polite">${t('rcHint')}</small></label>
   <button class="primary" type="submit">${t('register')}</button></form></div>`;
+}
+async function readReceipt(f) {
+  const out = $('#xe-read'); if (!f || !out) return;
+  if (!/^image\//.test(f.type)) { out.textContent = t('rcPdf'); return; }
+  if (!S.receipt) { out.textContent = ''; return; }
+  out.textContent = t('rcReading');
+  try {
+    const r = await S.receipt.read(f, st => { out.textContent = st === 'load' ? t('rcLoading') : t('rcReading'); });
+    if (!$('#xe-file') || $('#xe-file').files[0] !== f) return;
+    const fill = (id, v) => { const el = $(id); if (el && v && !el.value.trim()) el.value = v; };
+    fill('#xe-store', r.vendor); fill('#xe-desc', r.summary || r.vendor);
+    if (r.total && !(+$('#xe-amt').value)) $('#xe-amt').value = (+r.total).toFixed(2);
+    if (r.date && r.date <= S.today()) $('#xe-date').value = r.date;
+    const got = [r.vendor && t('store'), r.total && t('amt'), r.date && t('date')].filter(Boolean);
+    out.textContent = got.length ? t('rcDone').replace('{x}', got.join(', ').toLowerCase()) : t('rcNone');
+  } catch (er) { console.warn('receipt', er); out.textContent = t('rcNone'); }
 }
 function payForm() {
   return `<div class="card"><h2>${t('logPay')}</h2><form class="form" id="payf" style="margin-top:12px"><label>${t('amt')}<input id="xp-amt" type="number" step="any" inputmode="decimal"></label><label>${t('date')}<input id="xp-date" type="date" value="${S.today()}"></label><label>${t('note')}<input id="xp-note" type="text"></label><button class="primary" type="submit">${t('register')}</button></form></div>`;
@@ -317,7 +335,7 @@ function render() {
   const a = document.activeElement, ds = (a && a.dataset) || {};
   const key = ds.f ? `[data-t="${ds.t}"][data-id="${ds.id}"][data-f="${ds.f}"]` : ds.del ? `[data-del="${ds.del}"]` : (a && a.id ? '#' + a.id : null);
   const y = scrollY;
-  app.innerHTML = view === 'setup' ? setup() : view === 'login' ? login() : view === 'home' ? home() : view === 'project' ? project() : `<div class="center"><p>${t('loading')}</p></div>`;
+  app.innerHTML = view === 'setup' ? setup() : view === 'login' ? login() : view === 'home' ? home() : view === 'biz' ? topbar() + S.biz.view(B, leads, { stOf, isStale }) : view === 'project' ? project() : `<div class="center"><p>${t('loading')}</p></div>`;
   document.title = 'Sonec · ' + t('contractor');
   scrollTo(0, y);
   if (key) { const n = document.querySelector(key); if (n) n.focus({ preventScroll: true }); }
@@ -326,7 +344,31 @@ function render() {
 }
 
 /* ---------- data ---------- */
-async function loadAll() { [settings, B, leads] = await Promise.all([API.getSettings(), API.loadAll(), API.listLeads().catch(() => [])]); }
+/* sin señal: se abre con la última copia guardada en el teléfono */
+let offline = false;
+const CACHE_K = 'sonec-last-data';
+async function loadAll() {
+  try {
+    [settings, B, leads] = await Promise.all([API.getSettings(), API.loadAll(), API.listLeads().catch(() => [])]);
+    offline = false;
+    try { localStorage.setItem(CACHE_K, JSON.stringify({ at: Date.now(), settings, B, leads })); } catch (_) {}
+  } catch (x) {
+    let c = null; try { c = JSON.parse(localStorage.getItem(CACHE_K) || 'null'); } catch (_) {}
+    if (!c || !(navigator.onLine === false || /fetch|network|load failed/i.test(x.message || ''))) throw x;
+    ({ settings, B, leads } = c); offline = c.at;
+  }
+}
+addEventListener('online', async () => { if (!offline) return; try { await loadAll(); if (view === 'home' || view === 'biz') render(); else if (view === 'project' && cur) openProject(cur.project.id); S.toast(t('backOnline')); } catch (_) {} });
+/* notificaciones al celular */
+let pushSt = 'unknown';
+const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const pushHidden = () => { try { return !!localStorage.getItem('sonec-nopush'); } catch (_) { return false; } };
+async function checkPush() {
+  if (!pushOk()) { pushSt = 'unsupported'; return; }
+  try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription(); pushSt = sub ? 'on' : 'off'; if (sub && API.pushLang) API.pushLang(sub.endpoint, S.L).catch(() => {}); } catch (_) { pushSt = 'off'; }
+  if (view === 'home') render();
+}
+const pushCard = () => pushSt === 'off' && !pushHidden() && !offline ? `<div class="card pushc"><div><b>${t('pushT')}</b><p class="sub" style="margin:2px 0 0">${t('pushS')}</p></div><div class="acts" style="margin:0"><button class="primary" data-push>${t('pushOn')}</button><button class="btn2" data-nopush>${t('hide')}</button></div></div>` : '';
 function openProject(id) {
   cur = B.find(b => b.project.id === id); if (!cur) { view = 'home'; return render(); }
   view = 'project'; ctab = ctab || 'dash'; try { history.replaceState(null, '', '#' + id); } catch (_) {}
@@ -351,6 +393,8 @@ async function save(tb, id, f, v) {
 }
 
 app.addEventListener('change', async e => {
+  if (e.target.id === 'xe-file') return readReceipt(e.target.files[0]);
+  if (e.target.id === 'taxper') { S.biz.state.tax = e.target.value; render(); return; }
   const n = e.target, d = n.dataset;
   if (n.id === 'doclang') { docLang = n.value; return; }
   if (n.id === 'nuf') { pending = [...n.files]; const c = $('#nuc'); if (c) c.textContent = pending.length ? pending.length + ' ' + t('photosSel') : ''; return; }
@@ -458,6 +502,20 @@ app.addEventListener('click', async e => {
       if (l.message) { try { nb.comments.push(await API.insert('comments', { project_id: p.id, author: 'client', name: l.name, body: l.message, seen: true })); } catch (_) {} }
       B.unshift(nb); ctab = 'project'; openProject(p.id);
     }
+    else if ('push' in d) {
+      if (!window.PWAKit) { S.toast(t('pushNo')); return; }
+      let key = null; try { key = await API.pushKey(); } catch (_) {}
+      if (!key) { S.toast(t('pushNo')); return; }
+      const r = await PWAKit.subscribePush(key, sub => API.savePush(sub, S.L));
+      if (r.ok) { pushSt = 'on'; render(); S.toast(t('pushDone')); }
+      else if (r.reason === 'denied') S.toast(t('pushDenied'));
+      else if (r.reason !== 'ios-needs-home-screen') S.toast(t('pushNo'));
+    }
+    else if ('nopush' in d) { try { localStorage.setItem('sonec-nopush', '1'); } catch (_) {} render(); }
+    else if ('biz' in d) { view = 'biz'; render(); scrollTo(0, 0); }
+    else if ('bizback' in d || 'bizhome' in d) { view = 'home'; render(); if ('bizhome' in d) document.querySelector('.co.stale')?.scrollIntoView({ block: 'center' }); else scrollTo(0, 0); }
+    else if (d.bizper) { S.biz.state.per = d.bizper; render(); }
+    else if (d.tax) { const b = e.target.closest('button'); b.disabled = true; try { await S.biz.exportTax(d.tax, B, settings); } catch (x) { fail(x); } finally { b.disabled = false; } }
     else if (d.open) { const id = d.open; S.vt(() => { ctab = 'dash'; openProject(id); }, '.phead .titleinp', b.querySelector('h3')); }
     else if ('home' in d) { const back = cur && cur.project.id; S.vt(() => { view = 'home'; cur = null; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); scrollTo(0, 0); }, back ? `[data-open="${back}"] h3` : null, document.querySelector('.phead .titleinp')); }
     else if (d.ctab) { ctab = d.ctab; if (d.focus) setTimeout(() => { const f = document.querySelector(`[data-t="projects"][data-f="${d.focus}"]`); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } }, 30); if (ctab === 'messages' && unseen(cur)) { await API.markSeen(cur.project.id); cur.comments.forEach(c => c.seen = true); } S.vt(() => { render(); scrollTo(0, 0); }); }
@@ -587,10 +645,12 @@ async function makeSample() {
     const s = await API.session();
     if (!s) { view = 'login'; return render(); }
     await loadAll(); view = 'home';
+    checkPush();
     const h = location.hash.slice(1); if (h && B.some(b => b.project.id === h)) return openProject(h);
     render();
   } catch (x) { err = x.message; view = 'login'; render(); }
 })();
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && (view === 'home' || view === 'project' || view === 'biz') && B.some(b => b.project.id === h) && (!cur || cur.project.id !== h)) { ctab = 'dash'; openProject(h); } });
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible' || view !== 'home') return;
   try { await loadAll(); render(); } catch (_) {}

@@ -99,6 +99,9 @@
     async signUrl(bucket, path) { await signMany(bucket, [path]); return signedNow(bucket, path) || ''; },
     async receiptUrl(path) { return ok(await sb.storage.from('receipts').createSignedUrl(path, 600)).signedUrl; },
 
+    async pushKey() { return ok(await sb.rpc('push_public_key')); },
+    async savePush(sub, lang) { ok(await sb.from('push_subscriptions').upsert({ endpoint: sub.endpoint, p256dh: sub.keys.p256dh, auth: sub.keys.auth, lang: lang === 'en' ? 'en' : 'es', user_agent: navigator.userAgent.slice(0, 300) }, { onConflict: 'endpoint' })); },
+    async pushLang(endpoint, lang) { ok(await sb.from('push_subscriptions').update({ lang: lang === 'en' ? 'en' : 'es' }).eq('endpoint', endpoint)); },
     async listLeads() { return ok(await sb.from('leads').select('*').order('created_at', { ascending: false }).limit(200)); },
     async submitLead(f) { ok(await sb.rpc('submit_lead', { who: f.name, tel: f.phone, mail: f.email, town: f.city, svc: f.service, msg: f.message, lng: f.lang })); },
     /* client side: no login, only the private token */
