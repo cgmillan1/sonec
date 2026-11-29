@@ -394,3 +394,17 @@ button.glow::before{content:"";position:absolute;inset:-2px;border-radius:inheri
 button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:inherit}
 @keyframes gspin{to{--ga:360deg}}
 @media (prefers-reduced-motion:reduce){button.glow::before{animation:none}}
+
+/* View Transitions: quick crossfade between screens, project title travels from its card to the page */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:ease-out}
+::view-transition-group(hero-title){animation-duration:.34s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(hero-title),::view-transition-new(hero-title){height:100%;object-fit:none;object-position:left center}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* lead notes and quote */
+.co details.ledit{margin-top:10px}.co details.ledit summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.co .lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.co .lgrid .full{grid-column:1/-1}
+.co .lgrid label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
+.co .lgrid input,.co .lgrid textarea{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;font-size:16px;font-weight:400;color:inherit}
+@media(max-width:600px){.co .lgrid{grid-template-columns:1fr}}
+.pill.ls-quoted{background:#e3ecfb;color:#1f4f9c}

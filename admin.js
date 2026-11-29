@@ -123,22 +123,27 @@ function contactLead(l, text) {
   else if (l.email) location.href = `mailto:${l.email}?subject=${encodeURIComponent(settings.company || 'Grupo Sonec')}&body=${encodeURIComponent(text)}`;
 }
 function leadsCard() {
-  const open = leads.filter(l => l.status === 'new' || l.status === 'contacted');
+  const open = leads.filter(l => ['new', 'contacted', 'quoted'].includes(l.status));
   if (!open.length) return '';
+  const qOpen = open.filter(l => l.status === 'quoted').reduce((a, l) => a + (+l.quote_amount || 0), 0);
   const now = Date.now(), rank = l => l.visit_at && Date.parse(l.visit_at) > now - 864e5 ? 0 : isStale(l) ? 1 : 2;
   open.sort((x, y) => rank(x) - rank(y) || (rank(x) === 0 ? Date.parse(x.visit_at) - Date.parse(y.visit_at) : Date.parse(y.created_at) - Date.parse(x.created_at)));
-  return `<div class="card"><h2>${t('leads')} <span class="badge">${open.filter(l => l.status === 'new').length || ''}</span></h2><p class="sub">${t('leadsSub')}</p>
+  return `<div class="card"><h2>${t('leads')} <span class="badge">${open.filter(l => l.status === 'new').length || ''}</span></h2><p class="sub">${t('leadsSub')}${qOpen ? ` · <b>${t('lOpenQuoted')}: ${money(qOpen)}</b>` : ''}</p>
   ${open.map(l => { const tel = (l.phone || '').replace(/[^\d+]/g, ''), wa = tel.replace(/\D/g, ''), stale = isStale(l), up = l.visit_at && Date.parse(l.visit_at) > now - 864e5;
-    return `<div class="co${stale ? ' stale' : ''}"><div class="top2"><b>${esc(l.name)}</b><span class="pill ${l.status === 'new' ? 'pending' : 'paid'}">${t('lead_' + l.status)}</span></div>
+    return `<div class="co${stale ? ' stale' : ''}"><div class="top2"><b>${esc(l.name)}</b><span class="pill ${l.status === 'new' ? 'pending' : 'paid'} ls-${l.status}">${t('lead_' + l.status)}</span></div>
     <small class="sub">${fdate(l.created_at)}${l.service ? ' · ' + esc(leadSvc(l)) : ''}${l.city ? ' · ' + esc(l.city) : ''} · ${l.lang === 'en' ? 'English' : 'Español'}</small>
     ${up ? `<p class="visit"><b>${t('visitOn')}</b> ${esc(fdt(l.visit_at, S.L))}${l.visit_note ? ' · ' + esc(l.visit_note) : ''}</p>` : ''}
     ${stale ? `<p class="staleMsg">${t('staleMsg').replace('{d}', daysSince(l))}</p>` : ''}
     ${l.message ? `<p style="margin:6px 0 0;white-space:pre-wrap">${esc(l.message)}</p>` : ''}
+    <details class="ledit"${l.notes || l.status === 'quoted' ? ' open' : ''}><summary>${t(l.status === 'quoted' ? 'lQuoteNotes' : 'lNotes')}</summary><div class="lgrid">
+      ${l.status === 'quoted' ? `<label>${t('lQuote')}<input type="number" min="0" step="1" inputmode="decimal" data-t="leads" data-id="${l.id}" data-f="quote_amount" value="${l.quote_amount ?? ''}"></label>` : ''}
+      <label class="full">${t('lNotes')}<textarea rows="2" maxlength="4000" placeholder="${t('lNotesPh')}" data-t="leads" data-id="${l.id}" data-f="notes">${esc(l.notes || '')}</textarea></label>
+    </div></details>
     ${visitFor === l.id ? `<form id="visitf" class="visitf" data-id="${l.id}"><label>${t('visitWhen')}<input id="vf-at" type="datetime-local" required value="${localInput(l.visit_at)}"></label><label>${t('visitNote')} <small>(${t('optional')})</small><input id="vf-note" maxlength="200" value="${esc(l.visit_note || '')}" placeholder="${t('visitNotePh')}"></label><div class="acts"><button class="primary" type="submit">${t('visitSave')}</button><button class="btn2" type="button" data-visitcancel>${t('cancel')}</button>${l.visit_at ? `<button class="btn2" type="button" data-visitdel="${l.id}">${t('visitDel')}</button>` : ''}</div></form>` : ''}
     <div class="acts">${stale && (wa || l.email) ? `<button class="primary" data-follow="${l.id}">${t('followBtn')}</button>` : ''}${up ? `<a class="btn2" href="${esc(gcal(l))}" target="_blank" rel="noopener">${t('visitCal')}</a>${wa || l.email ? `<button class="btn2" data-visitmsg="${l.id}">${t('visitTell')}</button>` : ''}` : ''}
     ${menu(t('uiContact') + ' ▾', (l.phone ? `<a href="tel:${esc(tel)}">${t('call')} · ${esc(l.phone)}</a><a href="https://wa.me/${wa.length === 10 ? '1' + wa : wa}" target="_blank" rel="noopener">WhatsApp</a>` : '') + (l.email ? `<a href="mailto:${esc(l.email)}">${t('mail')} · ${esc(l.email)}</a>` : ''))}
     <button class="${stale ? 'btn2' : 'primary'}" data-leadp="${l.id}">${t('leadToProject')}</button>
-    ${menu('<span aria-hidden="true">⋯</span><span class="sr">' + t('uiMore') + '</span>', `<button data-visit="${l.id}">${up ? t('visitChange') : t('visitBtn')}</button>${l.status === 'new' ? `<button data-leadst="${l.id}:contacted">${t('lead_contacted')}</button>` : ''}<button data-leadst="${l.id}:archived">${t('archive')}</button>`, 'r')}</div></div>`; }).join('')}</div>`;
+    ${menu('<span aria-hidden="true">⋯</span><span class="sr">' + t('uiMore') + '</span>', `<button data-visit="${l.id}">${up ? t('visitChange') : t('visitBtn')}</button>${l.status === 'new' ? `<button data-leadst="${l.id}:contacted">${t('lead_contacted')}</button>` : ''}${l.status !== 'quoted' ? `<button data-leadst="${l.id}:quoted">${t('lMarkQuoted')}</button>` : ''}<button data-leadst="${l.id}:lost">${t('lMarkLost')}</button><button data-leadst="${l.id}:archived">${t('archive')}</button>`, 'r')}</div></div>`; }).join('')}</div>`;
 }
 function project() {
   const u = unseen(cur), p = cur.project;
@@ -327,7 +332,7 @@ function openProject(id) {
   view = 'project'; ctab = ctab || 'dash'; try { history.replaceState(null, '', '#' + id); } catch (_) {}
   render(); scrollTo(0, 0);
 }
-const rowOf = (tb, id) => tb === 'projects' ? cur.project : tb === 'settings' ? settings : cur[tb].find(r => r.id === id);
+const rowOf = (tb, id) => tb === 'leads' ? leads.find(r => r.id === id) : tb === 'projects' ? cur.project : tb === 'settings' ? settings : cur[tb].find(r => r.id === id);
 const DEF = {
   items: () => ({ kind: 'mat', description: '', qty: 1, price: 0 }), materials: () => ({ name: '', qty: 1, unit: '' }), steps: () => ({ title: '' }),
   milestones: () => ({ label: '', amount: 0 }), budget: () => ({ category: '', amount: 0 }), change_orders: () => ({ title: '', kind: 'mat', amount: 0, status: 'draft' })
@@ -351,7 +356,8 @@ app.addEventListener('change', async e => {
   if (n.id === 'nuf') { pending = [...n.files]; const c = $('#nuc'); if (c) c.textContent = pending.length ? pending.length + ' ' + t('photosSel') : ''; return; }
   if (!d.f) return;
   let v = n.type === 'checkbox' ? n.checked : n.value;
-  if (n.type === 'number') v = v === '' ? 0 : +v;
+  if (n.type === 'number') v = v === '' ? (d.f === 'quote_amount' ? null : 0) : +v;
+  if (d.t === 'leads' && d.f === 'quote_amount' && v != null) v = Math.max(0, v);
   if (n.type === 'date' && !v) v = null;
   if (d.f === 'budget_id' && !v) v = null;
   if (d.t === 'projects' && (d.f === 'client_phone' || d.f === 'client_phone2') && v) { if (!S.phoneOk(v)) { S.toast(t('errPhone')); n.setAttribute('aria-invalid', 'true'); return n.focus(); } v = S.fmtPhone(v); n.value = v; n.removeAttribute('aria-invalid'); }
@@ -443,7 +449,7 @@ app.addEventListener('click', async e => {
       const l = leads.find(x => x.id === d.follow); contactLead(l, leadText(l, 'follow'));
       Object.assign(l, await API.update('leads', l.id, { followed_up_at: new Date().toISOString(), status: l.status === 'new' ? 'contacted' : l.status })); render(); S.toast(t('followDone'));
     }
-    else if (d.leadst) { const [id, st] = d.leadst.split(':'); const l = leads.find(x => x.id === id); Object.assign(l, await API.update('leads', id, { status: st })); render(); }
+    else if (d.leadst) { const [id, st] = d.leadst.split(':'); const l = leads.find(x => x.id === id); const patch = { status: st }; if (st === 'quoted') patch.followed_up_at = new Date().toISOString(); Object.assign(l, await API.update('leads', id, patch)); render(); if (st === 'quoted') setTimeout(() => document.querySelector(`[data-id="${id}"][data-f="quote_amount"]`)?.focus(), 30); }
     else if (d.leadp) {
       const l = leads.find(x => x.id === d.leadp);
       const p = await API.insert('projects', { title: l.service || (S.L === 'es' ? 'Nuevo proyecto' : 'New project'), client_name: l.name, client_phone: S.fmtPhone(l.phone), client_email: (l.email || '').toLowerCase(), address: l.city, details: l.message || '', status: 'estimate_sent' });
@@ -452,9 +458,9 @@ app.addEventListener('click', async e => {
       if (l.message) { try { nb.comments.push(await API.insert('comments', { project_id: p.id, author: 'client', name: l.name, body: l.message, seen: true })); } catch (_) {} }
       B.unshift(nb); ctab = 'project'; openProject(p.id);
     }
-    else if (d.open) { ctab = 'dash'; openProject(d.open); }
-    else if ('home' in d) { view = 'home'; cur = null; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); scrollTo(0, 0); }
-    else if (d.ctab) { ctab = d.ctab; if (d.focus) setTimeout(() => { const f = document.querySelector(`[data-t="projects"][data-f="${d.focus}"]`); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } }, 30); if (ctab === 'messages' && unseen(cur)) { await API.markSeen(cur.project.id); cur.comments.forEach(c => c.seen = true); } render(); scrollTo(0, 0); }
+    else if (d.open) { const id = d.open; S.vt(() => { ctab = 'dash'; openProject(id); }, '.phead .titleinp', b.querySelector('h3')); }
+    else if ('home' in d) { const back = cur && cur.project.id; S.vt(() => { view = 'home'; cur = null; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); scrollTo(0, 0); }, back ? `[data-open="${back}"] h3` : null, document.querySelector('.phead .titleinp')); }
+    else if (d.ctab) { ctab = d.ctab; if (d.focus) setTimeout(() => { const f = document.querySelector(`[data-t="projects"][data-f="${d.focus}"]`); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } }, 30); if (ctab === 'messages' && unseen(cur)) { await API.markSeen(cur.project.id); cur.comments.forEach(c => c.seen = true); } S.vt(() => { render(); scrollTo(0, 0); }); }
     else if ('newp' in d) { creating = true; render(); $('#newpf')?.scrollIntoView({ block: 'start' }); $('#np-name')?.focus(); }
     else if ('cancelnew' in d) { creating = false; render(); }
     else if (d.pf) { pfilter = d.pf; render(); }
