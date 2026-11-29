@@ -51,7 +51,7 @@ function signForm(kind, id, isDoc) {
   <label>${t('signName')}<input id="sg-name" autocomplete="name" required maxlength="80" value="${esc(myName)}"></label>
   <label>${t('signHere')}<canvas id="sg-pad" aria-label="${t('signHere')}"></canvas></label>
   <div class="acts" style="margin:0"><button class="btn2" type="button" data-sigclear>${t('signClear')}</button></div>
-  <label class="chk"><input type="checkbox" id="sg-ok"> <span>${t('signConsent')}</span></label>
+  <label class="consent"><input type="checkbox" id="sg-ok"> <span>${t('signConsent')}</span></label>
   <div class="acts" style="margin:0"><button class="primary" type="submit">${kind === 'co' ? t('signApprove') : t('signBtn')}</button><button class="btn2" type="button" data-signcancel>${t('cancel')}</button></div></form>`;
 }
 const signedLine = x => x.signature ? `<small class="sub" style="display:block;margin-top:6px">${t('signedAt')} · ${esc(x.signed_by || x.decided_by || '')} · ${fdate(x.signed_at || x.decided_at)}</small><img class="sigimg" src="${x.signature}" alt="${t('signedAt')}">` : '';
