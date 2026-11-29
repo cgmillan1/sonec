@@ -29,7 +29,7 @@ Deno.serve(async (req) => {
     if (!to) continue;
     if (s.digest_sent_at && Date.now() - new Date(s.digest_sent_at).getTime() < 20 * 3600e3) { out.push("recent"); continue; }
     const { data: leads } = await db.from("leads").select("id, name, phone, email, city, service, message, lang, status, created_at, visit_at, visit_note, followed_up_at, reminded_at")
-      .eq("owner", s.owner).in("status", ["new", "contacted"]).gte("created_at", new Date(Date.now() - 45 * DAY).toISOString());
+      .eq("owner", s.owner).in("status", ["new", "contacted", "quoted"]).gte("created_at", new Date(Date.now() - 45 * DAY).toISOString());
     const now = Date.now(), today = dayKey(new Date());
     const visits = (leads || []).filter((l) => l.visit_at && dayKey(new Date(l.visit_at)) === today).sort((a, b) => Date.parse(a.visit_at) - Date.parse(b.visit_at));
     const stale = (leads || []).filter((l) => {

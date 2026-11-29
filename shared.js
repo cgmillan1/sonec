@@ -154,6 +154,21 @@ S.calc = function (b) {
   return r;
 };
 
+/* Smooth screen changes (crossfade) and one element that travels between screens (shared element).
+   Falls back to an instant change when the browser has no View Transitions or the user prefers less motion. */
+S.vt = function (fn, toSel, fromEl) {
+  const ok = document.startViewTransition && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!ok) return fn();
+  if (fromEl) fromEl.style.viewTransitionName = 'hero-title';
+  let to = null;
+  const tr = document.startViewTransition(() => {
+    if (fromEl) fromEl.style.viewTransitionName = '';
+    fn();
+    to = toSel ? document.querySelector(toSel) : null;
+    if (to) to.style.viewTransitionName = 'hero-title';
+  });
+  tr.finished.finally(() => { if (to) to.style.viewTransitionName = ''; });
+};
 S.toast = function (msg, undo) {
   document.querySelector('.toast')?.remove();
   const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status');
@@ -232,3 +247,5 @@ SONEC.sigPad = function (cv) {
     data() { const o = document.createElement('canvas'); o.width = 600; o.height = Math.round(600 * cv.height / cv.width); const c = o.getContext('2d'); c.drawImage(cv, 0, 0, o.width, o.height); return o.toDataURL('image/png'); }
   };
 };
+Object.assign(SONEC.T.es, { lead_quoted: 'Cotizado', lead_lost: 'Perdido', lMarkQuoted: 'Marcar como cotizado', lMarkLost: 'Se perdió', lOpenQuoted: 'Cotizado abierto', lQuote: 'Monto cotizado', lNotes: 'Notas', lQuoteNotes: 'Monto y notas', lNotesPh: 'Lo que hablaron, medidas, cuándo volver a llamar' });
+Object.assign(SONEC.T.en, { lead_quoted: 'Quoted', lead_lost: 'Lost', lMarkQuoted: 'Mark as quoted', lMarkLost: 'Lost it', lOpenQuoted: 'Open quotes', lQuote: 'Quoted amount', lNotes: 'Notes', lQuoteNotes: 'Amount and notes', lNotesPh: 'What you talked about, measurements, when to call back' });
