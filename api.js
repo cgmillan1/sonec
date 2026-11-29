@@ -69,8 +69,7 @@
 
     async getSettings() {
       const rows = ok(await sb.from('settings').select('*').limit(1));
-      if (rows[0]) return rows[0];
-      return ok(await sb.from('settings').insert({}).select().single());
+      return rows[0] || {};   // la fila la crea el dueno una sola vez; nadie mas puede crear otra
     },
     async saveSettings(patch) { return ok(await sb.from('settings').update(patch).not('owner', 'is', null).select().single()); },
 
