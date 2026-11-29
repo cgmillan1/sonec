@@ -67,6 +67,7 @@ function home() {
     <dl><dt>${t('contract')}</dt><dd>${m0(c.tot)}</dd><dt>${t('receivable')}</dt><dd>${m0(c.bal)}</dd><dt>${t('profit')}</dt><dd style="color:${c.profit < 0 ? '#b23a26' : 'var(--ok)'}">${m0(c.profit)}</dd><dt>${t('share')} ${pct()}%</dt><dd>${m0(shareOf(c).s)}</dd></dl></button>`; }).join('')}</div>
   ${B.length ? '' : `<div class="card" style="text-align:center"><p class="sub">${t('none')}</p><button class="btn2" data-sample>${t('sampleProject')}</button></div>`}
   <details class="card fold ed"${fo('settings')}><summary><h2>${t('uiCompanyData')}</h2></summary><div class="grid2" style="margin-top:12px"><label>${t('company')}${fld('settings', settings, 'company')}</label><label>${t('cname')}${fld('settings', settings, 'contact_name')}</label><label>${t('phone')}${fld('settings', settings, 'phone', 'tel')}</label><label>${t('email')}${fld('settings', settings, 'email', 'email')}</label><label>${t('sharePct')}${fld('settings', { ...settings, share_pct: pct() }, 'share_pct', 'number')}</label></div><p class="hint">${t('shareHint')}</p></details>
+  <div class="card"><h2>${t('privT')}</h2><label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="usageon" ${window.Insights && window.Insights.isOff && window.Insights.isOff() ? '' : 'checked'}><span>${t('privUsage')}<br><small class="sub">${t('privUsageS')}</small></span></label></div>
   ${B.length ? `<p style="text-align:center"><button class="btn2" data-sample>${t('sampleProject')}</button></p>` : ''}
   </div></main>`;
 }
@@ -409,6 +410,7 @@ async function save(tb, id, f, v) {
 app.addEventListener('change', async e => {
   if (e.target.id === 'xe-file') return readReceipt(e.target.files[0]);
   if (e.target.id === 'taxper') { S.biz.state.tax = e.target.value; render(); return; }
+  if (e.target.id === 'usageon') { window.Insights && window.Insights.setOff && window.Insights.setOff(!e.target.checked); S.toast(t('saved') + ' ✓'); return; }
   const n = e.target, d = n.dataset;
   if (n.id === 'doclang') { docLang = n.value; return; }
   if (n.id === 'nuf') { pending = [...n.files]; const c = $('#nuc'); if (c) c.textContent = pending.length ? pending.length + ' ' + t('photosSel') : ''; return; }
