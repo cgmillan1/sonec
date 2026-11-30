@@ -438,3 +438,14 @@ button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-
 
 [hidden]{display:none!important}
 .signf .consent{width:100%;justify-self:stretch;box-sizing:border-box}.signf .consent span{flex:1 1 auto;min-width:0}
+
+/* skeleton loading */
+.skel-wrap{padding-top:24px}
+.skel,.skel-line{background:var(--line);border-radius:12px;position:relative;overflow:hidden}
+.skel-title{height:30px;width:55%;margin:0 0 18px}
+.skel-card{height:auto;padding:18px;margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.skel-line{height:14px;margin:10px 0;border-radius:7px}
+.skel-line.w40{width:40%}.skel-line.w60{width:60%}.skel-line.w90{width:90%}
+@media(prefers-reduced-motion:no-preference){.skel-title::after,.skel-line::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08)),transparent);animation:skel 1.3s ease-in-out infinite}}
+@keyframes skel{to{transform:translateX(100%)}}
+.ph{background:var(--line)}

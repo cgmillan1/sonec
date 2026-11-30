@@ -102,7 +102,7 @@
     document.querySelectorAll('[data-i18n-alt]').forEach(n => { n.alt = t(n.dataset.i18nAlt); });
     document.querySelectorAll('[data-i18n-aria]').forEach(n => { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === L)));
-    document.querySelectorAll('[data-shot]').forEach(i => { i.src = `img/app-${i.dataset.shot}-${L}.jpg`; });
+    document.querySelectorAll('[data-shot]').forEach(i => { i.src = `img/app-${i.dataset.shot}-${L}.webp`; });
     document.title = t('title');
   }
   document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
@@ -117,7 +117,7 @@
     const num = document.getElementById('tlnum'), txt = document.getElementById('tltxt'), strip = document.querySelector('.strip'), list = strip.querySelector('ol');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     /* the deck is written in the page (works without JavaScript); the bathrooms are added here */
-    const deck = [...list.querySelectorAll('button')].map(b => { const im = b.querySelector('img'); return { img: im.getAttribute('src').replace('-sm.jpg', ''), w: +im.width || 800, h: +im.height || 600, k: b.querySelector('span').dataset.i18n }; });
+    const deck = [...list.querySelectorAll('button')].map(b => { const im = b.querySelector('img'); return { img: im.getAttribute('src').replace('-sm.webp', ''), w: +im.width || 800, h: +im.height || 600, k: b.querySelector('span').dataset.i18n }; });
     const tall = (keys, files) => files.map((f, n) => ({ img: 'img/' + f, w: 600, h: 800, k: keys + (n + 1) }));
     const wide = (keys, files) => files.map((f, n) => ({ img: 'img/' + f, w: 800, h: 600, k: keys + (n + 1) }));
     const P = {
@@ -140,10 +140,10 @@
       const p = P[id]; cur = id;
       frame.querySelectorAll(':scope > img').forEach(x => x.remove());
       const cap = frame.firstElementChild;
-      p.steps.forEach((s, n) => { const im = document.createElement('img'); im.src = s.img + '-sm.jpg'; im.srcset = `${s.img}-sm.jpg ${s.w}w, ${s.img}.jpg ${s.w * 2}w`; im.sizes = p.tall ? '(max-width:700px) 100vw, 600px' : '(max-width:1120px) 100vw, 1060px'; im.alt = ''; im.width = s.w; im.height = s.h; if (n > 1) im.loading = 'lazy'; frame.insertBefore(im, cap); });
+      p.steps.forEach((s, n) => { const im = document.createElement('img'); im.src = s.img + '-sm.webp'; im.srcset = `${s.img}-sm.webp ${s.w}w, ${s.img}.webp ${s.w * 2}w`; im.sizes = p.tall ? '(max-width:700px) 100vw, 600px' : '(max-width:1120px) 100vw, 1060px'; im.alt = ''; im.width = s.w; im.height = s.h; if (n > 1) im.loading = 'lazy'; frame.insertBefore(im, cap); });
       frame.classList.toggle('tall', p.tall);
       barsBox.innerHTML = p.steps.map(() => '<i></i>').join('');
-      list.innerHTML = p.steps.map((s, n) => `<li><button type="button" data-step="${n}" aria-label="${n + 1}"><img src="${s.img}-sm.jpg" alt="" loading="lazy" width="${s.w}" height="${s.h}"><b>${n + 1}</b><span data-i18n="${s.k}">${t(s.k)}</span></button></li>`).join('');
+      list.innerHTML = p.steps.map((s, n) => `<li><button type="button" data-step="${n}" aria-label="${n + 1}"><img src="${s.img}-sm.webp" alt="" loading="lazy" width="${s.w}" height="${s.h}"><b>${n + 1}</b><span data-i18n="${s.k}">${t(s.k)}</span></button></li>`).join('');
       frames = [...frame.querySelectorAll(':scope > img')]; bars = [...barsBox.children]; chips = [...list.querySelectorAll('[data-step]')];
       range.max = frames.length; desc.dataset.i18n = p.d; desc.textContent = t(p.d);
       document.querySelectorAll('[data-proj]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.proj === id)));

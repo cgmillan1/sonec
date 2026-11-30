@@ -336,7 +336,7 @@ function render() {
   const a = document.activeElement, ds = (a && a.dataset) || {};
   const key = ds.f ? `[data-t="${ds.t}"][data-id="${ds.id}"][data-f="${ds.f}"]` : ds.del ? `[data-del="${ds.del}"]` : (a && a.id ? '#' + a.id : null);
   const y = scrollY;
-  app.innerHTML = view === 'setup' ? setup() : view === 'login' ? login() : view === 'home' ? home() : view === 'biz' ? topbar() + S.biz.view(B, leads, { stOf, isStale }) : view === 'project' ? project() : `<div class="center"><p>${t('loading')}</p></div>`;
+  app.innerHTML = view === 'setup' ? setup() : view === 'login' ? login() : view === 'home' ? home() : view === 'biz' ? topbar() + S.biz.view(B, leads, { stOf, isStale }) : view === 'project' ? project() : S.skeleton(4);
   document.title = 'Sonec · ' + t('contractor');
   scrollTo(0, y);
   if (key) { const n = document.querySelector(key); if (n) n.focus({ preventScroll: true }); }

@@ -194,6 +194,8 @@ S.compress = function (file, max = 1600, q = .82) {
   });
 };
 
+/* skeleton shown while data loads: grey blocks with a soft shimmer, text kept for screen readers */
+S.skeleton = (rows = 3) => `<div class="wrap skel-wrap" aria-busy="true"><span class="sr" role="status">${t('loading')}</span><div class="skel skel-title"></div>${Array.from({ length: rows }, () => '<div class="skel skel-card"><div class="skel-line w60"></div><div class="skel-line w90"></div><div class="skel-line w40"></div></div>').join('')}</div>`;
 S.photos = (paths) => paths && paths.length ? `<div class="photos">${paths.map(p => { const u = API.photoUrl(p); return `<button class="ph" data-photo="${S.esc(u)}" aria-label="${t('open')}"><img src="${S.esc(u)}" alt="" loading="lazy"></button>`; }).join('')}</div>` : '';
 S.lightbox = function (url) {
   const d = document.createElement('div'); d.className = 'lb'; d.setAttribute('role', 'dialog');
