@@ -83,7 +83,7 @@ function messages() {
 function render() {
   document.title = 'Sonec · ' + (b ? b.project.title : (S.L === 'es' ? 'Mi Proyecto' : 'My Project'));
   const y = scrollY;
-  app.innerHTML = state === 'ok' ? page() : state === 'nolink' ? message(t('noLink')) : state === 'missing' ? message(t('notFound')) : state === 'error' ? message(t('error'), true) : message(t('loading'));
+  app.innerHTML = state === 'ok' ? page() : state === 'nolink' ? message(t('noLink')) : state === 'missing' ? message(t('notFound')) : state === 'error' ? message(t('error'), true) : shell(S.skeleton(3));
   scrollTo(0, y); const cv = $('#sg-pad'); pad = cv ? S.sigPad(cv) : null; const ch = $('#chat'); if (ch) ch.scrollTop = ch.scrollHeight;
 }
 async function load() {

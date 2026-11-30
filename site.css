@@ -214,3 +214,7 @@ form [aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(
 @keyframes gspin{to{--ga:360deg}}
 
 @media (prefers-reduced-motion:reduce){.btn.glow::before{animation:none}}
+
+/* skeleton while photos load: the shimmer sits behind the photo and is hidden once it paints */
+@media(prefers-reduced-motion:no-preference){.strip img,.tlframe,img[data-shot]{background-image:linear-gradient(90deg,transparent 0,rgba(255,255,255,.07) 50%,transparent 100%);background-size:200% 100%;background-repeat:no-repeat;animation:skelbg 1.4s linear infinite}}
+@keyframes skelbg{from{background-position:150% 0}to{background-position:-50% 0}}
