@@ -449,3 +449,67 @@ button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-
 @media(prefers-reduced-motion:no-preference){.skel-title::after,.skel-line::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08)),transparent);animation:skel 1.3s ease-in-out infinite}}
 @keyframes skel{to{transform:translateX(100%)}}
 .ph{background:var(--line)}
+/* v17 app navigation: bottom bar on phones, side rail on wide screens */
+.appnav{position:fixed;z-index:40;display:flex;background:light-dark(rgba(255,255,255,.94),rgba(24,24,27,.94));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.appnav button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:none;border:0;color:var(--mute);font:600 12px/1.1 Barlow,system-ui,sans-serif;cursor:pointer;padding:8px 4px;min-height:58px;transition:color .2s}
+.appnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.appnav button.on{color:var(--cu2)}
+.appnav button.on svg{transform:translateY(-1px) scale(1.08);stroke-width:2.1}
+.appnav button::before{content:"";position:absolute;inset:6px 18%;border-radius:12px;background:var(--soft);opacity:0;transform:scale(.8);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.appnav button.on::before{opacity:1;transform:none}
+.appnav button:focus-visible{outline:2px solid var(--cu);outline-offset:-4px;border-radius:12px}
+.nbadge{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#b8412d;color:#fff;font-size:11px;line-height:18px;text-align:center}
+@media(max-width:999px){
+  .appnav{left:0;right:0;bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  main.withnav{padding-bottom:30px}
+  body:has(.appnav){padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1000px){
+  .appnav{top:64px;bottom:0;left:0;width:96px;flex-direction:column;justify-content:flex-start;gap:6px;padding:18px 8px;border-right:1px solid var(--line)}
+  .appnav button{flex:none;min-height:66px;font-size:12.5px}
+  .appnav button::before{inset:4px 6px}
+  main.withnav,body:has(.appnav) .ci-fb-btn{margin-left:96px!important}
+  body:has(.appnav) header.top{padding-left:96px}
+  body:has(.appnav) .wrap{max-width:1180px}
+}
+/* home: one lead banner instead of the whole lead list */
+.leadban{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cu);border-radius:14px;padding:14px 16px;margin:0 0 16px;cursor:pointer;color:inherit;font:inherit;transition:transform .15s,border-color .2s}
+.leadban:hover{border-color:var(--cu)}.leadban:active{transform:scale(.99)}
+.leadban.hot{border-left-color:#b8412d}
+.leadban b{display:block;font-size:16px}.leadban small{color:var(--mute);font-size:14px}
+.leadban > span:nth-child(2){flex:1}
+.lb-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--cu2)}
+.lb-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lb-go{font-size:26px;color:var(--mute);line-height:1}
+/* project cards: three numbers in a row, quieter */
+.pc-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pc-nums small{display:block;color:var(--mute);font-size:12px;line-height:1.2}
+.pc-nums b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcard{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s}
+@media(hover:hover){.pcard:hover{transform:translateY(-2px);box-shadow:0 10px 26px -14px rgba(0,0,0,.35)}}
+.pcard:active{transform:scale(.985)}
+.pcard .bar i{transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.filters{margin-top:6px}
+.card.empty{text-align:center;padding:34px 20px}
+.eico{width:44px;height:44px;fill:none;stroke:var(--cu2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+/* settings */
+.ed .toggle-row,.toggle-row{display:flex;color:var(--ink);font-weight:500;font-size:15px;gap:12px;align-items:flex-start;margin-top:10px;cursor:pointer}
+.toggle-row input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--cuf)}
+.toggle-row small{display:block;margin-top:2px}
+.okline{color:var(--ok);font-weight:600;margin:8px 0 0}
+.inst{display:flex;gap:12px;align-items:center;margin-top:14px}.inst img{border-radius:11px}
+.legal-links{margin:14px 0 0;font-size:14px}
+/* desktop home: summary next to upcoming */
+@media(min-width:1000px){
+  main.withnav .wrap > .sum + .week{margin-top:0}
+  .homegrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+  .homegrid > .card{margin:0 0 16px}
+}
+/* entrance for cards when a screen changes */
+@media(prefers-reduced-motion:no-preference){
+  main.enter .wrap > *{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+  main.enter .wrap > *:nth-child(2){animation-delay:.03s}main.enter .wrap > *:nth-child(3){animation-delay:.06s}main.enter .wrap > *:nth-child(4){animation-delay:.09s}main.enter .wrap > *:nth-child(n+5){animation-delay:.12s}
+  main.enter .plist > .pcard{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+  main.enter .plist > .pcard:nth-child(2){animation-delay:.04s}main.enter .plist > .pcard:nth-child(3){animation-delay:.08s}main.enter .plist > .pcard:nth-child(n+4){animation-delay:.12s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}

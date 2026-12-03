@@ -70,7 +70,7 @@
 
     const P = [['month', t('bizThisMonth')], ['last', t('bizLastMonth')], ['year', t('bizThisYear')], ['all', t('bizAll')]];
     return `<main><div class="wrap biz">
-    <div class="secthead"><button class="btn2" data-bizback>‹ ${t('projects')}</button><h1>${t('bizT')}</h1></div>
+    <div class="secthead"><h1>${t('bizT')}</h1></div>
     <div class="filters" role="group" aria-label="${t('bizPeriod')}">${P.map(([k, l]) => `<button data-bizper="${k}" class="${BIZ.per === k ? 'on' : ''}" aria-pressed="${BIZ.per === k}">${l}</button>`).join('')}</div>
     <section class="card kpis">
       <div class="kpi"><small>${t('collected')}</small><b>${m0(col)}</b></div>
