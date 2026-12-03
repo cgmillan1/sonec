@@ -44,32 +44,60 @@ function login() {
   <div style="margin-top:16px">${S.langSeg()}</div></form></div>`;
 }
 const offBar = () => !offline && refreshing ? `<div class="offbar fresh" role="status">${t('refreshing')}</div>` : offline ? `<div class="offbar" role="status">${t('offline').replace('{t}', new Date(offline).toLocaleString(S.L === 'en' ? 'en-US' : 'es-MX', { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}</div>` : '';
-const topbar = () => offBar() + S.header(`<span id="savedot" class="savedot" aria-live="polite"></span><button class="ghost" data-logout style="min-height:40px;padding:6px 12px">${t('logout')}</button>`, `<span class="role">${esc(settings.contact_name || settings.company || t('contractor'))}</span>`);
+const topbar = () => offBar() + S.header(`<span id="savedot" class="savedot" aria-live="polite"></span>`, `<span class="role">${esc(settings.contact_name || settings.company || t('contractor'))}</span>`);
 
+const ICO = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  leads: '<path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+  biz: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+};
+const openLeads = () => leads.filter(l => ['new', 'contacted', 'quoted'].includes(l.status));
+function appnav() {
+  const nl = openLeads(), hot = nl.filter(l => l.status === 'new' || isStale(l)).length, on = view === 'project' ? 'home' : view;
+  const it = (k, label, badge) => `<button data-nav="${k}" class="${on === k ? 'on' : ''}"${on === k ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg><span>${label}</span>${badge ? `<b class="nbadge" aria-label="${badge}">${badge}</b>` : ''}</button>`;
+  return `<nav class="appnav" aria-label="${t('navMain')}">${it('home', t('projects'))}${it('leads', t('navLeads'), hot)}${it('biz', t('bizBtn'))}${it('settings', t('navSettings'))}</nav>`;
+}
 function home() {
   const shown = B.filter(b => pfilter === 'all' || stOf(b.project) === pfilter);
   const cs = shown.map(b => S.calc(b)), sum = k => cs.reduce((a, c) => a + (c[k] || 0), 0);
   const count = s => B.filter(b => stOf(b.project) === s).length;
   const today = S.today(), lim = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
   const up = B.flatMap(b => b.steps.filter(s => !s.done && s.due_date && s.due_date <= lim).map(s => ({ ...s, pt: b.project.title, late: s.due_date < today }))).sort((a, b) => a.due_date.localeCompare(b.due_date));
-  return topbar() + `<main><div class="wrap">
-  <div class="secthead"><h1>${t('projects')}</h1><div class="acts" style="margin:0">${B.length ? `<button class="btn2" data-biz>${t('bizBtn')}</button>` : ''}${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div></div>
+  const nl = openLeads(), nNew = nl.filter(l => l.status === 'new').length, nStale = nl.filter(isStale).length;
+  const nVis = nl.filter(l => l.visit_at && Date.parse(l.visit_at) > Date.now() && Date.parse(l.visit_at) < Date.now() + 7 * 864e5).length;
+  const leadBits = [nNew && t('hNew').replace('{x}', nNew), nStale && t('hStale').replace('{x}', nStale), nVis && t('hVisits').replace('{x}', nVis)].filter(Boolean);
+  return topbar() + `<main class="withnav"><div class="wrap">
+  <div class="secthead"><h1>${t('projects')}</h1>${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div>
   ${creating ? newForm() : ''}
+  ${leadBits.length ? `<button class="leadban${nStale ? ' hot' : ''}" data-nav="leads"><span class="lb-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO.leads}</svg></span><span><b>${t('hLeadsT')}</b><small>${leadBits.join(' · ')}</small></span><span aria-hidden="true" class="lb-go">›</span></button>` : ''}
+  <div class="homegrid">${B.length ? `<section class="card sum"><div class="sts">${stat(t('receivable'), sum('bal'))}${stat(t('profit'), sum('profit'), sum('profit') < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contracts'), sum('tot'))}${line(t('collected'), sum('paid'))}${line(t('spent'), sum('spent'))}</div>${(() => { const sh = cs.map(shareOf), tot = k => sh.reduce((x, y) => x + y[k], 0); return shareFold({ s: tot('s'), earned: tot('earned'), pending: tot('pending'), after: tot('after') }); })()}</section>` : ''}
+  ${up.length ? `<div class="card week"><h2>${t('uiNeeds')}</h2><ul>${up.slice(0, 5).map(s => `<li><time style="${s.late ? 'color:#d0503a' : ''}">${new Date(s.due_date + 'T12:00').toLocaleDateString(S.L === 'en' ? 'en-US' : 'es-MX', { month: 'short', day: 'numeric' })}</time><div><b>${esc(s.title)}</b><small>${esc(s.pt)}</small></div></li>`).join('')}</ul></div>` : ''}</div>
   ${B.length ? `<div class="filters" role="group" aria-label="${t('status')}">${['all', ...STATUSES].map(s => `<button data-pf="${s}" class="${pfilter === s ? 'on' : ''}" aria-pressed="${pfilter === s}">${s === 'all' ? t('all') : t('st_' + s)} <span class="cnt">${s === 'all' ? B.length : count(s)}</span></button>`).join('')}</div>` : ''}
-  ${showInstall() ? `<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img src="icon-180.png" alt="" width="48" height="48" style="border-radius:11px"><div style="flex:1 1 220px"><b>${t('installT')}</b><p class="sub" style="margin:2px 0 0">${t('installS')}</p></div><button class="btn2" data-hideinstall>${t('hide')}</button></div>` : ''}
-  ${B.length ? `<section class="card sum"><div class="sts">${stat(t('receivable'), sum('bal'))}${stat(t('profit'), sum('profit'), sum('profit') < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contracts'), sum('tot'))}${line(t('collected'), sum('paid'))}${line(t('spent'), sum('spent'))}</div>${(() => { const sh = cs.map(shareOf), tot = k => sh.reduce((x, y) => x + y[k], 0); return shareFold({ s: tot('s'), earned: tot('earned'), pending: tot('pending'), after: tot('after') }); })()}</section>` : ''}
-  ${up.length ? `<div class="card week"><h2>${t('uiNeeds')}</h2><ul>${up.slice(0, 5).map(s => `<li><time style="${s.late ? 'color:#d0503a' : ''}">${new Date(s.due_date + 'T12:00').toLocaleDateString(S.L === 'en' ? 'en-US' : 'es-MX', { month: 'short', day: 'numeric' })}</time><div><b>${esc(s.title)}</b><small>${esc(s.pt)}</small></div></li>`).join('')}</ul></div>` : ''}
-  ${pushCard()}<button class="btn2" data-pwa-install hidden style="margin-bottom:12px">${t('installApp')}</button>
-  ${leadsCard()}
   <div class="plist">${shown.length ? '' : (B.length ? `<p class="sub">${t('noneInStatus')}</p>` : '')}${shown.map((b, i) => { const c = cs[i], u = unseen(b); return `<button class="pcard" data-open="${b.project.id}">${u ? `<span class="badge" title="${t('unread')}">${u}</span>` : ''}
     <span class="who2">${esc(b.project.client_name || '·')}</span><h3>${esc(b.project.title || t('project'))}</h3><span class="pill st-${stOf(b.project)}">${t('st_' + stOf(b.project))}</span>
     <div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.pct}% ${t('done')}</small>
-    <dl><dt>${t('contract')}</dt><dd>${m0(c.tot)}</dd><dt>${t('receivable')}</dt><dd>${m0(c.bal)}</dd><dt>${t('profit')}</dt><dd style="color:${c.profit < 0 ? '#b23a26' : 'var(--ok)'}">${m0(c.profit)}</dd><dt>${t('share')} ${pct()}%</dt><dd>${m0(shareOf(c).s)}</dd></dl></button>`; }).join('')}</div>
-  ${B.length ? '' : `<div class="card" style="text-align:center"><p class="sub">${t('none')}</p><button class="btn2" data-sample>${t('sampleProject')}</button></div>`}
-  <details class="card fold ed"${fo('settings')}><summary><h2>${t('uiCompanyData')}</h2></summary><div class="grid2" style="margin-top:12px"><label>${t('company')}${fld('settings', settings, 'company')}</label><label>${t('cname')}${fld('settings', settings, 'contact_name')}</label><label>${t('phone')}${fld('settings', settings, 'phone', 'tel')}</label><label>${t('email')}${fld('settings', settings, 'email', 'email')}</label><label>${t('sharePct')}${fld('settings', { ...settings, share_pct: pct() }, 'share_pct', 'number')}</label></div><p class="hint">${t('shareHint')}</p></details>
-  <div class="card"><h2>${t('privT')}</h2><label class="chk" style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="usageon" ${window.Insights && window.Insights.isOff && window.Insights.isOff() ? '' : 'checked'}><span>${t('privUsage')}<br><small class="sub">${t('privUsageS')}</small></span></label></div>
-  ${B.length ? `<p style="text-align:center"><button class="btn2" data-sample>${t('sampleProject')}</button></p>` : ''}
-  </div></main>`;
+    <div class="pc-nums"><div><small>${t('receivable')}</small><b>${m0(c.bal)}</b></div><div><small>${t('profit')}</small><b style="color:${c.profit < 0 ? '#b23a26' : 'var(--ok)'}">${m0(c.profit)}</b></div><div><small>${t('contract')}</small><b>${m0(c.tot)}</b></div></div></button>`; }).join('')}</div>
+  ${B.length ? '' : `<div class="card empty"><p class="sub">${t('none')}</p><button class="btn2" data-sample>${t('sampleProject')}</button></div>`}
+  </div></main>` + appnav();
+}
+function leadsView() {
+  const all = openLeads();
+  return topbar() + `<main class="withnav"><div class="wrap"><div class="secthead"><h1>${t('navLeadsT')}</h1></div>
+  ${all.length ? leadsCard() : `<div class="card empty"><svg viewBox="0 0 24 24" class="eico" aria-hidden="true">${ICO.leads}</svg><p><b>${t('noLeadsT')}</b></p><p class="sub">${t('noLeadsS')}</p></div>`}
+  </div></main>` + appnav();
+}
+function settingsView() {
+  return topbar() + `<main class="withnav ed"><div class="wrap"><div class="secthead"><h1>${t('navSettings')}</h1></div>
+  <section class="card"><h2>${t('uiCompanyData')}</h2><div class="grid2" style="margin-top:12px"><label>${t('company')}${fld('settings', settings, 'company')}</label><label>${t('cname')}${fld('settings', settings, 'contact_name')}</label><label>${t('phone')}${fld('settings', settings, 'phone', 'tel')}</label><label>${t('email')}${fld('settings', settings, 'email', 'email')}</label><label>${t('sharePct')}${fld('settings', { ...settings, share_pct: pct() }, 'share_pct', 'number')}</label></div><p class="hint">${t('shareHint')}</p></section>
+  <section class="card"><h2>${t('setPhone')}</h2>
+    ${pushSt === 'on' ? `<p class="okline">✓ ${t('pushIsOn')}</p>` : pushSt === 'unsupported' ? `<p class="sub">${t('pushNo')}</p>` : `<p class="sub">${t('pushS')}</p><div class="acts"><button class="primary" data-push>${t('pushOn')}</button></div>`}
+    ${showInstall() ? `<div class="inst"><img src="icon-180.png" alt="" width="44" height="44"><div><b>${t('installT')}</b><p class="sub" style="margin:2px 0 0">${t('installS')}</p></div></div>` : ''}
+    <button class="btn2" data-pwa-install hidden>${t('installApp')}</button></section>
+  <section class="card"><h2>${t('privT')}</h2><label class="toggle-row"><input type="checkbox" id="usageon" ${window.Insights && window.Insights.isOff && window.Insights.isOff() ? '' : 'checked'}><span>${t('privUsage')}<small class="sub">${t('privUsageS')}</small></span></label>
+    <p class="legal-links"><a href="${S.L === 'en' ? 'privacy.html' : 'privacidad.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Privacy' : 'Privacidad'}</a> · <a href="${S.L === 'en' ? 'terms.html' : 'terminos.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Terms' : 'Términos'}</a></p></section>
+  <section class="card"><h2>${t('setMore')}</h2><div class="acts"><button class="btn2" data-sample>${t('sampleProject')}</button><button class="btn2" data-logout>${t('logout')}</button></div></section>
+  </div></main>` + appnav();
 }
 
 const fe = k => `<small class="ferr" id="err-${k}" role="alert"></small>`;
@@ -336,7 +364,8 @@ function render() {
   const a = document.activeElement, ds = (a && a.dataset) || {};
   const key = ds.f ? `[data-t="${ds.t}"][data-id="${ds.id}"][data-f="${ds.f}"]` : ds.del ? `[data-del="${ds.del}"]` : (a && a.id ? '#' + a.id : null);
   const y = scrollY;
-  app.innerHTML = view === 'setup' ? setup() : view === 'login' ? login() : view === 'home' ? home() : view === 'biz' ? topbar() + S.biz.view(B, leads, { stOf, isStale }) : view === 'project' ? project() : S.skeleton(4);
+  app.innerHTML = view === 'setup' ? setup() : view === 'login' ? login() : view === 'home' ? home() : view === 'leads' ? leadsView() : view === 'settings' ? settingsView() : view === 'biz' ? topbar() + S.biz.view(B, leads, { stOf, isStale }).replace('<main>', '<main class="withnav">') + appnav() : view === 'project' ? project() : S.skeleton(4);
+  if (view !== lastView) { const mn = app.querySelector('main.withnav'); if (mn) mn.classList.add('enter'); lastView = view; }
   document.title = 'Sonec · ' + t('contractor');
   scrollTo(0, y);
   if (key) { const n = document.querySelector(key); if (n) n.focus({ preventScroll: true }); }
@@ -373,15 +402,15 @@ async function freshInBackground() {
   const bar = document.querySelector('.offbar.fresh'); if (bar) bar.remove();
   document.addEventListener('focusout', function again() { setTimeout(() => { if (busy()) return; document.removeEventListener('focusout', again); paint(); }, 50); });
 }
-addEventListener('online', async () => { if (!offline) return; try { await loadAll(); if (view === 'home' || view === 'biz') render(); else if (view === 'project' && cur) openProject(cur.project.id); S.toast(t('backOnline')); } catch (_) {} });
+addEventListener('online', async () => { if (!offline) return; try { await loadAll(); if (['home', 'biz', 'leads', 'settings'].includes(view)) render(); else if (view === 'project' && cur) openProject(cur.project.id); S.toast(t('backOnline')); } catch (_) {} });
 /* notificaciones al celular */
-let pushSt = 'unknown';
+let pushSt = 'unknown', lastView = '';
 const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const pushHidden = () => { try { return !!localStorage.getItem('sonec-nopush'); } catch (_) { return false; } };
 async function checkPush() {
   if (!pushOk()) { pushSt = 'unsupported'; return; }
   try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription(); pushSt = sub ? 'on' : 'off'; if (sub && API.pushLang) API.pushLang(sub.endpoint, S.L).catch(() => {}); } catch (_) { pushSt = 'off'; }
-  if (view === 'home') render();
+  if (view === 'home' || view === 'settings') render();
 }
 const pushCard = () => pushSt === 'off' && !pushHidden() && !offline ? `<div class="card pushc"><div><b>${t('pushT')}</b><p class="sub" style="margin:2px 0 0">${t('pushS')}</p></div><div class="acts" style="margin:0"><button class="primary" data-push>${t('pushOn')}</button><button class="btn2" data-nopush>${t('hide')}</button></div></div>` : '';
 function openProject(id) {
@@ -495,10 +524,11 @@ app.addEventListener('submit', async e => {
 
 app.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || (b.type === 'submit' && b.form) || b.dataset.busy) return; const d = b.dataset;
-  const guard = !(d.lang || d.ctab || d.photo || d.rc || 'home' in d || 'print' in d);
+  const guard = !(d.lang || d.ctab || d.photo || d.rc || d.nav || 'home' in d || 'print' in d);
   if (guard) { b.dataset.busy = '1'; b.disabled = true; }
   try {
     if (d.lang) { S.setLang(d.lang); render(); }
+    else if (d.nav) { const to = d.nav; if (view === to) { scrollTo({ top: 0, behavior: 'smooth' }); return; } S.vt(() => { view = to; cur = null; creating = false; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); scrollTo(0, 0); }); }
     else if ('logout' in d) { await API.signOut(); try { localStorage.removeItem(CACHE_K); } catch (_) {} B = []; cur = null; view = 'login'; render(); }
     else if ('hideinstall' in d) { try { localStorage.setItem('sonec-noinstall', '1'); } catch (_) {} render(); }
     else if (d.visit) { visitFor = d.visit; render(); $('#vf-at')?.focus(); }
@@ -529,7 +559,7 @@ app.addEventListener('click', async e => {
     }
     else if ('nopush' in d) { try { localStorage.setItem('sonec-nopush', '1'); } catch (_) {} render(); }
     else if ('biz' in d) { view = 'biz'; render(); scrollTo(0, 0); }
-    else if ('bizback' in d || 'bizhome' in d) { view = 'home'; render(); if ('bizhome' in d) document.querySelector('.co.stale')?.scrollIntoView({ block: 'center' }); else scrollTo(0, 0); }
+    else if ('bizback' in d || 'bizhome' in d) { view = 'bizhome' in d ? 'leads' : 'home'; render(); if ('bizhome' in d) document.querySelector('.co.stale')?.scrollIntoView({ block: 'center' }); else scrollTo(0, 0); }
     else if (d.bizper) { S.biz.state.per = d.bizper; render(); }
     else if (d.tax) { const b = e.target.closest('button'); b.disabled = true; try { await S.biz.exportTax(d.tax, B, settings); } catch (x) { fail(x); } finally { b.disabled = false; } }
     else if (d.open) { const id = d.open; S.vt(() => { ctab = 'dash'; openProject(id); }, '.phead .titleinp', b.querySelector('h3')); }
@@ -673,7 +703,7 @@ async function makeSample() {
     render();
   } catch (x) { err = x.message; view = 'login'; render(); }
 })();
-addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && (view === 'home' || view === 'project' || view === 'biz') && B.some(b => b.project.id === h) && (!cur || cur.project.id !== h)) { ctab = 'dash'; openProject(h); } });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && ['home', 'project', 'biz', 'leads', 'settings'].includes(view) && B.some(b => b.project.id === h) && (!cur || cur.project.id !== h)) { ctab = 'dash'; openProject(h); } });
 document.addEventListener('visibilitychange', async () => {
   if (document.visibilityState !== 'visible' || view !== 'home') return;
   try { await loadAll(); render(); } catch (_) {}
