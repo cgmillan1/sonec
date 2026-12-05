@@ -69,7 +69,7 @@ es: {
   changeOrders: () => 'Cualquier cambio al alcance del trabajo se hará por escrito. El cliente puede aprobarlo o rechazarlo en el portal del proyecto con su nombre, o firmando la orden de cambio. El trabajo adicional no aprobado no es obligatorio para ninguna de las partes.',
   permits: () => 'El contratista tramitará los permisos de construcción que el proyecto requiera, salvo que se acuerde otra cosa por escrito. El costo de permisos, cuotas e inspecciones, y de cualquier requisito adicional de la autoridad, se cobra al cliente como ajuste de precio. El cliente dará acceso a la propiedad para las inspecciones.',
   time: s => `Inicio estimado: ${s.project.start_date ? S.fdate(s.project.start_date) : TX.es.blank}. Terminación estimada: ${s.project.end_date ? S.fdate(s.project.end_date) : TX.es.blank}. Las fechas pueden extenderse por clima, disponibilidad de materiales, inspecciones, órdenes de cambio o causas fuera del control del contratista.`,
-  lic: s => `El contratista declara contar con licencia de contratista vigente en el estado de Utah, número ${s.contact.license_no || TX.es.blank}, y con seguro de responsabilidad civil.`,
+  lic: s => `El contratista declara contar con licencia de contratista vigente en el estado de Utah, ${s.contact.license_no ? 'número ' + s.contact.license_no + ', ' : ''}y con seguro de responsabilidad civil.`,
   warranty: s => s.contact.warranty ? s.contact.warranty : `Las garantías de los fabricantes de los materiales pasan al cliente. Garantía de mano de obra: ${TX.es.blank}.`,
   site: () => 'El cliente dará acceso razonable a la propiedad durante el horario de trabajo. El contratista mantendrá el área ordenada y retirará los escombros al terminar. Los materiales sobrantes que pagó el cliente le pertenecen, salvo otro acuerdo.',
   cancel: () => 'Si este contrato se firma en el domicilio del cliente, el cliente puede tener derecho a cancelarlo dentro de los tres días hábiles siguientes, conforme a la ley federal y de Utah.',
@@ -96,7 +96,7 @@ en: {
   changeOrders: () => 'Any change to the scope of work will be made in writing. The Client may approve or decline it in the project portal with their name, or by signing the change order. Additional work that is not approved is not binding on either party.',
   permits: () => 'The Contractor will obtain the building permits the project requires, unless otherwise agreed in writing. The cost of permits, fees and inspections, and of any additional requirement of the authority, is charged to the Client as a price adjustment. The Client will provide access to the property for inspections.',
   time: s => `Estimated start: ${s.project.start_date ? S.fdate(s.project.start_date) : TX.en.blank}. Estimated completion: ${s.project.end_date ? S.fdate(s.project.end_date) : TX.en.blank}. Dates may be extended due to weather, material availability, inspections, change orders or causes beyond the Contractor's control.`,
-  lic: s => `The Contractor states that it holds a current Utah contractor license, number ${s.contact.license_no || TX.en.blank}, and general liability insurance.`,
+  lic: s => `The Contractor states that it holds a current Utah contractor license${s.contact.license_no ? ', number ' + s.contact.license_no + ',' : ''} and general liability insurance.`,
   warranty: s => s.contact.warranty ? s.contact.warranty : `Manufacturer warranties on materials pass to the Client. Workmanship warranty: ${TX.en.blank}.`,
   site: () => 'The Client will provide reasonable access to the property during working hours. The Contractor will keep the area orderly and remove debris when finished. Leftover materials paid for by the Client belong to the Client, unless otherwise agreed.',
   cancel: () => 'If this contract is signed at the Client\'s home, the Client may have the right to cancel it within three business days, under federal and Utah law.',
@@ -254,7 +254,7 @@ const COLS = T => [{ t: T.desc, w: 290 }, { t: T.qty, w: 50, r: 1 }, { t: T.pric
 
 function partyBlock(D, snap) {
   const T = D.T, p = snap.project, k = snap.contact;
-  D.kv([[T.contractor, [k.legal_name || k.company, k.address, [k.phone, k.email].filter(Boolean).join(' · '), `${T.license}: ${k.license_no || T.blank}`].filter(Boolean).join('\n')],
+  D.kv([[T.contractor, [k.legal_name || k.company, k.address, [k.phone, k.email].filter(Boolean).join(' · '), k.license_no ? `${T.license}: ${k.license_no}` : ''].filter(Boolean).join('\n')],
         [T.client, [p.client_name, [p.client_phone, p.client_email].filter(Boolean).join(' · ')].filter(Boolean).join('\n')],
         [T.property, p.address], [T.project, p.title], [T.date, S.fdate(snap.created.slice(0, 10))]]);
 }
