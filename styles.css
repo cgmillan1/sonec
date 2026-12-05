@@ -547,3 +547,25 @@ button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-
 @media(prefers-reduced-motion:no-preference){.hubgrid .pjcard{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}.hubgrid .pjcard:nth-child(2){animation-delay:.05s}.hubgrid .pjcard:nth-child(n+3){animation-delay:.1s}}
 .grp select{width:100%;margin-top:10px}
 .grp{flex-basis:100%;border-top:1px solid light-dark(#efcfb6,#4a2c1b);padding-top:12px;margin-top:2px}.grp select{max-width:520px}
+/* v19 document path */
+.dpath .dp-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dp-count{font:700 15px Barlow,system-ui,sans-serif;color:var(--mute);background:var(--soft);border-radius:999px;padding:3px 12px}
+.dpath ol{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.dpath li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;position:relative;padding-bottom:18px}
+.dpath li:last-child{padding-bottom:0}
+.dpath li:not(:last-child)::before{content:"";position:absolute;left:16px;top:32px;bottom:2px;width:2px;background:var(--line)}
+.dpath li.dp-done:not(:last-child)::before{background:var(--ok)}
+.dp-dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--card)}
+.dp-dot svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dp-done .dp-dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.dp-wait .dp-dot{border-color:var(--cu);color:var(--cu);background:var(--soft)}
+.dp-wait .dp-dot svg{fill:currentColor;stroke:none}
+.dpath li b{display:block;font-size:16px;line-height:1.3;padding-top:5px}
+.dpath li small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.dp-done small{color:var(--ok);font-weight:600}.dp-wait small{color:var(--cu2);font-weight:600}
+.dp-later b{color:var(--mute);font-weight:600}
+.dp-btn{margin-top:10px;display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
+@media(prefers-reduced-motion:no-preference){.dp-done .dp-dot svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:dpcheck .45s .15s cubic-bezier(.2,.8,.2,1) forwards}}
+@keyframes dpcheck{to{stroke-dashoffset:0}}
+.pj-docs{font-size:13.5px;color:var(--mute);margin-top:6px}.pj-docs b{color:var(--ink)}
+.dp-ds{margin:8px 0 0;font-size:14px;color:var(--mute);background:var(--soft);border-radius:10px;padding:10px 12px}small.dp-ds{display:block}

@@ -264,3 +264,37 @@ Object.assign(SONEC.T.es, { navMain: 'Menú principal', navLeads: 'Clientes', na
 Object.assign(SONEC.T.en, { navMain: 'Main menu', navLeads: 'Leads', navLeadsT: 'New leads', navSettings: 'Settings', hLeadsT: 'Leads waiting for an answer', hNew: '{x} new', hStale: '{x} with no reply', hVisits: '{x} visits this week', noLeadsT: 'All caught up', noLeadsS: 'When someone asks for an estimate on the website, it shows up here and we let you know.', setPhone: 'Your phone', pushIsOn: 'Notifications are on for this phone.', setMore: 'More' });
 Object.assign(SONEC.T.es, { hubAll: 'Todos mis proyectos', hubHello: 'Hola, {n}', hubT: 'Sus proyectos con Sonec', hubCount: '{n} proyectos', hubTotal: 'Total de los proyectos', hubNeeds: 'Necesita su respuesta', hubSign: 'Documento para firmar', hubProjects: 'Proyectos', hubAction: 'Requiere respuesta', hubNextPay: 'Próximo pago', hubPaidAll: 'Pagado', hubOpen: 'Ver proyecto', grpT: 'Mismo cliente', grpS: 'Une este proyecto con otro del mismo cliente. Con cualquiera de sus links, el cliente ve todos sus proyectos en una sola página.', grpNone: 'Solo este proyecto', grpWith: 'El cliente también ve: {x}', grpPick: 'Unir con…' });
 Object.assign(SONEC.T.en, { hubAll: 'All my projects', hubHello: 'Hi, {n}', hubT: 'Your projects with Sonec', hubCount: '{n} projects', hubTotal: 'Total for all projects', hubNeeds: 'Needs your answer', hubSign: 'Document to sign', hubProjects: 'Projects', hubAction: 'Needs answer', hubNextPay: 'Next payment', hubPaidAll: 'Paid', hubOpen: 'View project', grpT: 'Same client', grpS: 'Link this project with another one for the same client. With any of their links, the client sees all their projects on one page.', grpNone: 'Only this project', grpWith: 'The client also sees: {x}', grpPick: 'Link with…' });
+(function () {
+const S = window.SONEC, t = k => S.t(k);
+// Document path: what is done, what is waiting and what comes later, for admin and client.
+S.docPath = function (b) {
+  const docs = (b.documents || []).filter(x => x.status !== 'void'), c = S.calc(b);
+  const signed = x => x.status === 'signed' || !!x.file || !!x.signature;
+  const of = k => docs.filter(x => x.kind === k).sort((x, y) => String(y.created_at).localeCompare(String(x.created_at)));
+  const pick = k => of(k).find(signed) || of(k).find(x => x.status === 'sent') || null;
+  const st = ['estimate_sent','estimate_accepted','progress','done'].includes(b.project.status) ? b.project.status : 'progress';
+  const step = (key, x, laterTxt) => x ? (signed(x) ? { key, state: 'done', doc: x, when: x.signed_on || x.signed_at } : { key, state: 'wait', doc: x }) : { key, state: 'later', when: laterTxt };
+  const out = [{ key: 'pEst', state: 'done' }];
+  out.push(step('pCon', pick('contract'), st === 'estimate_sent' ? 'pConLater' : 'pConNow'));
+  const cos = (b.change_orders || []).filter(x => x.status !== 'draft');
+  if (cos.length) { const pend = cos.filter(x => x.status === 'pending').length; out.push({ key: 'pCos', state: pend ? 'wait' : 'done', n: cos.length, pend }); }
+  out.push(step('pDone', pick('completion'), 'pDoneLater'));
+  out.push({ key: 'pPay', state: c.tot > 0 && c.paid >= c.tot - 0.5 ? 'done' : 'later', when: 'pPayLater' });
+  return out;
+};
+S.docPathHtml = function (b, opts) {
+  const o = opts || {}, L = S.docPath(b), ic = { done: '<path d="M5 12.5l4.2 4.2L19 7"/>', wait: '<circle cx="12" cy="12" r="3.2"/>', later: '' };
+  const done = L.filter(x => x.state === 'done').length;
+  return `<div class="card dpath"><div class="dp-head"><h2>${t('pT')}</h2><span class="dp-count">${done} / ${L.length}</span></div><p class="sub">${t(o.client ? 'pSubC' : 'pSubA')}</p><ol>${L.map(x => {
+    const note = x.state === 'done' ? (x.key === 'pCos' ? t('pCosDone').replace('{n}', x.n) : x.when ? t('pDoneOn').replace('{d}', S.fdate(String(x.when).slice(0, 10))) : t('pDoneOk'))
+      : x.state === 'wait' ? (x.key === 'pCos' ? t('pCosWait').replace('{n}', x.pend) : t(o.client ? 'pWaitC' : 'pWaitA')) : t(x.when);
+    const act = x.doc && o.act ? o.act(x) : '';
+    return `<li class="dp-${x.state}"><span class="dp-dot" aria-hidden="true"><svg viewBox="0 0 24 24">${ic[x.state]}</svg></span><div><b>${t(x.key)}</b><small>${note}</small>${act}</div></li>`; }).join('')}</ol></div>`;
+};
+})();
+Object.assign(SONEC.T.es, { pT: 'Documentos del proyecto', pSubA: 'Lo que ya está completo y lo que falta. Cuando el cliente firme en DocuSign, sube el PDF firmado al contrato y queda como completado.', pSubC: 'Lo que ya está completo y lo que sigue en su proyecto.', pEst: 'Estimado', pCon: 'Contrato firmado', pCos: 'Órdenes de cambio', pDone: 'Acta de terminación firmada', pPay: 'Pago final', pDoneOn: 'Completado el {d}', pDoneOk: 'Completado', pWaitA: 'Enviado, esperando la firma del cliente', pWaitC: 'Listo para su firma', pConLater: 'Cuando se acepte el estimado', pConNow: 'Siguiente paso', pDoneLater: 'Al terminar la obra', pPayLater: 'Con la entrega del trabajo', pCosDone: '{n} aprobadas', pCosWait: '{n} esperando respuesta', pDocs: 'Documentos' });
+Object.assign(SONEC.T.en, { pT: 'Project documents', pSubA: 'What is complete and what is still needed. When the client signs in DocuSign, upload the signed PDF to the contract and it shows as complete.', pSubC: 'What is complete and what comes next in your project.', pEst: 'Estimate', pCon: 'Signed contract', pCos: 'Change orders', pDone: 'Signed completion certificate', pPay: 'Final payment', pDoneOn: 'Completed {d}', pDoneOk: 'Completed', pWaitA: 'Sent, waiting for the client to sign', pWaitC: 'Ready for your signature', pConLater: 'Once the estimate is accepted', pConNow: 'Next step', pDoneLater: 'When the work is finished', pPayLater: 'At delivery of the work', pCosDone: '{n} approved', pCosWait: '{n} waiting for an answer', pDocs: 'Documents' });
+Object.assign(SONEC.T.es, { upSignedPdf: 'Subir PDF firmado' });
+Object.assign(SONEC.T.en, { upSignedPdf: 'Upload signed PDF' });
+Object.assign(SONEC.T.es, { pDocuSign: 'Le enviamos este documento por DocuSign a su correo. Fírmelo desde ese correo y aquí aparecerá como completado.', pDocuSignA: 'Enviado por DocuSign. Cuando llegue el correo de "Completado", sube aquí el PDF firmado.' });
+Object.assign(SONEC.T.en, { pDocuSign: 'We sent this document to your email through DocuSign. Sign it from that email and it will show here as complete.', pDocuSignA: 'Sent through DocuSign. When the "Completed" email arrives, upload the signed PDF here.' });
