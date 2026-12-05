@@ -298,3 +298,29 @@ Object.assign(SONEC.T.es, { upSignedPdf: 'Subir PDF firmado' });
 Object.assign(SONEC.T.en, { upSignedPdf: 'Upload signed PDF' });
 Object.assign(SONEC.T.es, { pDocuSign: 'Le enviamos este documento por DocuSign a su correo. Fírmelo desde ese correo y aquí aparecerá como completado.', pDocuSignA: 'Enviado por DocuSign. Cuando llegue el correo de "Completado", sube aquí el PDF firmado.' });
 Object.assign(SONEC.T.en, { pDocuSign: 'We sent this document to your email through DocuSign. Sign it from that email and it will show here as complete.', pDocuSignA: 'Sent through DocuSign. When the "Completed" email arrives, upload the signed PDF here.' });
+// DocuSign live tracker: steps read from documents.snapshot.ds (synced from DocuSign).
+(function () {
+const S = window.SONEC, t = k => S.t(k), esc = S.esc;
+const when = d => { if (!d) return ''; const x = new Date(d); return isNaN(x) ? '' : x.toLocaleString(S.L === 'en' ? 'en-US' : 'es-MX', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
+S.dsTrack = function (doc, o) {
+  const ds = doc && doc.snapshot && doc.snapshot.ds; if (!ds) return '';
+  const sg = ds.signers || [], con = sg.find(x => x.role === 'contractor') || {}, cli = sg.find(x => x.role === 'client') || {};
+  const first = n => esc(String(n || '').split(' ')[0]);
+  const L = [
+    { txt: t('dsSent'), at: ds.sent_at },
+    { txt: t('dsConSigned').replace('{n}', first(con.name) || 'Victor'), at: con.signed_at },
+    { txt: t('dsSentTo').replace('{n}', first(cli.name)), at: cli.sent_at },
+    { txt: t('dsOpened').replace('{n}', first(cli.name)), at: cli.delivered_at || cli.signed_at },
+    { txt: t('dsCliSigned').replace('{n}', first(cli.name)), at: cli.signed_at },
+    { txt: t('dsDone'), at: ds.completed_at }];
+  const cur = L.findIndex(x => !x.at);
+  const declined = ds.status === 'declined' || ds.status === 'voided';
+  return `<div class="dstrack"><div class="dst-head"><span class="dst-logo">DocuSign</span>${ds.synced_at ? `<small>${t('dsSynced').replace('{d}', when(ds.synced_at))}</small>` : ''}</div>
+  ${declined ? `<p class="dst-bad">${t(ds.status === 'declined' ? 'dsDeclined' : 'dsVoided')}</p>` : ''}
+  <ol>${L.map((x, i) => `<li class="${x.at ? 'ok' : i === cur && !declined ? 'now' : ''}"><span aria-hidden="true"></span><b>${x.txt}</b>${x.at ? `<small>${when(x.at)}</small>` : i === cur && !declined ? `<small>${t('dsWaiting')}</small>` : ''}</li>`).join('')}</ol>
+  ${o && o.client && !ds.completed_at && !declined ? `<p class="dst-help">${t('dsWhere').replace('{e}', esc(cli.email || '')).replace('{s}', esc(ds.subject || ''))}</p><button class="btn2 dp-btn" data-dsresend="${doc.id}">${t('dsResend')}</button>` : ''}
+  ${o && !o.client && !ds.completed_at && !declined && cli.email ? `<p class="dst-help">${t('dsSentA').replace('{e}', esc(cli.email))}</p>` : ''}</div>`;
+};
+})();
+Object.assign(SONEC.T.es, { dsSent: 'Enviado por DocuSign', dsConSigned: '{n} firmó', dsSentTo: 'Enviado a {n}', dsOpened: '{n} lo abrió', dsCliSigned: '{n} firmó', dsDone: 'Completado', dsWaiting: 'En espera', dsSynced: 'Actualizado {d}', dsDeclined: 'El cliente rechazó el documento en DocuSign.', dsVoided: 'Este envío de DocuSign se canceló.', dsWhere: 'Busque en {e} el correo de DocuSign con el asunto "{s}" y toque "Revisar documento". Si no lo ve, revise la carpeta de spam.', dsResend: 'No encuentro el correo', dsResendMsg: 'No encuentro el correo de DocuSign para firmar. ¿Me lo pueden reenviar?', dsResendOk: 'Listo, le avisamos a Victor para reenviarlo.', dsSentA: 'El cliente firma desde el correo que le llegó a {e}. Los pasos se actualizan cada hora.' });
+Object.assign(SONEC.T.en, { dsSent: 'Sent through DocuSign', dsConSigned: '{n} signed', dsSentTo: 'Sent to {n}', dsOpened: '{n} opened it', dsCliSigned: '{n} signed', dsDone: 'Completed', dsWaiting: 'Waiting', dsSynced: 'Updated {d}', dsDeclined: 'The client declined the document in DocuSign.', dsVoided: 'This DocuSign envelope was canceled.', dsWhere: 'Look in {e} for the DocuSign email with the subject "{s}" and tap "Review document". If you do not see it, check your spam folder.', dsResend: 'I can\'t find the email', dsResendMsg: 'I can\'t find the DocuSign email to sign. Can you resend it?', dsResendOk: 'Done, we let Victor know so he can resend it.', dsSentA: 'The client signs from the email sent to {e}. Steps update every hour.' });
