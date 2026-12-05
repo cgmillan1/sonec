@@ -629,3 +629,18 @@ alter table public.leads add constraint leads_pipeline_check check (
 -- push_public_key(): devuelve la llave pública VAPID a usuarios con sesión.
 -- settings.weekly_sent_at / weekly_email: la función weekly-summary manda máximo uno cada 6 días.
 -- pg_cron: sonec-weekly-a y -b los lunes 13:10 y 14:10 UTC (7:10 am en Utah, invierno y verano).
+
+-- v8: one page for every project of the same client (client hub)
+alter table public.projects add column if not exists client_group uuid;
+create index if not exists projects_client_group_idx on public.projects (owner, client_group) where client_group is not null;
+create or replace function public.client_siblings(tok text)
+returns json language plpgsql stable security definer set search_path = public as $$
+declare p projects;
+begin
+  select * into p from projects where client_token = tok;
+  if p.id is null or p.client_group is null then return null; end if;
+  return (select json_agg(json_build_object('tok', q.client_token, 'd', public.client_project(q.client_token)) order by q.created_at, q.title)
+          from projects q where q.owner = p.owner and q.client_group = p.client_group);
+end $$;
+revoke all on function public.client_siblings(text) from public;
+grant execute on function public.client_siblings(text) to anon, authenticated;

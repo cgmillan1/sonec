@@ -75,7 +75,7 @@ function home() {
   ${up.length ? `<div class="card week"><h2>${t('uiNeeds')}</h2><ul>${up.slice(0, 5).map(s => `<li><time style="${s.late ? 'color:#d0503a' : ''}">${new Date(s.due_date + 'T12:00').toLocaleDateString(S.L === 'en' ? 'en-US' : 'es-MX', { month: 'short', day: 'numeric' })}</time><div><b>${esc(s.title)}</b><small>${esc(s.pt)}</small></div></li>`).join('')}</ul></div>` : ''}</div>
   ${B.length ? `<div class="filters" role="group" aria-label="${t('status')}">${['all', ...STATUSES].map(s => `<button data-pf="${s}" class="${pfilter === s ? 'on' : ''}" aria-pressed="${pfilter === s}">${s === 'all' ? t('all') : t('st_' + s)} <span class="cnt">${s === 'all' ? B.length : count(s)}</span></button>`).join('')}</div>` : ''}
   <div class="plist">${shown.length ? '' : (B.length ? `<p class="sub">${t('noneInStatus')}</p>` : '')}${shown.map((b, i) => { const c = cs[i], u = unseen(b); return `<button class="pcard" data-open="${b.project.id}">${u ? `<span class="badge" title="${t('unread')}">${u}</span>` : ''}
-    <span class="who2">${esc(b.project.client_name || '·')}</span><h3>${esc(b.project.title || t('project'))}</h3><span class="pill st-${stOf(b.project)}">${t('st_' + stOf(b.project))}</span>
+    <span class="who2">${esc(b.project.client_name || '·')}${(() => { const n = b.project.client_group ? B.filter(x => x.project.client_group === b.project.client_group).length : 0; return n > 1 ? ` · ${n} ${t('projects').toLowerCase()}` : ''; })()}</span><h3>${esc(b.project.title || t('project'))}</h3><span class="pill st-${stOf(b.project)}">${t('st_' + stOf(b.project))}</span>
     <div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.pct}% ${t('done')}</small>
     <div class="pc-nums"><div><small>${t('receivable')}</small><b>${m0(c.bal)}</b></div><div><small>${t('profit')}</small><b style="color:${c.profit < 0 ? '#b23a26' : 'var(--ok)'}">${m0(c.profit)}</b></div><div><small>${t('contract')}</small><b>${m0(c.tot)}</b></div></div></button>`; }).join('')}</div>
   ${B.length ? '' : `<div class="card empty"><p class="sub">${t('none')}</p><button class="btn2" data-sample>${t('sampleProject')}</button></div>`}
@@ -328,6 +328,15 @@ function reviewCard(p) {
   <div class="acts">${phone ? `<a class="primary" href="https://wa.me/${phone}?text=${msg}" target="_blank" rel="noopener">WhatsApp</a><a class="btn2" href="sms:+${phone}?&body=${msg}">${t('sms')}</a>` : ''}${p.client_email ? `<a class="btn2" href="mailto:${esc(p.client_email)}?subject=${encodeURIComponent(S.T[lang].revSubj)}&body=${msg}">${t('mail')}</a>` : ''}<button class="btn2" data-copylink="${esc(url)}">${t('revCopy')}</button></div>
   ${phone || p.client_email ? '' : `<small class="sbhint">${t('noPhone')}</small>`}</div>`;
 }
+function groupRow(p) {
+  const others = B.map(b => b.project).filter(q => q.id !== p.id);
+  if (!others.length) return '';
+  const mates = p.client_group ? others.filter(q => q.client_group === p.client_group) : [];
+  const cands = others.filter(q => !mates.includes(q));
+  const nm = q => esc((q.client_name ? q.client_name.replace(/\s*\(.*\)\s*$/, '') + ' · ' : '') + (q.title || t('project')));
+  return `<div class="grp"><b>${t('grpT')}</b><small class="sub" style="display:block">${t('grpS')}</small>
+  <select data-grp="${p.id}" aria-label="${t('grpT')}"><option value="">${mates.length ? t('grpNone') : t('grpPick')}</option>${mates.length ? `<option value="keep" selected>${t('grpWith').replace('{x}', mates.map(q => esc(q.title)).join(', '))}</option>` : ''}${cands.sort((a, b) => (a.client_name === p.client_name ? -1 : 0) - (b.client_name === p.client_name ? -1 : 0)).map(q => `<option value="${q.id}">${nm(q)}</option>`).join('')}</select></div>`;
+}
 function shareBar(p) {
   const link = clientLink(p), digits = (p.client_phone || '').replace(/\D/g, ''), phone = digits.length === 10 ? '1' + digits : digits;
   const msg = encodeURIComponent(t('shareMsg').replace('{n}', (p.client_name || '').replace(/\s*\(.*\)\s*$/, '').replace(/^familia\s+/i, '').split(' ')[0] || '').replace(/\s+,/, ',') + link);
@@ -335,7 +344,7 @@ function shareBar(p) {
   <div class="sbbtn"><button class="primary" data-copylink="${esc(link)}">${t('copy')}</button>
   ${menu((S.L === 'es' ? 'Enviar' : 'Send') + ' ▾', `<a href="https://wa.me/${phone}?text=${msg}" target="_blank" rel="noopener">WhatsApp</a><a href="sms:${phone ? '+' + phone : ''}?&body=${msg}">${t('sms')}</a><a href="mailto:${esc(p.client_email || '')}?subject=${encodeURIComponent((S.L === 'es' ? 'Tu proyecto con Sonec: ' : 'Your project with Sonec: ') + (p.title || ''))}&body=${msg}">${t('mail')}</a>`)}
   <a class="btn2" href="${esc(link)}" target="_blank" rel="noopener">${t('open')}</a></div>
-  ${phone ? '' : `<small class="sbhint">${t('noPhone')}</small>`}</div>`;
+  ${phone ? '' : `<small class="sbhint">${t('noPhone')}</small>`}${groupRow(p)}</div>`;
 }
 const tx = (tb, r, f, rows = 4, ph = '') => `<textarea rows="${rows}" data-t="${tb}" data-id="${r.id}" data-f="${f}" aria-label="${esc(t('f_' + f))}" maxlength="4000" placeholder="${esc(ph)}" class="tarea">${esc(r[f] || '')}</textarea>`;
 function contactBtns(p) {
@@ -442,6 +451,16 @@ app.addEventListener('change', async e => {
   if (e.target.id === 'usageon') { window.Insights && window.Insights.setOff && window.Insights.setOff(!e.target.checked); S.toast(t('saved') + ' ✓'); return; }
   const n = e.target, d = n.dataset;
   if (n.id === 'doclang') { docLang = n.value; return; }
+  if (d.grp) {
+    const me = B.find(b => b.project.id === d.grp).project, v = n.value; if (v === 'keep') return;
+    try {
+      if (!v) { await API.update('projects', me.id, { client_group: null }); me.client_group = null; }
+      else { const other = B.find(b => b.project.id === v).project, g = other.client_group || me.client_group || other.id;
+        await Promise.all([API.update('projects', me.id, { client_group: g }), API.update('projects', other.id, { client_group: g })]); me.client_group = g; other.client_group = g; }
+      S.toast(t('saved') + ' ✓'); render();
+    } catch (er) { fail(er); }
+    return;
+  }
   if (n.id === 'nuf') { pending = [...n.files]; const c = $('#nuc'); if (c) c.textContent = pending.length ? pending.length + ' ' + t('photosSel') : ''; return; }
   if (!d.f) return;
   let v = n.type === 'checkbox' ? n.checked : n.value;

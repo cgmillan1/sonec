@@ -2,6 +2,9 @@
 const S = SONEC, t = S.t, esc = S.esc, money = S.money, fdate = S.fdate, $ = q => document.querySelector(q), app = $('#app');
 const tok = new URLSearchParams(location.search).get('p') || '';
 let b = null, contact = {}, state = 'loading', tab = 'overview', mf = 'all', sending = false, signFor = null, pad = null;
+let sib = null, hub = false, curTok = tok;
+const hashTok = () => decodeURIComponent(location.hash.slice(1) || '');
+if (hashTok()) curTok = hashTok();
 let myName = ''; try { myName = localStorage.getItem('sonec-name') || ''; } catch (_) {}
 S.setLang(S.L);
 const keepName = v => { myName = v; try { localStorage.setItem('sonec-name', v); } catch (_) {} };
@@ -12,11 +15,46 @@ function message(txt, retry) { return shell(`<div class="center"><div class="box
 function page() {
   const p = b.project, c = S.calc(b), C = 2 * Math.PI * 80, pend = b.change_orders.filter(x => x.status === 'pending').length, toSign = (b.documents || []).filter(x => x.status === 'sent' && !x.file && x.snapshot && x.snapshot.items).length;
   const secs = { overview, estimate, pays, changes, materials, steps, updates, messages, ...(b.documents && b.documents.length ? { docs } : {}) };
-  return shell(`<section class="hero"><div class="wrap"><div><div class="who">${esc(p.client_name)}</div><h1>${esc(p.title)}</h1>
+  return shell(`${switcher()}<section class="hero"><div class="wrap"><div><div class="who">${esc(p.client_name)}</div><h1>${esc(p.title)}</h1>
   <div class="meta"><span>${esc(p.address)}</span>${p.start_date ? `<span>${t('start')}: ${fdate(p.start_date)}</span>` : ''}${p.end_date ? `<span>${t('end')}: ${fdate(p.end_date)}</span>` : ''}</div><span class="chip">${t('st_' + p.status)}</span></div>
   <div class="ring" role="img" aria-label="${c.pct}% ${t('done')}"><svg viewBox="0 0 190 190"><defs><linearGradient id="rg"><stop offset="0" stop-color="#c9682e"/><stop offset="1" stop-color="#f3a26a"/></linearGradient></defs><circle cx="95" cy="95" r="80" fill="none" stroke="#2a2a2e" stroke-width="14"/><circle cx="95" cy="95" r="80" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - c.pct / 100)}"/></svg><div><b>${c.pct}%</b><small>${t('done')}</small></div></div></div></section>
   <nav class="tabs"><div class="wrap">${Object.keys(secs).map(k => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${t(k)}${k === 'changes' && pend ? `<span class="badge">${pend}</span>` : ''}${k === 'docs' && toSign ? `<span class="badge">${toSign}</span>` : ''}</button>`).join('')}</div></nav>
   <main tabindex="-1"><div class="wrap">${secs[tab](c)}</div></main><footer><div>© ${esc(contact.company || 'Grupo Sonec')}</div><button data-reload>${t('refresh')}</button></footer>`);
+}
+
+const lastName = n => (n || '').replace(/\s*\(.*\)\s*$/, '').replace(/^familia\s+/i, '').trim().split(/\s+/)[0] || '';
+function sibCalc(x) {
+  const d = x.d, bb = { project: d.project, items: d.items, materials: d.materials, steps: d.steps, payments: d.payments, milestones: d.milestones, change_orders: d.change_orders };
+  const c = S.calc(bb), toSign = (d.documents || []).filter(y => y.status === 'sent' && !y.file && y.snapshot && y.snapshot.items).length;
+  const pend = d.change_orders.filter(y => y.status === 'pending').length;
+  let acc = 0, nextPay = null; for (const m of (d.milestones || []).slice().sort((a, b) => a.sort - b.sort)) { acc += +m.amount || 0; if (acc > c.paid + 0.5) { nextPay = { label: m.label, amount: Math.min(+m.amount || 0, acc - c.paid) }; break; } }
+  return { x, d, c, toSign, pend, nextPay, next: d.steps.find(s => !s.done) };
+}
+function switcher() {
+  if (!sib || sib.length < 2) return '';
+  return `<nav class="psw" aria-label="${t('hubAll')}"><div class="wrap"><button class="psw-all" data-hub>‹ ${t('hubAll')}</button>${sib.map(x => `<button data-goto="${esc(x.tok)}" class="${x.tok === curTok ? 'on' : ''}"${x.tok === curTok ? ' aria-current="page"' : ''}>${esc(x.d.project.title)}</button>`).join('')}</div></nav>`;
+}
+function hubPage() {
+  const L = sib.map(sibCalc), sum = k => L.reduce((a, y) => a + (y.c[k] || 0), 0), p0 = sib[0].d.project;
+  const addr = [...new Set(sib.map(x => x.d.project.address).filter(Boolean))];
+  const todo = L.flatMap(y => [...(y.toSign ? [{ y, txt: t('hubSign'), tab: 'docs' }] : []), ...(y.pend ? [{ y, txt: t('co_pending'), tab: 'changes' }] : [])]);
+  const tot = sum('tot'), paid = sum('paid'), pct = tot ? Math.round(paid / tot * 100) : 0;
+  return shell(`<section class="hero hub-hero"><div class="wrap"><div><div class="who">${t('hubHello').replace('{n}', esc(lastName(p0.client_name)))}</div><h1>${t('hubT')}</h1>
+  <div class="meta">${addr.map(a => `<span>${esc(a)}</span>`).join('')}<span>${t('hubCount').replace('{n}', sib.length)}</span></div></div></div></section>
+  <main tabindex="-1"><div class="wrap">
+  <div class="hubsum card"><div class="hs-top"><div><small>${t('hubTotal')}</small><b>${money(tot)}</b></div><div><small>${t('paidSoFar')}</small><b class="pos">${money(paid)}</b></div><div><small>${t('remaining')}</small><b>${money(tot - paid)}</b></div></div>
+  <div class="bar" role="img" aria-label="${pct}% ${t('paidSoFar').toLowerCase()}"><i style="width:${pct}%"></i></div></div>
+  ${todo.length ? `<div class="card hubtodo"><h2>${t('hubNeeds')}</h2>${todo.map(z => `<button class="todo-row" data-goto="${esc(z.y.x.tok)}" data-gotab="${z.tab}"><span><b>${esc(z.txt)}</b><small>${esc(z.y.d.project.title)}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>` : ''}
+  <h2 class="hub-h">${t('hubProjects')}</h2>
+  <div class="hubgrid">${L.map(y => `<button class="pjcard" data-goto="${esc(y.x.tok)}">
+    <span class="pj-top"><span class="chip">${t('st_' + y.d.project.status)}</span>${y.toSign || y.pend ? `<span class="pj-dot">${t('hubAction')}</span>` : ''}</span>
+    <h3>${esc(y.d.project.title)}</h3>
+    <span class="pj-amt">${money(y.c.tot)}</span>
+    <span class="bar"><i style="width:${y.c.pct}%"></i></span><small class="sub">${y.c.pct}% ${t('done')} · ${y.c.sd} / ${y.d.steps.length} ${t('steps').toLowerCase()}</small>
+    <span class="pj-rows">${y.nextPay ? `<span><small>${t('hubNextPay')}</small><b>${money(y.nextPay.amount)}</b><em>${esc(y.nextPay.label)}</em></span>` : `<span><small>${t('hubNextPay')}</small><b class="pos">${t('hubPaidAll')}</b></span>`}${y.next ? `<span><small>${t('next')}</small><b class="pj-step">${esc(y.next.title)}</b></span>` : ''}</span>
+    <span class="pj-go">${t('hubOpen')} ›</span></button>`).join('')}</div>
+  ${contactCard(true)}
+  </div></main><footer><div>© ${esc(contact.company || 'Grupo Sonec')}</div><button data-reload>${t('refresh')}</button></footer>`);
 }
 function overview(c) {
   const nx = b.steps.find(s => !s.done), u = b.updates[0], pend = b.change_orders.filter(x => x.status === 'pending');
@@ -27,7 +65,7 @@ function overview(c) {
   <div class="cols"><div class="card"><h2>${t('next')}</h2>${nx ? `<p class="sub">${esc(nx.title)}${nx.due_date ? ' · ' + fdate(nx.due_date) : ''}</p>` : `<p class="sub">${t('st_done')}</p>`}<div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.sd} / ${b.steps.length} ${t('steps').toLowerCase()}</small></div>
   <div class="card"><h2>${t('updates')}</h2>${u ? `<div class="upd"><small>${fdate(u.created_at)}</small><p>${esc(u.body)}</p></div>${S.photos((u.photos || []).slice(0, 4))}` : `<p class="sub">${t('none')}</p>`}</div></div>${contactCard()}`;
 }
-function contactCard() { const k = contact; return `<div class="card"><h2>${t('contact')}</h2><div class="contact">${k.name ? `<b>${esc(k.name)}</b>` : ''}${k.phone ? `<a href="tel:${esc(k.phone)}">${esc(k.phone)}</a>` : ''}${k.email ? `<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ''}<button class="btn2" data-tab="messages">${t('messages')}</button></div></div>`; }
+function contactCard(onHub) { const k = contact; return `<div class="card"><h2>${t('contact')}</h2><div class="contact">${k.name ? `<b>${esc(k.name)}</b>` : ''}${k.phone ? `<a href="tel:${esc(k.phone)}">${esc(k.phone)}</a>` : ''}${k.email ? `<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ''}${onHub ? '' : `<button class="btn2" data-tab="messages">${t('messages')}</button>`}</div></div>`; }
 function estimate(c) {
   const grp = (k, lab, st) => { const rows = b.items.filter(i => (i.kind === 'lab') === (k === 'lab'));
     return `<h3 style="font-size:20px;margin:18px 0 6px">${lab}</h3><div class="scroll"><table class="stack"><thead><tr><th>${t('desc')}</th><th class="n">${t('qty')}</th><th class="n">${t('price')}</th><th class="n">${t('amount')}</th></tr></thead><tbody>${rows.map(i => `<tr><td>${esc(i.description)}</td><td class="n">${esc(i.qty)}</td><td class="n">${money(i.price)}</td><td class="n">${money(c.lt(i))}</td></tr>`).join('') || `<tr><td>${t('none')}</td></tr>`}</tbody></table></div>`; };
@@ -81,17 +119,19 @@ function messages() {
 }
 
 function render() {
-  document.title = 'Sonec · ' + (b ? b.project.title : (S.L === 'es' ? 'Mi Proyecto' : 'My Project'));
+  document.title = 'Sonec · ' + (hub && sib ? t('hubT') : b ? b.project.title : (S.L === 'es' ? 'Mi Proyecto' : 'My Project'));
   const y = scrollY;
-  app.innerHTML = state === 'ok' ? page() : state === 'nolink' ? message(t('noLink')) : state === 'missing' ? message(t('notFound')) : state === 'error' ? message(t('error'), true) : shell(S.skeleton(3));
+  app.innerHTML = state === 'ok' ? (hub && sib && sib.length > 1 ? hubPage() : page()) : state === 'nolink' ? message(t('noLink')) : state === 'missing' ? message(t('notFound')) : state === 'error' ? message(t('error'), true) : shell(S.skeleton(3));
   scrollTo(0, y); const cv = $('#sg-pad'); pad = cv ? S.sigPad(cv) : null; const ch = $('#chat'); if (ch) ch.scrollTop = ch.scrollHeight;
 }
 async function load() {
   if (!tok) { state = 'nolink'; return render(); }
   if (!API.ready) { state = 'error'; return render(); }
   try {
-    const d = await API.clientProject(tok);
-    if (!d) { state = 'missing'; return render(); }
+    const [d, sb] = await Promise.all([API.clientProject(curTok), sib ? Promise.resolve(null) : API.clientSiblings(tok).catch(() => null)]);
+    if (sb) { sib = sb; if (sib.length > 1 && !hashTok()) hub = true; }
+    if (!d) { if (curTok !== tok) { curTok = tok; history.replaceState(null, '', location.pathname + location.search); return load(); } state = 'missing'; return render(); }
+    if (sib && sib.length > 1) { const i = sib.findIndex(x => x.tok === curTok); if (i >= 0) sib[i] = { tok: curTok, d }; }
     contact = d.contact || {}; b = { project: d.project, items: d.items, materials: d.materials, steps: d.steps, updates: d.updates, payments: d.payments, milestones: d.milestones, change_orders: d.change_orders, comments: d.comments, documents: d.documents || [] };
     state = 'ok';
   } catch (e) { console.error(e); if (API.logError) API.logError(e.message || e, e.stack || ''); if (state !== 'ok') state = 'error'; }
@@ -101,6 +141,8 @@ async function load() {
 app.addEventListener('click', async e => {
   const x = e.target.closest('button'); if (!x || (x.type === 'submit' && x.form)) return; const d = x.dataset;
   if (d.lang) { S.setLang(d.lang); render(); }
+  else if (d.goto) { const to = d.goto, gt = d.gotab || 'overview', was = curTok; curTok = to; S.vt(() => { hub = false; tab = gt; if (to !== was || !b || b.project.id !== (sib.find(z => z.tok === to) || {}).d?.project.id) { const y = sib.find(z => z.tok === to); if (y) { const v = y.d; b = { project: v.project, items: v.items, materials: v.materials, steps: v.steps, updates: v.updates, payments: v.payments, milestones: v.milestones, change_orders: v.change_orders, comments: v.comments, documents: v.documents || [] }; } } history.pushState(null, '', '#' + encodeURIComponent(to)); render(); scrollTo(0, 0); }); load(); }
+  else if ('hub' in d) { S.vt(() => { hub = true; history.pushState(null, '', location.pathname + location.search); render(); scrollTo(0, 0); }); }
   else if (d.tab) { S.vt(() => { tab = d.tab; render(); }); $('.tabs')?.scrollIntoView({ block: 'start' }); }
   else if (d.mf) { mf = d.mf; render(); }
   else if ('reload' in d) { state = b ? 'ok' : 'loading'; render(); load(); }
@@ -116,7 +158,7 @@ app.addEventListener('click', async e => {
     const inp = document.querySelector(`[data-namefor="${d.decide}"]`), who = inp.value.trim();
     if (!who) { S.toast(t('nameNeeded')); return inp.focus(); }
     keepName(who); x.disabled = true;
-    try { await API.clientDecide(tok, d.decide, d.ok === '1', who); await load(); S.toast(d.ok === '1' ? t('co_approved') : t('co_declined')); }
+    try { await API.clientDecide(curTok, d.decide, d.ok === '1', who); await load(); S.toast(d.ok === '1' ? t('co_approved') : t('co_declined')); }
     catch (er) { console.error(er); if (API.logError) API.logError(er.message || er, er.stack || ''); x.disabled = false; S.toast(t('error')); }
   }
 });
@@ -130,7 +172,7 @@ app.addEventListener('submit', async e => {
     if (btn.disabled) return; btn.disabled = true; keepName(who);
     try {
       const sig = pad.data();
-      if (f.dataset.kind === 'doc') await API.clientSign(tok, f.dataset.id, who, sig); else await API.clientDecideSigned(tok, f.dataset.id, true, who, sig);
+      if (f.dataset.kind === 'doc') await API.clientSign(curTok, f.dataset.id, who, sig); else await API.clientDecideSigned(curTok, f.dataset.id, true, who, sig);
       signFor = null; await load(); S.toast(f.dataset.kind === 'doc' ? t('signedOk') : t('co_approved'));
     } catch (er) { console.error(er); if (API.logError) API.logError(er.message || er, er.stack || ''); btn.disabled = false; S.toast(t('error')); }
     return;
@@ -141,10 +183,11 @@ app.addEventListener('submit', async e => {
   if (!msg) return $('#mb').focus();
   if (sending) return; keepName(who); sending = true; render();
   let failed = false;
-  try { await API.clientComment(tok, who, msg); await load(); } catch (er) { console.error(er); if (API.logError) API.logError(er.message || er, er.stack || ''); failed = true; S.toast(/too many/i.test(er.message || '') ? t('tooMany') : t('error')); }
+  try { await API.clientComment(curTok, who, msg); await load(); } catch (er) { console.error(er); if (API.logError) API.logError(er.message || er, er.stack || ''); failed = true; S.toast(/too many/i.test(er.message || '') ? t('tooMany') : t('error')); }
   sending = false; render(); if (failed && $('#mb')) $('#mb').value = msg;
 });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state === 'ok' && !signFor && !document.activeElement?.matches('input,textarea')) load(); });
 
+addEventListener('popstate', () => { const h = hashTok(); if (!sib || sib.length < 2) return; if (!h) { hub = true; render(); } else if (h !== curTok || hub) { hub = false; curTok = h; render(); load(); } });
 render(); load(); if (tok) S.splash();
 }
