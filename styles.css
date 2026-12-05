@@ -569,3 +569,19 @@ button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-
 @keyframes dpcheck{to{stroke-dashoffset:0}}
 .pj-docs{font-size:13.5px;color:var(--mute);margin-top:6px}.pj-docs b{color:var(--ink)}
 .dp-ds{margin:8px 0 0;font-size:14px;color:var(--mute);background:var(--soft);border-radius:10px;padding:10px 12px}small.dp-ds{display:block}
+/* v20 DocuSign live tracker */
+.dstrack{margin-top:10px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.dst-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.dst-logo{font:700 13px Barlow,system-ui,sans-serif;letter-spacing:.04em;color:#4c00ff;background:#efe9ff;border-radius:999px;padding:3px 10px}
+.dst-head small{color:var(--mute);font-size:12.5px}
+.dstrack ol{list-style:none;margin:0;padding:0}
+.dstrack li{position:relative;display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:6px 0;min-height:30px}
+.dstrack li span{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--card);margin-left:2px}
+.dstrack li:not(:last-child)::after{content:"";position:absolute;left:7px;top:22px;bottom:-8px;width:2px;background:var(--line)}
+.dstrack li.ok span{background:var(--ok);border-color:var(--ok)}.dstrack li.ok:not(:last-child)::after{background:var(--ok)}
+.dstrack li.now span{border-color:var(--cu);background:var(--cu);box-shadow:0 0 0 4px var(--soft)}
+.dstrack li b{font-size:14.5px;font-weight:600}.dstrack li:not(.ok):not(.now) b{color:var(--mute);font-weight:500}
+.dstrack li small{color:var(--mute);font-size:12.5px;white-space:nowrap}.dstrack li.now small{color:var(--cu2);font-weight:600}
+.dst-help{font-size:13.5px;color:var(--mute);margin:10px 0 0}.dst-bad{color:#b23a26;font-weight:600;margin:0 0 6px}
+@media(prefers-reduced-motion:no-preference){.dstrack li.now span{animation:dspulse 1.8s ease-in-out infinite}}
+@keyframes dspulse{50%{box-shadow:0 0 0 7px transparent}}
