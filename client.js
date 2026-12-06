@@ -5,6 +5,7 @@ let b = null, contact = {}, state = 'loading', tab = 'overview', mf = 'all', sen
 let sib = null, hub = false, curTok = tok;
 const hashTok = () => decodeURIComponent(location.hash.slice(1) || '');
 if (hashTok()) curTok = hashTok();
+let payFor = null, paying = false;
 let myName = ''; try { myName = localStorage.getItem('sonec-name') || ''; } catch (_) {}
 S.setLang(S.L);
 const keepName = v => { myName = v; try { localStorage.setItem('sonec-name', v); } catch (_) {} };
@@ -60,7 +61,9 @@ function hubPage() {
 function overview(c) {
   const nx = b.steps.find(s => !s.done), u = b.updates[0], pend = b.change_orders.filter(x => x.status === 'pending');
   const rv = b.project.status === 'done' && /^https:\/\//i.test(contact.review_url || '') ? `<div class="card review"><span class="stars" aria-hidden="true">★★★★★</span><h2>${t('revClientT')}</h2><p class="sub">${t('revClientS')}</p><div class="acts"><a class="primary" href="${esc(contact.review_url)}" target="_blank" rel="noopener">${t('revClientBtn')}</a></div></div>` : '';
-  return `${rv}${pend.length ? `<div class="card" style="border-color:var(--cu)"><h2>${t('co_pending')}</h2><p class="sub">${pend.map(x => esc(x.title) + ' · ' + money(x.amount)).join('<br>')}</p><button class="primary glow" data-tab="changes">${t('changes')}</button></div>` : ''}
+  const nm = b.pay && b.pay.on ? (b.milestones || []).slice().sort((x, y) => x.sort - y.sort).find(m => msDue(m.id) >= 1 && !procFor(m.id)) : null;
+  const payCard = nm ? `<div class="card paynext"><div><small>${t('hubNextPay')}</small><b>${money(msDue(nm.id))}</b><span class="sub">${esc(nm.label)}</span></div><button class="primary" data-tab="pays">${t('payGo')}</button></div>` : '';
+  return `${rv}${payCard}${pend.length ? `<div class="card" style="border-color:var(--cu)"><h2>${t('co_pending')}</h2><p class="sub">${pend.map(x => esc(x.title) + ' · ' + money(x.amount)).join('<br>')}</p><button class="primary glow" data-tab="changes">${t('changes')}</button></div>` : ''}
   ${b.project.details ? `<div class="card"><h2>${t('aboutProject')}</h2><p style="white-space:pre-wrap;margin:6px 0 0">${esc(b.project.details)}</p></div>` : ''}
   <div class="kpis"><div class="kpi"><small>${t('total')}</small><b>${money(c.tot)}</b></div><div class="kpi pos"><small>${t('paidSoFar')}</small><b>${money(c.paid)}</b></div><div class="kpi"><small>${t('remaining')}</small><b>${money(c.bal)}</b></div><div class="kpi"><small>${t('materials')}</small><b>${c.mb} / ${b.materials.length}</b></div></div>
   <div class="cols"><div class="card"><h2>${t('next')}</h2>${nx ? `<p class="sub">${esc(nx.title)}${nx.due_date ? ' · ' + fdate(nx.due_date) : ''}</p>` : `<p class="sub">${t('st_done')}</p>`}<div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.sd} / ${b.steps.length} ${t('steps').toLowerCase()}</small></div>
@@ -75,12 +78,19 @@ function estimate(c) {
   ${c.coOk.length ? `<h3 style="font-size:20px;margin:18px 0 6px">${t('changes')}</h3><table><tbody>${c.coOk.map(x => `<tr><td>${esc(x.title)} (${x.kind === 'lab' ? t('labor') : t('materials')})</td><td class="n">${money(x.amount)}</td></tr>`).join('')}</tbody></table>` : ''}
   <table style="margin-top:14px"><tfoot><tr><td>${t('materials')}</td><td class="n">${money(c.subM)}</td></tr><tr><td>${t('labor')}</td><td class="n">${money(c.subL)}</td></tr><tr><td>${t('taxMat')} (${esc(b.project.tax_rate)}%)</td><td class="n">${money(c.tax)}</td></tr><tr class="tot"><td>${t('total')}</td><td class="n">${money(c.tot)}</td></tr></tfoot></table></div>`;
 }
+function msDue(id) {
+  const L = (b.milestones || []).slice().sort((x, y) => x.sort - y.sort), i = L.findIndex(m => m.id === id); if (i < 0) return 0;
+  const paid = b.payments.reduce((a, x) => a + (+x.amount || 0), 0) + ((b.pay && b.pay.processing) || []).reduce((a, x) => a + (+x.amount || 0), 0);
+  const through = L.slice(0, i + 1).reduce((a, m) => a + (+m.amount || 0), 0);
+  return Math.round(Math.min(+L[i].amount || 0, Math.max(0, through - paid)) * 100) / 100;
+}
+const procFor = id => ((b.pay && b.pay.processing) || []).find(x => x.milestone_id === id);
 function pays(c) {
   const pc = c.tot ? Math.min(100, c.paid / c.tot * 100) : 0;
   return `<div class="card"><h2>${t('pays')}</h2><p class="sub">${t('paySub')}</p>
   <div class="kpis" style="margin:0"><div class="kpi pos"><small>${t('paidSoFar')}</small><b>${money(c.paid)}</b></div><div class="kpi"><small>${t('remaining')}</small><b>${money(c.bal)}</b></div><div class="kpi"><small>${t('total')}</small><b>${money(c.tot)}</b></div></div>
   <div class="bar" style="height:16px;margin-top:16px"><i style="width:${pc}%;background:var(--ok)"></i></div><p class="sub">${Math.round(pc)}% ${t('paidPct')}</p></div>
-  ${c.ms.length ? `<div class="card"><h2>${t('schedule')}</h2>${c.ms.map(m => `<div class="ms"><span class="dot ${m.st === 'paid' ? 'y' : ''}">✓</span><div><b>${esc(m.label)}</b><small>${m.st === 'next' && m.covered ? money(m.covered) + ' ' + t('coveredOf') + ' ' + money(m.amount) : ''}</small><span class="pill ${m.st}" style="margin-top:4px">${t('ms_' + m.st)}</span></div><span class="n">${money(m.amount)}</span></div>`).join('')}</div>` : ''}
+  ${c.ms.length ? `<div class="card"><h2>${t('schedule')}</h2>${b.pay && b.pay.on ? `<p class="sub">${t('payOnline')}</p>` : ''}${c.ms.map(m => { const due = msDue(m.id), proc = procFor(m.id); return `<div class="ms"><span class="dot ${m.st === 'paid' ? 'y' : ''}">✓</span><div><b>${esc(m.label)}</b><small>${m.st === 'next' && m.covered ? money(m.covered) + ' ' + t('coveredOf') + ' ' + money(m.amount) : ''}</small><span class="pill ${proc ? 'next' : m.st}" style="margin-top:4px">${proc ? t('payProc') : t('ms_' + m.st)}</span>${proc ? `<small class="sub" style="display:block">${t('payProcS')}</small>` : ''}</div><span class="n">${money(m.amount)}</span>${b.pay && b.pay.on && due >= 1 && !proc ? (payFor === m.id ? `<div class="paychoose"><p class="sub">${t('payHow').replace('{a}', money(due))}</p><button class="primary" data-paywith="ach" data-ms="${m.id}"${paying ? ' disabled aria-busy="true"' : ''}>${paying ? t('payGoing') : t('payAch')}</button><button class="btn2" data-paywith="card" data-ms="${m.id}"${paying ? ' disabled' : ''}>${t('payCard')}</button><small class="sub">${t('payNote')}</small><button class="linkbtn" data-paycancel>${t('cancel')}</button></div>` : `<div class="payrow"><button class="primary${m.st === 'next' ? ' glow' : ''}" data-payms="${m.id}">${t('payBtn').replace('{a}', money(due))}</button></div>`) : ''}</div>`; }).join('')}</div>` : ''}
   <div class="card"><h2>${t('history')}</h2>${b.payments.length ? `<table><thead><tr><th>${t('date')}</th><th>${t('note')}</th><th class="n">${t('amt')}</th></tr></thead><tbody>${b.payments.map(x => `<tr><td style="white-space:nowrap">${fdate(x.paid_on)}</td><td>${esc(x.note)}</td><td class="n">${money(x.amount)}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td colspan="2">${t('paidSoFar')}</td><td class="n">${money(c.paid)}</td></tr><tr><td colspan="2"><b>${t('remaining')}</b></td><td class="n"><b>${money(c.bal)}</b></td></tr></tfoot></table>` : `<p class="sub">${t('none')}</p>`}</div>`;
 }
 
@@ -133,7 +143,7 @@ async function load() {
     if (sb) { sib = sb; if (sib.length > 1 && !hashTok()) hub = true; }
     if (!d) { if (curTok !== tok) { curTok = tok; history.replaceState(null, '', location.pathname + location.search); return load(); } state = 'missing'; return render(); }
     if (sib && sib.length > 1) { const i = sib.findIndex(x => x.tok === curTok); if (i >= 0) sib[i] = { tok: curTok, d }; }
-    contact = d.contact || {}; b = { project: d.project, items: d.items, materials: d.materials, steps: d.steps, updates: d.updates, payments: d.payments, milestones: d.milestones, change_orders: d.change_orders, comments: d.comments, documents: d.documents || [] };
+    contact = d.contact || {}; b = { project: d.project, items: d.items, materials: d.materials, steps: d.steps, updates: d.updates, payments: d.payments, milestones: d.milestones, change_orders: d.change_orders, comments: d.comments, documents: d.documents || [], pay: d.pay || { on: false, processing: [] } };
     state = 'ok';
   } catch (e) { console.error(e); if (API.logError) API.logError(e.message || e, e.stack || ''); if (state !== 'ok') state = 'error'; }
   render();
@@ -142,8 +152,15 @@ async function load() {
 app.addEventListener('click', async e => {
   const x = e.target.closest('button'); if (!x || (x.type === 'submit' && x.form)) return; const d = x.dataset;
   if (d.lang) { S.setLang(d.lang); render(); }
+  else if (d.payms) { payFor = d.payms; render(); }
+  else if ('paycancel' in d) { payFor = null; render(); }
+  else if (d.paywith) {
+    if (paying) return; paying = true; render();
+    try { const r = await API.payCreate(curTok, d.ms, d.paywith, S.L); if (r && r.url) { location.href = r.url; return; } throw new Error('no_url'); }
+    catch (er) { paying = false; render(); const m = String(er.message || ''); S.toast(m === 'processing' ? t('payProc') : m === 'nothing_due' ? t('payNothing') : m === 'too_many' ? t('tooMany') : m === 'payments_off' || m === 'stripe_not_configured' ? t('payOff') : t('error')); }
+  }
   else if (d.dsresend) { x.disabled = true; try { await API.clientComment(curTok, (b.project.client_name || '').replace(/\s*\(.*\)\s*$/, ''), t('dsResendMsg')); S.toast(t('dsResendOk')); await load(); } catch (er) { x.disabled = false; S.toast(t('error') || 'Error'); } }
-  else if (d.goto) { const to = d.goto, gt = d.gotab || 'overview', was = curTok; curTok = to; S.vt(() => { hub = false; tab = gt; if (to !== was || !b || b.project.id !== (sib.find(z => z.tok === to) || {}).d?.project.id) { const y = sib.find(z => z.tok === to); if (y) { const v = y.d; b = { project: v.project, items: v.items, materials: v.materials, steps: v.steps, updates: v.updates, payments: v.payments, milestones: v.milestones, change_orders: v.change_orders, comments: v.comments, documents: v.documents || [] }; } } history.pushState(null, '', '#' + encodeURIComponent(to)); render(); scrollTo(0, 0); }); load(); }
+  else if (d.goto) { const to = d.goto, gt = d.gotab || 'overview', was = curTok; curTok = to; S.vt(() => { hub = false; tab = gt; if (to !== was || !b || b.project.id !== (sib.find(z => z.tok === to) || {}).d?.project.id) { const y = sib.find(z => z.tok === to); if (y) { const v = y.d; b = { project: v.project, items: v.items, materials: v.materials, steps: v.steps, updates: v.updates, payments: v.payments, milestones: v.milestones, change_orders: v.change_orders, comments: v.comments, documents: v.documents || [], pay: v.pay || { on: false, processing: [] } }; } } history.pushState(null, '', '#' + encodeURIComponent(to)); render(); scrollTo(0, 0); }); load(); }
   else if ('hub' in d) { S.vt(() => { hub = true; history.pushState(null, '', location.pathname + location.search); render(); scrollTo(0, 0); }); }
   else if (d.tab) { S.vt(() => { tab = d.tab; render(); }); $('.tabs')?.scrollIntoView({ block: 'start' }); }
   else if (d.mf) { mf = d.mf; render(); }
@@ -191,5 +208,6 @@ app.addEventListener('submit', async e => {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state === 'ok' && !signFor && !document.activeElement?.matches('input,textarea')) load(); });
 
 addEventListener('popstate', () => { const h = hashTok(); if (!sib || sib.length < 2) return; if (!h) { hub = true; render(); } else if (h !== curTok || hub) { hub = false; curTok = h; render(); load(); } });
+(() => { const q = new URLSearchParams(location.search), pv = q.get('paid'); if (pv === null) return; q.delete('paid'); history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); tab = 'pays'; setTimeout(() => S.toast(pv === '1' ? t('payThanks') : t('payCanceled')), 1200); })();
 render(); load(); if (tok) S.splash();
 }

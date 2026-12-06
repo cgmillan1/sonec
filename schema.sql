@@ -644,3 +644,9 @@ begin
 end $$;
 revoke all on function public.client_siblings(text) from public;
 grant execute on function public.client_siblings(text) to anon, authenticated;
+
+-- v9: online payments with Stripe Connect (applied as migration v9_stripe_payments).
+-- Tables stripe_accounts and stripe_checkouts (RLS: owner can read, only Edge Functions write),
+-- payments.stripe_session (unique, one payment per checkout), private_config.platform_fee_pct = 10,
+-- and client_project() returns pay = { on, processing[] }. Edge Functions: stripe-connect (JWT),
+-- pay-create (token, computes the amount on the server), stripe-webhook (verifies the Stripe signature).

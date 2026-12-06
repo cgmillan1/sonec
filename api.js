@@ -105,6 +105,16 @@
     async listLeads() { return ok(await sb.from('leads').select('*').order('created_at', { ascending: false }).limit(200)); },
     async submitLead(f) { ok(await sb.rpc('submit_lead', { who: f.name, tel: f.phone, mail: f.email, town: f.city, svc: f.service, msg: f.message, lng: f.lang })); },
     /* client side: no login, only the private token */
+    async payCreate(tok, milestone, method, lang) {
+      const { data, error } = await sb.functions.invoke('pay-create', { body: { tok, milestone, method, lang } });
+      if (error) { let code = 'error'; try { code = (await error.context.json()).error || code; } catch (_) {} throw new Error(code); }
+      return data;
+    },
+    async stripeConnect(action) {
+      const { data, error } = await sb.functions.invoke('stripe-connect', { body: { action } });
+      if (error) { let code = 'error'; try { code = (await error.context.json()).error || code; } catch (_) {} throw new Error(code); }
+      return data;
+    },
     async clientSiblings(tok) { const r = ok(await sb.rpc('client_siblings', { tok })); return Array.isArray(r) ? r : null; },
     async clientProject(tok) { clientTok = tok; const r = ok(await sb.rpc('client_project', { tok })); if (r) { lastClientSign = Date.now(); await clientFiles(); } return r; },
     async clientComment(tok, who, msg) { ok(await sb.rpc('client_comment', { tok, who, msg })); },
