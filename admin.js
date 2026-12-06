@@ -94,6 +94,9 @@ function settingsView() {
     ${pushSt === 'on' ? `<p class="okline">✓ ${t('pushIsOn')}</p>` : pushSt === 'unsupported' ? `<p class="sub">${t('pushNo')}</p>` : `<p class="sub">${t('pushS')}</p><div class="acts"><button class="primary" data-push>${t('pushOn')}</button></div>`}
     ${showInstall() ? `<div class="inst"><img src="icon-180.png" alt="" width="44" height="44"><div><b>${t('installT')}</b><p class="sub" style="margin:2px 0 0">${t('installS')}</p></div></div>` : ''}
     <button class="btn2" data-pwa-install hidden>${t('installApp')}</button></section>
+  <section class="card" id="stripe"><h2>${t('stT')}${stripeSt && stripeSt.live === false ? `<span class="sttest">${t('stTest')}</span>` : ''}</h2><p class="sub">${t('stS')}</p>
+    ${stripeSt === null ? `<p class="sub">${t('stLoading')}</p>` : stripeSt.error ? `<p class="sub">${t('stOff')}</p>` : !stripeSt.account ? `<div class="acts"><button class="primary" data-stripe="onboard">${t('stConnect')}</button></div>` : stripeSt.charges_enabled ? `<p class="stline ok">✓ ${t('stOn')}</p>${stripeSt.payouts_enabled ? '' : `<p class="stline wait">${t('stNoPayout')}</p>`}<div class="acts"><a class="btn2" href="https://dashboard.stripe.com/" target="_blank" rel="noopener">${t('stOpen')}</a></div>` : `<p class="stline wait">${stripeSt.details_submitted ? t('stPending') : ''}</p><div class="acts"><button class="primary" data-stripe="onboard">${t('stContinue')}</button></div>`}
+    <p class="hint">${t('stFeeNote')}</p></section>
   <section class="card"><h2>${t('privT')}</h2><label class="toggle-row"><input type="checkbox" id="usageon" ${window.Insights && window.Insights.isOff && window.Insights.isOff() ? '' : 'checked'}><span>${t('privUsage')}<small class="sub">${t('privUsageS')}</small></span></label>
     <p class="legal-links"><a href="${S.L === 'en' ? 'privacy.html' : 'privacidad.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Privacy' : 'Privacidad'}</a> · <a href="${S.L === 'en' ? 'terms.html' : 'terminos.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Terms' : 'Términos'}</a></p></section>
   <section class="card"><h2>${t('setMore')}</h2><div class="acts"><button class="btn2" data-sample>${t('sampleProject')}</button><button class="btn2" data-logout>${t('logout')}</button></div></section>
@@ -374,6 +377,7 @@ function render() {
   const key = ds.f ? `[data-t="${ds.t}"][data-id="${ds.id}"][data-f="${ds.f}"]` : ds.del ? `[data-del="${ds.del}"]` : (a && a.id ? '#' + a.id : null);
   const y = scrollY;
   app.innerHTML = view === 'setup' ? setup() : view === 'login' ? login() : view === 'home' ? home() : view === 'leads' ? leadsView() : view === 'settings' ? settingsView() : view === 'biz' ? topbar() + S.biz.view(B, leads, { stOf, isStale }).replace('<main>', '<main class="withnav">') + appnav() : view === 'project' ? project() : S.skeleton(4);
+  if (view === 'home' && /^#stripe/.test(location.hash)) { try { history.replaceState(null, '', location.pathname); } catch (_) {} view = 'settings'; loadStripe(); return render(); }
   if (view !== lastView) { const mn = app.querySelector('main.withnav'); if (mn) mn.classList.add('enter'); lastView = view; }
   document.title = 'Sonec · ' + t('contractor');
   scrollTo(0, y);
@@ -413,7 +417,8 @@ async function freshInBackground() {
 }
 addEventListener('online', async () => { if (!offline) return; try { await loadAll(); if (['home', 'biz', 'leads', 'settings'].includes(view)) render(); else if (view === 'project' && cur) openProject(cur.project.id); S.toast(t('backOnline')); } catch (_) {} });
 /* notificaciones al celular */
-let pushSt = 'unknown', lastView = '';
+let pushSt = 'unknown', lastView = '', stripeSt = null;
+async function loadStripe() { try { stripeSt = await API.stripeConnect('status'); } catch (e) { stripeSt = { error: String(e.message || e) }; } if (view === 'settings') render(); }
 const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const pushHidden = () => { try { return !!localStorage.getItem('sonec-nopush'); } catch (_) { return false; } };
 async function checkPush() {
@@ -547,7 +552,8 @@ app.addEventListener('click', async e => {
   if (guard) { b.dataset.busy = '1'; b.disabled = true; }
   try {
     if (d.lang) { S.setLang(d.lang); render(); }
-    else if (d.nav) { const to = d.nav; if (view === to) { scrollTo({ top: 0, behavior: 'smooth' }); return; } S.vt(() => { view = to; cur = null; creating = false; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); scrollTo(0, 0); }); }
+    else if (d.stripe) { x.disabled = true; try { const r = await API.stripeConnect(d.stripe); if (r && r.url) { location.href = r.url; return; } } catch (er) { S.toast(t('stOff')); } x.disabled = false; }
+    else if (d.nav) { const to = d.nav; if (to === 'settings') loadStripe(); if (view === to) { scrollTo({ top: 0, behavior: 'smooth' }); return; } S.vt(() => { view = to; cur = null; creating = false; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); scrollTo(0, 0); }); }
     else if ('logout' in d) { await API.signOut(); try { localStorage.removeItem(CACHE_K); } catch (_) {} B = []; cur = null; view = 'login'; render(); }
     else if ('hideinstall' in d) { try { localStorage.setItem('sonec-noinstall', '1'); } catch (_) {} render(); }
     else if (d.visit) { visitFor = d.visit; render(); $('#vf-at')?.focus(); }
