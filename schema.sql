@@ -664,3 +664,6 @@ grant execute on function public.client_siblings(text) to anon, authenticated;
 -- Lo pagado se aplica por orden a las etapas (pagado, parcial, siguiente, pendiente), igual que pay-create.
 -- Cada pago registrado en el panel guarda su recibo PDF en el bucket docs (<project_id>/recibo-...pdf).
 -- client_project devuelve milestone_id de cada pago, nunca la separacion material/mano de obra.
+
+-- v13 (dic 2026): client_project devuelve method y receipt_file de cada pago; client-files firma esos recibos
+-- para que el cliente los vea en su portal (Dinero > Pagos > Ver recibo). proyecto.html?p=TOKEN&tab=pays abre en Pagos.
