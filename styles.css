@@ -674,3 +674,77 @@ button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-
 .cbar button,.ctabs button{white-space:nowrap}
 .ring.ring-s small{font-size:12px}
 .linkbtn{border:0;background:none;padding:6px 0;min-height:36px;color:var(--cu2);font-weight:600}
+/* ---- Pagos v2: colores por estado ---- */
+:root{--okc:#1f8a4c;--okbg:light-dark(#e3f4ea,#10291b);--ptc:#b7791f;--ptbg:light-dark(#fdf1dc,#2b2111);--nxc:var(--cu);--nxbg:light-dark(#fbe9dc,#2a1a10);--lac:light-dark(#8a8780,#77746e)}
+.paysum{margin:0 0 14px;padding:18px;border-radius:18px;background:light-dark(#1b1b1f,#1b1b1f);color:#f4f1ec}
+.ps-row{display:flex;justify-content:space-between;gap:12px}.ps-row small{display:block;font-size:13px;color:#b9b5ae}.ps-r{text-align:end}
+.ps-in{font-size:30px;color:#6fd69a;font-variant-numeric:tabular-nums}.ps-due{font-size:30px;color:#f3a26a;font-variant-numeric:tabular-nums}
+.ps-bar{height:12px;margin:12px 0 6px;border-radius:99px;background:#34343a;overflow:hidden}.ps-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2fae68,#6fd69a)}
+.ps-of{margin:0;font-size:13px;color:#b9b5ae}
+.ps-split{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:12px;padding-top:12px;border-top:1px solid #34343a;font-size:14px}.ps-split b{margin-right:8px}
+.sw-mat,.sw-lab,.sw-no{display:inline-block;width:10px;height:10px;border-radius:3px;background:#4f8ef7;vertical-align:0}.sw-lab{background:#c98bf0}.sw-no{background:#8a8780}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.cardhead h2{margin:0}
+.btn2.sm{min-height:40px;padding:0 14px;font-size:14px}.btn2.wide{width:100%;margin-top:12px;min-height:48px}
+.mslist{display:grid;gap:10px;margin-top:12px}
+.mscard{position:relative;padding:14px 14px 14px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.mscard::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--lac)}
+.mscard.st-paid{background:var(--okbg);border-color:transparent}.mscard.st-paid::before{background:var(--okc)}
+.mscard.st-partial{background:var(--ptbg);border-color:transparent}.mscard.st-partial::before{background:var(--ptc)}
+.mscard.st-next{background:var(--nxbg);border-color:var(--nxc)}.mscard.st-next::before{background:var(--nxc)}
+.msc-top{display:flex;align-items:center;gap:10px}
+.msc-ico{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--lac);color:#fff}
+.msc-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.st-paid .msc-ico{background:var(--okc)}.st-partial .msc-ico{background:var(--ptc)}.st-partial .msc-ico svg{fill:currentColor;stroke:none}.st-next .msc-ico{background:var(--nxc)}
+.msc-t{flex:1;min-width:0}.msc-t b{display:block;font-size:16px;line-height:1.25}
+.msc-pill{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--line);color:var(--mute)}
+.st-paid .msc-pill{background:var(--okc);color:#fff}.st-partial .msc-pill{background:var(--ptc);color:#fff}.st-next .msc-pill{background:var(--nxc);color:#fff}
+.msc-amt{flex:none;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.msc-bar{height:8px;margin:12px 0 6px;border-radius:99px;background:light-dark(#f3dfb8,#3d2f18);overflow:hidden}.msc-bar i{display:block;height:100%;background:var(--ptc)}
+.msc-line{margin:8px 0 0;font-size:14px}.st-paid .msc-line{color:var(--okc);font-weight:600}
+.msc-pays{margin:8px 0 0;font-size:13px;color:var(--mute);line-height:1.5}
+.msc-acts{display:flex;gap:8px;margin-top:12px}.msc-acts>*{min-height:46px}.msc-acts .primary,.msc-acts .btn2:first-child{flex:1}
+.payrow2{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.payrow2:first-of-type{border-top:0}
+.pr-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pr-main b{font-size:18px;color:var(--okc);font-variant-numeric:tabular-nums}.pr-main small{color:var(--mute);font-size:13px}
+.pr-split{display:flex;align-items:center;gap:5px}.pr-acts{display:flex;gap:6px;align-items:center}
+/* hoja de registrar pago */
+.psheet .in-box{max-height:92vh;overflow:auto}
+.psheet h2{margin:0 0 2px}.psheet fieldset{border:0;padding:0;margin:12px 0 0}.psheet legend{font-weight:700;margin-bottom:8px}
+.ps-amtl{display:block;font-weight:700;margin-top:8px}
+.ps-amtw{display:flex;align-items:center;gap:6px;margin-top:6px;padding:0 14px;border:2px solid var(--cu);border-radius:14px;background:var(--bg)}
+.ps-amtw span{font-size:26px;font-weight:800;color:var(--mute)}.ps-amtw input{flex:1;min-width:0;border:0;background:none;font-size:30px;font-weight:800;padding:10px 0;outline:none;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chipb,.chipr span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.chipr{position:relative}.chipr input{position:absolute;opacity:0;width:1px;height:1px}
+.chipr input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chipr input:focus-visible+span{outline:2px solid var(--cu);outline-offset:2px}
+.ps-st{min-height:22px;margin:10px 0 0;font-weight:700;font-size:14px}.ps-st.ok{color:var(--okc)}.ps-st.part{color:var(--ptc)}
+.ps-cust{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.ps-cust input{font-size:16px}
+.ps-splitp{margin:10px 0 0;font-size:14px}
+.psheet .grid2{margin-top:14px}.psheet .grid2 input{font-size:16px}
+/* ---- acciones rapidas y voz ---- */
+.qa{padding:16px}
+.qa h2{margin:0 0 12px;font-size:19px}
+.micbtn{display:flex;width:100%;justify-content:center;margin-top:10px;align-items:center;gap:10px;min-height:52px;padding:0 16px;border:0;border-radius:999px;background:var(--cu);color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(201,104,46,.35)}
+.micbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa-grid button{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;line-height:1.2;text-align:start}
+.qa-grid button:active{transform:scale(.98)}
+.qa-grid svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--cu);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qa-sm{margin:4px 0 14px}
+.qpick{display:grid;gap:8px;margin:4px 0 16px;max-height:50vh;overflow:auto}
+.qpick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-align:start}
+.qpick b{font-size:16px}.qpick small{color:var(--mute)}
+.qmic{width:72px;height:72px;margin:4px auto 6px;border-radius:50%;display:grid;place-items:center;background:var(--cu);color:#fff}
+.qmic svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.qmic.on{animation:qpulse 1.4s ease-out infinite}
+@keyframes qpulse{0%{box-shadow:0 0 0 0 rgba(201,104,46,.55)}100%{box-shadow:0 0 0 22px rgba(201,104,46,0)}}
+.qsheet h2{text-align:center}.qsaid{text-align:center;min-height:44px}
+.qtype{display:flex;gap:8px;margin:6px 0 14px}.qtype input{flex:1;min-width:0;font-size:16px;min-height:48px}.qtype .primary{min-height:48px;padding:0 18px}
+.qhit{animation:qhit 1.6s ease-out}
+@keyframes qhit{0%,30%{box-shadow:0 0 0 3px var(--cu)}100%{box-shadow:0 0 0 3px transparent}}
+@media(prefers-reduced-motion:reduce){.qmic.on,.qhit{animation:none}.qhit{box-shadow:0 0 0 3px var(--cu)}}
+.psheet label{display:block;font-weight:600;font-size:14px}
+.psheet .ps-cust input,.psheet .grid2 input{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px}
+.psheet .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ps-split .sw-no+*{white-space:nowrap}
+.pill.partial{background:#fdf1dc;color:#7a4e0f}

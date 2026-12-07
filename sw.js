@@ -1,8 +1,8 @@
 /* Sonec service worker: guarda la app del contratista en el teléfono para abrirla sin señal,
    y muestra las notificaciones. Las llamadas a Supabase nunca se guardan aquí. */
-const VERSION = 's13';
+const VERSION = 's17';
 const CACHE = 'sonec-shell-' + VERSION, RUNTIME = 'sonec-rt-' + VERSION;
-const PRECACHE = ['admin.html', 'admin.js', 'api.js', 'biz.js', 'config.js', 'insights.js', 'manifest.webmanifest', 'offline.html', 'pdf.js', 'pwa.js', 'receipt.js', 'shared.js', 'styles.css', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'vendor/jspdf.umd.min.js', 'vendor/supabase.js'];
+const PRECACHE = ['admin.html', 'admin.js', 'api.js', 'biz.js', 'config.js', 'insights.js', 'manifest.webmanifest', 'offline.html', 'pdf.js', 'pwa.js', 'quick.js', 'receipt.js', 'shared.js', 'styles.css', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'vendor/jspdf.umd.min.js', 'vendor/supabase.js'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(PRECACHE.map(u => c.add(new Request(u, { cache: 'reload' })))))); });
 self.addEventListener('activate', e => { e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== CACHE && k !== RUNTIME) await caches.delete(k); await self.clients.claim(); })()); });

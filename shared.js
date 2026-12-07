@@ -7,7 +7,7 @@ es: {
  done:'completado',start:'Inicio',end:'Entrega estimada',st_estimate_sent:'Estimado enviado',st_estimate_accepted:'Estimado aceptado',st_progress:'En progreso',st_done:'Terminado',st_planning:'Estimado enviado',st_paused:'En progreso',
  total:'Total del proyecto',labor:'Mano de obra',subtotal:'Subtotal',taxMat:'Impuesto sobre materiales',desc:'Concepto',qty:'Cant.',price:'Precio',amount:'Importe',
  paidSoFar:'Has pagado',remaining:'Falta por pagar',paidPct:'del total pagado',history:'Historial de pagos',date:'Fecha',note:'Nota',amt:'Monto',
- schedule:'Calendario de pagos',ms_paid:'Pagado',ms_next:'Siguiente pago',ms_later:'Pendiente',coveredOf:'cubierto de',
+ schedule:'Calendario de pagos',ms_paid:'Pagado',ms_next:'Siguiente pago',ms_later:'Pendiente',ms_partial:'Pago parcial',coveredOf:'cubierto de',
  estSub:'Detalle del trabajo cotizado.',paySub:'Lo que has pagado y lo que falta por pagar.',matSub:'Todo lo necesario para tu proyecto y lo que ya compramos.',
  all:'Todos',pending:'Por comprar',purchased:'Comprado',stepsSub:'Lo que ya hicimos y lo que sigue.',taken:'Pasos realizados',next:'Pasos pendientes',
  updSub:'Notas y fotos del equipo sobre tu proyecto.',contact:'¿Preguntas? Contáctanos',none:'Nada por aquí todavía.',
@@ -45,7 +45,7 @@ en: {
  done:'complete',start:'Start',end:'Estimated completion',st_estimate_sent:'Estimate sent',st_estimate_accepted:'Estimate accepted',st_progress:'In progress',st_done:'Completed',st_planning:'Estimate sent',st_paused:'In progress',
  total:'Project total',labor:'Labor',subtotal:'Subtotal',taxMat:'Tax on materials',desc:'Description',qty:'Qty',price:'Price',amount:'Amount',
  paidSoFar:'You have paid',remaining:'Still due',paidPct:'of the total paid',history:'Payment history',date:'Date',note:'Note',amt:'Amount',
- schedule:'Payment schedule',ms_paid:'Paid',ms_next:'Next payment',ms_later:'Upcoming',coveredOf:'covered of',
+ schedule:'Payment schedule',ms_paid:'Paid',ms_next:'Next payment',ms_later:'Upcoming',ms_partial:'Partly paid',coveredOf:'covered of',
  estSub:'Quoted work, line by line.',paySub:'What you have paid and what is still due.',matSub:'Everything your project needs and what we already bought.',
  all:'All',pending:'To buy',purchased:'Purchased',stepsSub:'What we have done and what comes next.',taken:'Steps completed',next:'Steps remaining',
  updSub:'Notes and photos from the crew about your project.',contact:'Questions? Contact us',none:'Nothing here yet.',
@@ -147,8 +147,10 @@ S.calc = function (b) {
   let cum = 0, nextSet = false;
   r.ms = (b.milestones || []).slice().sort((a, b) => (a.sort || 0) - (b.sort || 0)).map(m => {
     const before = cum; cum += +m.amount || 0;
-    let st = 'later'; if (paid >= cum - 0.005) st = 'paid'; else if (!nextSet) { st = 'next'; nextSet = true; }
-    return { ...m, st, covered: Math.max(0, Math.min(+m.amount || 0, paid - before)) };
+    // lo pagado se aplica en orden: cada etapa queda pagada, parcial, siguiente o pendiente
+    const covered = Math.max(0, Math.min(+m.amount || 0, paid - before)), left = Math.max(0, (+m.amount || 0) - covered);
+    let st = 'later'; if (paid >= cum - 0.005) st = 'paid'; else if (!nextSet) { st = covered > 0.004 ? 'partial' : 'next'; nextSet = true; }
+    return { ...m, st, covered, left, pays: (b.payments || []).filter(x => x.milestone_id === m.id) };
   });
   r.msTotal = cum;
   return r;

@@ -24,7 +24,7 @@ async function markPaid(sessionId: string) {
   if (!c || c.status === "paid") return;
   const method = c.method === "ach" ? "banco" : "tarjeta";
   const { data: pay, error } = await db.from("payments")
-    .insert({ project_id: c.project_id, paid_on: today(), note: `Pago en línea (${method}) · ${c.label}`, amount: c.amount, stripe_session: sessionId })
+    .insert({ project_id: c.project_id, paid_on: today(), note: `Pago en línea (${method}) · ${c.label}`, amount: c.amount, stripe_session: sessionId, milestone_id: c.milestone_id || null, method: c.method === "ach" ? "Banco (en línea)" : "Tarjeta (en línea)" })
     .select("id").maybeSingle();
   let pid = pay?.id;
   if (error) { const { data: ex } = await db.from("payments").select("id").eq("stripe_session", sessionId).maybeSingle(); pid = ex?.id; }

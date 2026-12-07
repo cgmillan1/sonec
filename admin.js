@@ -17,8 +17,8 @@ const shareOf = c => { const s = c.sub * pct() / 100, r = c.tot > 0 ? Math.min(1
 const kinds = () => [['mat', t('materials')], ['lab', t('labor')]];
 const kpi = (l, v, cls = '', e = '') => `<div class="kpi ${cls}"><small>${l}</small><b>${money(v)}</b>${e ? `<em>${e}</em>` : ''}</div>`;
 /* ---------- UI v2: compact summaries (no cents), dropdown menus ---------- */
-Object.assign(SONEC.T.es, { tgDash: 'Resumen', tgMoney: 'Dinero', tgWork: 'Obra', tgDocs: 'Docs', tgMsgs: 'Mensajes', tgClient: 'Cliente', ts_estimate: 'Estimado', ts_pays: 'Pagos', ts_money: 'Gastos', ts_changes: 'Cambios', ts_progress: 'Avance', ts_materials: 'Materiales', sharePortal: 'Compartir', copyLink: 'Copiar enlace del portal', sendWa: 'Mandar por WhatsApp', sendSms: 'Mandar por texto', sendMail: 'Mandar por correo', openPortal: 'Ver como el cliente', addContact: 'Agregar teléfono o correo', noEstYet: 'Sin estimado todavía', uiContact: 'Contactar', uiMore: 'Más opciones', uiSummary: 'Resumen', uiNeeds: 'Próximos pasos', uiAddExpense: '+ Registrar gasto', uiAddPay: '+ Registrar pago', uiCompanyData: 'Datos de la empresa y comisión' });
-Object.assign(SONEC.T.en, { tgDash: 'Overview', tgMoney: 'Money', tgWork: 'Work', tgDocs: 'Docs', tgMsgs: 'Messages', tgClient: 'Client', ts_estimate: 'Estimate', ts_pays: 'Payments', ts_money: 'Expenses', ts_changes: 'Changes', ts_progress: 'Progress', ts_materials: 'Materials', sharePortal: 'Share', copyLink: 'Copy portal link', sendWa: 'Send by WhatsApp', sendSms: 'Send by text', sendMail: 'Send by email', openPortal: 'See it as the client', addContact: 'Add phone or email', noEstYet: 'No estimate yet', uiContact: 'Contact', uiMore: 'More options', uiSummary: 'Summary', uiNeeds: 'Next steps', uiAddExpense: '+ Log expense', uiAddPay: '+ Log payment', uiCompanyData: 'Company details and commission' });
+Object.assign(SONEC.T.es, { payAll: 'Todo', stageN: 'Etapa {n}', paidOf: 'Pagado {a} de {b}', stillDue: 'Falta {a}', paidFull: 'Pagado completo', logPayBtn: 'Registrar pago', mat: 'Material', lab: 'Mano de obra', noSplit: 'Sin separar', doneEdit: 'Listo', noMs: 'Todavía no hay etapas de pago.', logOtherPay: 'Registrar otro pago', half: 'La mitad', payMethod: '¿Cómo pagó?', whereGoes: '¿A dónde va el dinero?', spEst: 'Según el estimado ({p}% material)', spMat: 'Todo material', spLab: 'Todo mano de obra', spCustom: 'Yo lo divido', savePay: 'Guardar pago', savingPay: 'Guardando y creando el recibo…', willBeFull: 'Con esto la etapa queda pagada completa.', willBePart: 'Pago parcial: faltarán {a} de esta etapa.', payOkRcpt: 'Pago guardado. El recibo quedó guardado en el historial.', saveErr: 'No se pudo guardar. Revisa la conexión e inténtalo otra vez.', tgDash: 'Resumen', tgMoney: 'Dinero', tgWork: 'Obra', tgDocs: 'Docs', tgMsgs: 'Mensajes', tgClient: 'Cliente', ts_estimate: 'Estimado', ts_pays: 'Pagos', ts_money: 'Gastos', ts_changes: 'Cambios', ts_progress: 'Avance', ts_materials: 'Materiales', sharePortal: 'Compartir', copyLink: 'Copiar enlace del portal', sendWa: 'Mandar por WhatsApp', sendSms: 'Mandar por texto', sendMail: 'Mandar por correo', openPortal: 'Ver como el cliente', addContact: 'Agregar teléfono o correo', noEstYet: 'Sin estimado todavía', uiContact: 'Contactar', uiMore: 'Más opciones', uiSummary: 'Resumen', uiNeeds: 'Próximos pasos', uiAddExpense: '+ Registrar gasto', uiAddPay: '+ Registrar pago', uiCompanyData: 'Datos de la empresa y comisión' });
+Object.assign(SONEC.T.en, { payAll: 'All', stageN: 'Stage {n}', paidOf: 'Paid {a} of {b}', stillDue: '{a} left', paidFull: 'Paid in full', logPayBtn: 'Log payment', mat: 'Materials', lab: 'Labor', noSplit: 'Not split', doneEdit: 'Done', noMs: 'No payment stages yet.', logOtherPay: 'Log another payment', half: 'Half', payMethod: 'How did they pay?', whereGoes: 'Where does the money go?', spEst: 'Like the estimate ({p}% materials)', spMat: 'All materials', spLab: 'All labor', spCustom: 'I will split it', savePay: 'Save payment', savingPay: 'Saving and making the receipt…', willBeFull: 'This pays the stage in full.', willBePart: 'Partial payment: {a} of this stage will still be due.', payOkRcpt: 'Payment saved. The receipt is saved in the history.', saveErr: 'Could not save. Check the connection and try again.', tgDash: 'Overview', tgMoney: 'Money', tgWork: 'Work', tgDocs: 'Docs', tgMsgs: 'Messages', tgClient: 'Client', ts_estimate: 'Estimate', ts_pays: 'Payments', ts_money: 'Expenses', ts_changes: 'Changes', ts_progress: 'Progress', ts_materials: 'Materials', sharePortal: 'Share', copyLink: 'Copy portal link', sendWa: 'Send by WhatsApp', sendSms: 'Send by text', sendMail: 'Send by email', openPortal: 'See it as the client', addContact: 'Add phone or email', noEstYet: 'No estimate yet', uiContact: 'Contact', uiMore: 'More options', uiSummary: 'Summary', uiNeeds: 'Next steps', uiAddExpense: '+ Log expense', uiAddPay: '+ Log payment', uiCompanyData: 'Company details and commission' });
 const m0 = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Math.round(+n || 0));
 const stat = (l, v, cls = '', e = '') => `<div class="st ${cls}"><small>${l}</small><b>${m0(v)}</b>${e ? `<em>${e}</em>` : ''}</div>`;
 const line = (l, v, cls = '', e = '') => `<div class="ln ${cls}"><span>${l}${e ? ` <em>${e}</em>` : ''}</span><b>${m0(v)}</b></div>`;
@@ -75,6 +75,7 @@ function home() {
   return topbar() + `<main class="withnav"><div class="wrap">
   <div class="secthead"><h1>${t('projects')}</h1>${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div>
   ${creating ? newForm() : ''}
+  ${B.length && !creating && window.SonecQuick ? SonecQuick.home() : ''}
   ${leadBits.length ? `<button class="leadban${nStale ? ' hot' : ''}" data-nav="leads"><span class="lb-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO.leads}</svg></span><span><b>${t('hLeadsT')}</b><small>${leadBits.join(' · ')}</small></span><span aria-hidden="true" class="lb-go">›</span></button>` : ''}
   <div class="homegrid">${B.length ? `<section class="card sum"><div class="sts">${stat(t('receivable'), sum('bal'))}${stat(t('profit'), sum('profit'), sum('profit') < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contracts'), sum('tot'))}${line(t('collected'), sum('paid'))}${line(t('spent'), sum('spent'))}</div>${(() => { const sh = cs.map(shareOf), tot = k => sh.reduce((x, y) => x + y[k], 0); return shareFold({ s: tot('s'), earned: tot('earned'), pending: tot('pending'), after: tot('after') }); })()}</section>` : ''}
   ${up.length ? `<div class="card week"><h2>${t('uiNeeds')}</h2><ul>${up.slice(0, 5).map(s => `<li><time style="${s.late ? 'color:#d0503a' : ''}">${new Date(s.due_date + 'T12:00').toLocaleDateString(S.L === 'en' ? 'en-US' : 'es-MX', { month: 'short', day: 'numeric' })}</time><div><b>${esc(s.title)}</b><small>${esc(s.pt)}</small></div></li>`).join('')}</ul></div>` : ''}</div>
@@ -270,12 +271,88 @@ async function billDoc(type, id) {
   }
   await S.docs.download('invoice', snap); S.toast(t('docMade'));
 }
+// ---- Pagos: calendario con colores, pago completo o parcial, a donde va el dinero y recibo guardado ----
+let msEdit = false;
+const PAYM = ['Zelle', 'Efectivo', 'Cheque', 'Transferencia', 'Tarjeta', 'Otro'];
+const PAYM_EN = { Efectivo: 'Cash', Cheque: 'Check', Transferencia: 'Bank transfer', Tarjeta: 'Card', Otro: 'Other' };
+const payM = m => S.L === 'en' ? (PAYM_EN[m] || m) : m;
+function estMix() { // parte de material segun el estimado (0 a 1)
+  const it = cur.items || []; let lab = 0, mat = 0;
+  it.forEach(i => { const v = (+i.qty || 0) * (+i.price || 0); if (i.kind === 'lab') lab += v; else mat += v; });
+  return lab + mat > 0 ? mat / (lab + mat) : 0.5;
+}
 function cPays() {
-  const c = S.calc(cur);
-  return `<div class="kpis">${kpi(t('contract'), c.tot)}${kpi(t('collected'), c.paid, 'pos')}${kpi(t('receivable'), c.bal)}</div>` + payForm() +
-  `<div class="card"><h2>${t('schedule')}</h2><p class="sub">${t('msHint')} ${t('scheduleTotal')}: <b>${money(c.msTotal)}</b> · ${t('contract')}: <b>${money(c.tot)}</b></p>
-  ${c.ms.map(m => `<div class="row r-ms wi">${fld('milestones', m, 'label', 'text', 'lb2')}${fld('milestones', m, 'amount', 'number', 'am')}<span class="pill ${m.st}">${t('ms_' + m.st)}</span>${m.st === 'paid' ? '<span></span>' : `<button class="btn2 ib" data-inv="${m.id}">${t('invoiceBtn')}</button>`}${del('milestones', m.id)}</div>`).join('')}<button class="add" data-add="milestones">${t('addMs')}</button>${c.ms.length ? `<p class="hint">${t('invoiceHint')}</p>` : ''}</div>
-  <div class="card"><h2>${t('history')}</h2>${paySorted().map(x => `<div class="row r-pay wi">${fld('payments', x, 'paid_on', 'date', 'dt')}${fld('payments', x, 'note', 'text', 'nt')}${fld('payments', x, 'amount', 'number', 'am')}<button class="btn2 ib" data-rcpt="${x.id}">${t('receiptBtn')}</button>${del('payments', x.id)}</div>`).join('') || `<p class="sub">${t('none')}</p>`}</div>`;
+  const c = S.calc(cur), pays = paySorted(), pct = c.tot > 0 ? Math.min(100, Math.round(c.paid / c.tot * 100)) : 0;
+  const matIn = pays.reduce((a, x) => a + (+x.material_amount || 0), 0), labIn = pays.reduce((a, x) => a + (+x.labor_amount || 0), 0), noSplit = Math.max(0, c.paid - matIn - labIn);
+  const ico = { paid: '<path d="m6 12 4 4 8-9"/>', partial: '<path d="M12 4a8 8 0 1 0 8 8h-8z"/>', next: '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/>', later: '<circle cx="12" cy="12" r="8"/>' };
+  const card = (m, i) => `<div class="mscard st-${m.st}"><div class="msc-top"><span class="msc-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ico[m.st]}</svg></span><div class="msc-t"><b>${esc(m.label || t('stageN').replace('{n}', i + 1))}</b><span class="msc-pill">${t('ms_' + m.st)}</span></div><span class="msc-amt">${m0(m.amount)}</span></div>
+    ${m.st === 'partial' ? `<div class="msc-bar" role="img" aria-label="${Math.round(m.covered / m.amount * 100)}%"><i style="width:${Math.round(m.covered / m.amount * 100)}%"></i></div><p class="msc-line">${t('paidOf').replace('{a}', m0(m.covered)).replace('{b}', m0(m.amount))} · <b>${t('stillDue').replace('{a}', m0(m.left))}</b></p>` : ''}
+    ${m.st === 'paid' ? `<p class="msc-line">${t('paidFull')}</p>` : ''}
+    ${m.pays.length ? `<p class="msc-pays">${m.pays.map(x => `${fdate(x.paid_on)} · ${m0(x.amount)}${x.method ? ' · ' + esc(payM(x.method)) : ''}`).join('<br>')}</p>` : ''}
+    ${m.st !== 'paid' ? `<div class="msc-acts"><button class="${m.st === 'next' || m.st === 'partial' ? 'primary' : 'btn2'}" data-paysheet="${m.id}">${t('logPayBtn')}</button><button class="btn2" data-inv="${m.id}">${t('invoiceBtn')}</button></div>` : ''}</div>`;
+  return `<section class="paysum"><div class="ps-row"><div><small>${t('collected')}</small><b class="ps-in">${m0(c.paid)}</b></div><div class="ps-r"><small>${t('receivable')}</small><b class="ps-due">${m0(c.bal)}</b></div></div>
+    <div class="ps-bar" role="img" aria-label="${pct}% ${t('collected')}"><i style="width:${pct}%"></i></div><p class="ps-of">${pct}% ${t('of')} ${m0(c.tot)}</p>
+    ${c.paid ? `<div class="ps-split"><span class="sw-mat"></span>${t('mat')} <b>${m0(matIn)}</b><span class="sw-lab"></span>${t('lab')} <b>${m0(labIn)}</b>${noSplit > 0.5 ? `<span class="sw-no"></span>${t('noSplit')} <b>${m0(noSplit)}</b>` : ''}</div>` : ''}</section>
+  <div class="card"><div class="cardhead"><h2>${t('schedule')}</h2><button class="btn2 sm" data-msedit aria-pressed="${msEdit}">${msEdit ? t('doneEdit') : t('edit')}</button></div>
+    ${msEdit ? `<p class="sub">${t('msHint')} ${t('scheduleTotal')}: <b>${money(c.msTotal)}</b> · ${t('contract')}: <b>${money(c.tot)}</b></p>${c.ms.map(m => `<div class="row r-ms wi">${fld('milestones', m, 'label', 'text', 'lb2')}${fld('milestones', m, 'amount', 'number', 'am')}<span></span><span></span>${del('milestones', m.id)}</div>`).join('')}<button class="add" data-add="milestones">${t('addMs')}</button>`
+      : c.ms.length ? `<div class="mslist">${c.ms.map(card).join('')}</div>` : `<p class="sub">${t('noMs')}</p><button class="add" data-msedit>${t('addMs')}</button>`}
+    ${!msEdit ? `<button class="btn2 wide" data-paysheet="">${t('logOtherPay')}</button>` : ''}</div>
+  <div class="card"><h2>${t('history')}</h2>${pays.slice().reverse().map(x => `<div class="payrow2"><div class="pr-main"><b>${m0(x.amount)}</b><small>${fdate(x.paid_on)}${x.method ? ' · ' + esc(payM(x.method)) : ''}${x.milestone_id ? ' · ' + esc((c.ms.find(m => m.id === x.milestone_id) || {}).label || '') : ''}</small>${(+x.material_amount || +x.labor_amount) ? `<small class="pr-split"><span class="sw-mat"></span>${m0(x.material_amount)} <span class="sw-lab"></span>${m0(x.labor_amount)}</small>` : ''}${x.note ? `<small>${esc(x.note)}</small>` : ''}</div>
+    <div class="pr-acts">${x.receipt_file ? `<button class="btn2 sm" data-rcptfile="${esc(x.receipt_file)}">${t('receiptBtn')}</button>` : `<button class="btn2 sm" data-rcpt="${x.id}">${t('receiptBtn')}</button>`}${del('payments', x.id)}</div></div>`).join('') || `<p class="sub">${t('none')}</p>`}</div>`;
+}
+function paySheet(msId) {
+  const c = S.calc(cur), m = c.ms.find(x => x.id === msId) || null, due = m ? m.left : Math.max(0, c.bal), mix = estMix();
+  const el = document.createElement('div'); el.className = 'insheet psheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'ps-h');
+  const chip = (name, v, lab, on) => `<label class="chipr"><input type="radio" name="${name}" value="${esc(v)}"${on ? ' checked' : ''}><span>${lab}</span></label>`;
+  el.innerHTML = `<form class="in-box" id="psf"><h2 id="ps-h">${t('logPayBtn')}</h2><p>${m ? esc(m.label) + ' · ' : ''}${t('stillDue').replace('{a}', m0(due))}</p>
+    <label class="ps-amtl">${t('amt')}<span class="ps-amtw"><span aria-hidden="true">$</span><input id="ps-amt" type="number" inputmode="decimal" step="any" min="0" value="${due > 0 ? Math.round(due * 100) / 100 : ''}"></span></label>
+    ${due > 0 ? `<div class="chips"><button type="button" class="chipb" data-psamt="${due}">${t('payAll')} ${m0(due)}</button><button type="button" class="chipb" data-psamt="${Math.round(due / 2 * 100) / 100}">${t('half')} ${m0(due / 2)}</button></div>` : ''}
+    <p class="ps-st" id="ps-st" aria-live="polite"></p>
+    <fieldset><legend>${t('payMethod')}</legend><div class="chips">${PAYM.map((x, i) => chip('ps-m', x, payM(x), i === 0)).join('')}</div></fieldset>
+    <fieldset><legend>${t('whereGoes')}</legend><div class="chips">${chip('ps-sp', 'est', t('spEst').replace('{p}', Math.round(mix * 100)), 1)}${chip('ps-sp', 'mat', t('spMat'))}${chip('ps-sp', 'lab', t('spLab'))}${chip('ps-sp', 'custom', t('spCustom'))}</div>
+      <div class="ps-cust" id="ps-cust" hidden><label>${t('mat')}<input id="ps-mat" type="number" inputmode="decimal" step="any" min="0"></label><label>${t('lab')}<input id="ps-lab" type="number" inputmode="decimal" step="any" min="0"></label></div>
+      <p class="ps-splitp" id="ps-splitp"></p></fieldset>
+    <div class="grid2"><label>${t('date')}<input id="ps-date" type="date" value="${S.today()}"></label><label>${t('note')}<input id="ps-note" type="text" placeholder="${t('optional')}"></label></div>
+    <div class="in-acts"><button class="primary" type="submit">${t('savePay')}</button><button class="btn2" type="button" data-psclose>${t('cancel')}</button></div></form>`;
+  document.body.appendChild(el);
+  const $e = q => el.querySelector(q), amt = () => Math.max(0, +$e('#ps-amt').value || 0);
+  const split = () => { const v = (el.querySelector('[name=ps-sp]:checked') || {}).value, a = amt();
+    if (v === 'mat') return [a, 0]; if (v === 'lab') return [0, a];
+    if (v === 'custom') { const mt = Math.min(a, Math.max(0, +$e('#ps-mat').value || 0)); return [mt, Math.round((a - mt) * 100) / 100]; }
+    const mt = Math.round(a * mix * 100) / 100; return [mt, Math.round((a - mt) * 100) / 100]; };
+  const upd = () => { const a = amt(), [mt, lb] = split();
+    $e('#ps-st').className = 'ps-st ' + (a <= 0 ? '' : a >= due - 0.005 ? 'ok' : 'part');
+    $e('#ps-st').textContent = a <= 0 ? '' : m ? (a >= due - 0.005 ? t('willBeFull') : t('willBePart').replace('{a}', m0(due - a))) : '';
+    $e('#ps-cust').hidden = (el.querySelector('[name=ps-sp]:checked') || {}).value !== 'custom';
+    if (!$e('#ps-cust').hidden && document.activeElement !== $e('#ps-lab')) $e('#ps-lab').value = lb || '';
+    $e('#ps-splitp').innerHTML = a > 0 ? `<span class="sw-mat"></span>${t('mat')} <b>${m0(mt)}</b> <span class="sw-lab"></span>${t('lab')} <b>${m0(lb)}</b>` : ''; };
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 180); };
+  el.addEventListener('input', e => { if (e.target.id === 'ps-lab') { const a = amt(); $e('#ps-mat').value = Math.max(0, Math.round((a - (+e.target.value || 0)) * 100) / 100); } upd(); });
+  el.addEventListener('change', upd);
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-psclose]')) return close(); const b = e.target.closest('[data-psamt]'); if (b) { $e('#ps-amt').value = b.dataset.psamt; upd(); } });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $e('#psf').addEventListener('submit', async e => {
+    e.preventDefault(); const a = amt(); if (!a) return $e('#ps-amt').focus();
+    const btn = $e('#psf .primary'); if (btn.disabled) return; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = t('savingPay');
+    const [mt, lb] = split();
+    try {
+      const row = await API.insert('payments', { project_id: cur.project.id, milestone_id: m ? m.id : null, amount: a, paid_on: $e('#ps-date').value || S.today(), method: (el.querySelector('[name=ps-m]:checked') || {}).value || '', material_amount: mt, labor_amount: lb, note: $e('#ps-note').value.trim() });
+      cur.payments.push(row); close(); render();
+      try { // recibo guardado (completo o parcial)
+        const file = await receiptFile(row);
+        if (file) { const up = await API.update('payments', row.id, { receipt_file: file }); Object.assign(row, up); render(); }
+        S.toast(t('payOkRcpt'));
+      } catch (er) { console.error(er); S.toast(t('payOk')); }
+    } catch (er) { console.error(er); btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = t('savePay'); S.toast(t('saveErr')); }
+  });
+  upd(); setTimeout(() => $e('#ps-amt').focus(), 60);
+}
+async function receiptFile(x) {
+  const c = S.calc(cur), snap = S.docs.snapshot(cur, settings, docLang || S.L), ps = paySorted(), i = ps.findIndex(y => y.id === x.id);
+  const upTo = ps.slice(0, i + 1).reduce((a, y) => a + (+y.amount || 0), 0), m = c.ms.find(z => z.id === x.milestone_id);
+  snap.inv = { type: 'receipt', no: `R-${pshort()}-${i + 1}`, label: [m && m.label, x.note].filter(Boolean).join(' · '), amount: +x.amount || 0, date: x.paid_on || S.today(), paidToDate: upTo, method: x.method || '', stage: m ? { label: m.label, amount: +m.amount || 0, left: m.left } : null };
+  const { blob } = await S.docs.blob('invoice', snap);
+  return API.upload('docs', `${cur.project.id}/recibo-${snap.inv.no}-${Date.now().toString(36)}.pdf`, new Blob([blob], { type: 'application/pdf' }));
 }
 function cChanges() {
   const sts = ['draft', 'pending', 'approved', 'declined'].map(s => [s, t('co_' + s)]);
@@ -581,7 +658,10 @@ app.addEventListener('submit', async e => {
 });
 
 app.addEventListener('click', async e => {
+  if (window.SonecQuick && SonecQuick.click(e)) return;
   const b = e.target.closest('button'); if (!b || (b.type === 'submit' && b.form) || b.dataset.busy) return; const d = b.dataset;
+  if ('paysheet' in d) { paySheet(d.paysheet || null); return; }
+  if ('msedit' in d) { msEdit = !msEdit; render(); return; }
   if ('inshow' in d) { S.installSheet('admin', true); return; }
   if (d.cgroup) { const k = lastInGroup[d.cgroup] || TABGROUPS[d.cgroup][0]; return S.vt ? S.vt(() => { ctab = k; render(); window.scrollTo(0, 0); }) : (ctab = k, render(), window.scrollTo(0, 0)); }
   if (d.loginmode) { loginMode = d.loginmode; err = ''; render(); const f = $(loginMode === 'pin' ? '#pin' : '#em'); if (f) f.focus(); return; }
@@ -663,6 +743,7 @@ app.addEventListener('click', async e => {
     else if ('print' in d) S.printEstimate(cur, settings);
     else if (d.inv) await billDoc('invoice', d.inv);
     else if (d.rcpt) await billDoc('receipt', d.rcpt);
+    else if (d.rcptfile) { const u = await API.signUrl('docs', d.rcptfile); if (u) window.open(u, '_blank', 'noopener'); }
     else if (d.doc === 'estimate') { await S.docs.download('estimate', S.docs.snapshot(cur, settings, docLang || S.L)); }
     else if (d.mkdoc) {
       const lang = docLang || S.L;
@@ -745,6 +826,14 @@ async function makeSample() {
   B.unshift(b); return pid;
 }
 
+/* ---------- acciones rapidas y voz (quick.js) ---------- */
+if (window.SonecQuick) {
+  SonecQuick.ctx = () => B;
+  SonecQuick.go = dest => {
+    if (dest.nav) { if (dest.nav === 'settings') loadStripe(); view = dest.nav; cur = null; creating = false; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); return scrollTo(0, 0); }
+    ctab = dest.tab || 'dash'; openProject(dest.project); SonecQuick.focus(dest.sel);
+  };
+}
 /* ---------- start ---------- */
 (async function boot() {
   if (!API.ready) { view = 'setup'; return render(); }
