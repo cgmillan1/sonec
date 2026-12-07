@@ -17,8 +17,8 @@ const shareOf = c => { const s = c.sub * pct() / 100, r = c.tot > 0 ? Math.min(1
 const kinds = () => [['mat', t('materials')], ['lab', t('labor')]];
 const kpi = (l, v, cls = '', e = '') => `<div class="kpi ${cls}"><small>${l}</small><b>${money(v)}</b>${e ? `<em>${e}</em>` : ''}</div>`;
 /* ---------- UI v2: compact summaries (no cents), dropdown menus ---------- */
-Object.assign(SONEC.T.es, { uiContact: 'Contactar', uiMore: 'Más opciones', uiSummary: 'Resumen', uiNeeds: 'Próximos pasos', uiAddExpense: '+ Registrar gasto', uiAddPay: '+ Registrar pago', uiCompanyData: 'Datos de la empresa y comisión' });
-Object.assign(SONEC.T.en, { uiContact: 'Contact', uiMore: 'More options', uiSummary: 'Summary', uiNeeds: 'Next steps', uiAddExpense: '+ Log expense', uiAddPay: '+ Log payment', uiCompanyData: 'Company details and commission' });
+Object.assign(SONEC.T.es, { tgDash: 'Resumen', tgMoney: 'Dinero', tgWork: 'Obra', tgDocs: 'Docs', tgMsgs: 'Mensajes', tgClient: 'Cliente', ts_estimate: 'Estimado', ts_pays: 'Pagos', ts_money: 'Gastos', ts_changes: 'Cambios', ts_progress: 'Avance', ts_materials: 'Materiales', sharePortal: 'Compartir', copyLink: 'Copiar enlace del portal', sendWa: 'Mandar por WhatsApp', sendSms: 'Mandar por texto', sendMail: 'Mandar por correo', openPortal: 'Ver como el cliente', addContact: 'Agregar teléfono o correo', noEstYet: 'Sin estimado todavía', uiContact: 'Contactar', uiMore: 'Más opciones', uiSummary: 'Resumen', uiNeeds: 'Próximos pasos', uiAddExpense: '+ Registrar gasto', uiAddPay: '+ Registrar pago', uiCompanyData: 'Datos de la empresa y comisión' });
+Object.assign(SONEC.T.en, { tgDash: 'Overview', tgMoney: 'Money', tgWork: 'Work', tgDocs: 'Docs', tgMsgs: 'Messages', tgClient: 'Client', ts_estimate: 'Estimate', ts_pays: 'Payments', ts_money: 'Expenses', ts_changes: 'Changes', ts_progress: 'Progress', ts_materials: 'Materials', sharePortal: 'Share', copyLink: 'Copy portal link', sendWa: 'Send by WhatsApp', sendSms: 'Send by text', sendMail: 'Send by email', openPortal: 'See it as the client', addContact: 'Add phone or email', noEstYet: 'No estimate yet', uiContact: 'Contact', uiMore: 'More options', uiSummary: 'Summary', uiNeeds: 'Next steps', uiAddExpense: '+ Log expense', uiAddPay: '+ Log payment', uiCompanyData: 'Company details and commission' });
 const m0 = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Math.round(+n || 0));
 const stat = (l, v, cls = '', e = '') => `<div class="st ${cls}"><small>${l}</small><b>${m0(v)}</b>${e ? `<em>${e}</em>` : ''}</div>`;
 const line = (l, v, cls = '', e = '') => `<div class="ln ${cls}"><span>${l}${e ? ` <em>${e}</em>` : ''}</span><b>${m0(v)}</b></div>`;
@@ -81,8 +81,7 @@ function home() {
   ${B.length ? `<div class="filters" role="group" aria-label="${t('status')}">${['all', ...STATUSES].map(s => `<button data-pf="${s}" class="${pfilter === s ? 'on' : ''}" aria-pressed="${pfilter === s}">${s === 'all' ? t('all') : t('st_' + s)} <span class="cnt">${s === 'all' ? B.length : count(s)}</span></button>`).join('')}</div>` : ''}
   <div class="plist">${shown.length ? '' : (B.length ? `<p class="sub">${t('noneInStatus')}</p>` : '')}${shown.map((b, i) => { const c = cs[i], u = unseen(b); return `<button class="pcard" data-open="${b.project.id}">${u ? `<span class="badge" title="${t('unread')}">${u}</span>` : ''}
     <span class="who2">${esc(b.project.client_name || '·')}${(() => { const n = b.project.client_group ? B.filter(x => x.project.client_group === b.project.client_group).length : 0; return n > 1 ? ` · ${n} ${t('projects').toLowerCase()}` : ''; })()}</span><h3>${esc(b.project.title || t('project'))}</h3><span class="pill st-${stOf(b.project)}">${t('st_' + stOf(b.project))}</span>
-    <div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.pct}% ${t('done')}</small>
-    <div class="pc-nums"><div><small>${t('receivable')}</small><b>${m0(c.bal)}</b></div><div><small>${t('profit')}</small><b style="color:${c.profit < 0 ? '#b23a26' : 'var(--ok)'}">${m0(c.profit)}</b></div><div><small>${t('contract')}</small><b>${m0(c.tot)}</b></div></div></button>`; }).join('')}</div>
+    <div class="bar"><i style="width:${c.pct}%"></i></div><small class="pc-line"><span>${c.pct}% ${t('done')}</span>${c.tot ? `<span>${t('receivable')} <b>${m0(c.bal)}</b></span>` : `<span>${t('noEstYet')}</span>`}</small></button>`; }).join('')}</div>
   ${B.length ? '' : `<div class="card empty"><p class="sub">${t('none')}</p><button class="btn2" data-sample>${t('sampleProject')}</button></div>`}
   </div></main>` + appnav();
 }
@@ -184,14 +183,30 @@ function leadsCard() {
     <button class="${stale ? 'btn2' : 'primary'}" data-leadp="${l.id}">${t('leadToProject')}</button>
     ${menu('<span aria-hidden="true">⋯</span><span class="sr">' + t('uiMore') + '</span>', `<button data-visit="${l.id}">${up ? t('visitChange') : t('visitBtn')}</button>${l.status === 'new' ? `<button data-leadst="${l.id}:contacted">${t('lead_contacted')}</button>` : ''}${l.status !== 'quoted' ? `<button data-leadst="${l.id}:quoted">${t('lMarkQuoted')}</button>` : ''}<button data-leadst="${l.id}:lost">${t('lMarkLost')}</button><button data-leadst="${l.id}:archived">${t('archive')}</button>`, 'r')}</div></div>`; }).join('')}</div>`;
 }
+// Pestanas en dos niveles: 6 grupos arriba y, dentro de Dinero y Obra, un selector corto.
+const TABGROUPS = { dash: ['dash'], moneyG: ['estimate', 'pays', 'money', 'changes'], work: ['progress', 'materials'], docs: ['docs'], messages: ['messages'], project: ['project'] };
+const groupOf = k => Object.keys(TABGROUPS).find(g => TABGROUPS[g].includes(k)) || 'dash';
+const lastInGroup = {};
 function project() {
   const u = unseen(cur), p = cur.project;
   const tabs = { dash: cDash, project: cProj, estimate: cEst, money: cMoney, pays: cPays, changes: cChanges, progress: cProgress, materials: cMats, docs: cDocs, messages: cMsgs };
-  return topbar() + `<nav class="cbar"><div class="wrap"><button data-home>${t('back')}</button>${Object.keys(tabs).map(k => `<button data-ctab="${k}" class="${ctab === k ? 'on' : ''}"${ctab === k ? ' aria-current="page"' : ''}>${k === 'project' ? t('clientTab') : t(k)}${k === 'messages' && u ? `<span class="badge">${u}</span>` : ''}</button>`).join('')}</div></nav>
-  <main class="ed"><div class="wrap"><div class="phead"><label class="sr" for="ptitle-top">${t('ptitle')}</label><input id="ptitle-top" class="titleinp" data-t="projects" data-id="${p.id}" data-f="title" value="${esc(p.title)}" placeholder="${t('ptitleEx')}" maxlength="200">
-  <label class="stlab"><span class="sr">${t('status')}</span><select class="stsel2 st-${stOf(p)}" data-t="projects" data-id="${p.id}" data-f="status">${STATUSES.map(s => `<option value="${s}"${stOf(p) === s ? ' selected' : ''}>${t('st_' + s)}</option>`).join('')}</select></label></div>
-  <div class="pclient"><b>${esc(p.client_name || '·')}</b>${p.client_phone ? `<a href="tel:+${S.intl(p.client_phone)}">${esc(p.client_phone)}</a>` : ''}${p.client_email ? `<a href="mailto:${esc(p.client_email)}">${esc(p.client_email)}</a>` : ''}${p.address ? `<span>${esc(p.address)}</span>` : ''}<button class="btn2 editbtn" data-ctab="project" data-focus="client_name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>${t('editClient')}</button></div>
-  ${shareBar(p)}${tabs[ctab]()}</div></main>`;
+  if (!tabs[ctab]) ctab = 'dash';
+  const g = groupOf(ctab); lastInGroup[g] = ctab;
+  const pendCO = cur.change_orders.filter(c => c.status === 'pending').length;
+  const gLabel = { dash: t('tgDash'), moneyG: t('tgMoney'), work: t('tgWork'), docs: t('tgDocs'), messages: t('tgMsgs'), project: t('tgClient') };
+  const sub = TABGROUPS[g].length > 1 ? `<div class="subseg" role="group" aria-label="${esc(gLabel[g])}">${TABGROUPS[g].map(k => `<button data-ctab="${k}" aria-pressed="${ctab === k}" class="${ctab === k ? 'on' : ''}">${t('ts_' + k)}${k === 'changes' && pendCO ? `<span class="dot" aria-label="${pendCO}"></span>` : ''}</button>`).join('')}</div>` : '';
+  return topbar() + `<nav class="cbar" aria-label="${t('project')}"><div class="wrap">${Object.keys(TABGROUPS).map(k => `<button data-cgroup="${k}" class="${g === k ? 'on' : ''}"${g === k ? ' aria-current="page"' : ''}>${gLabel[k]}${k === 'messages' && u ? `<span class="badge">${u}</span>` : ''}${k === 'moneyG' && pendCO ? '<span class="dot"></span>' : ''}</button>`).join('')}</div></nav>
+  <main class="ed"><div class="wrap"><div class="phead"><button class="backbtn" data-home aria-label="${esc(t('back').replace(/^←\s*/, ''))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><label class="sr" for="ptitle-top">${t('ptitle')}</label><input id="ptitle-top" class="titleinp" data-t="projects" data-id="${p.id}" data-f="title" value="${esc(p.title)}" placeholder="${t('ptitleEx')}" maxlength="200"></div>
+  <div class="pmeta"><label class="stlab"><span class="sr">${t('status')}</span><select class="stsel2 st-${stOf(p)}" data-t="projects" data-id="${p.id}" data-f="status">${STATUSES.map(s => `<option value="${s}"${stOf(p) === s ? ' selected' : ''}>${t('st_' + s)}</option>`).join('')}</select></label><span class="pwho"><b>${esc(p.client_name || '·')}</b>${p.address ? `<small>${esc(p.address)}</small>` : ''}</span></div>
+  ${actionRow(p)}${sub}${tabs[ctab]()}</div></main>`;
+}
+// Una sola fila: Contactar, Compartir portal y Editar. Antes era un cuadro grande en cada pestana.
+function actionRow(p) {
+  const link = clientLink(p), digits = (p.client_phone || '').replace(/\D/g, ''), phone = digits.length === 10 ? '1' + digits : digits, tel = S.intl(p.client_phone);
+  const msg = encodeURIComponent(t('shareMsg').replace('{n}', (p.client_name || '').replace(/\s*\(.*\)\s*$/, '').replace(/^familia\s+/i, '').split(' ')[0] || '').replace(/\s+,/, ',') + link);
+  const contact = (p.client_phone ? `<a href="tel:+${tel}">${t('call')} · ${esc(p.client_phone)}</a><a href="https://wa.me/${tel}" target="_blank" rel="noopener">WhatsApp</a><a href="sms:+${tel}">${t('sms')}</a>` : '') + (p.client_email ? `<a href="mailto:${esc(p.client_email)}">${t('mail')} · ${esc(p.client_email)}</a>` : '') || `<button data-ctab="project" data-focus="client_phone">${t('addContact')}</button>`;
+  const share = `<button data-copylink="${esc(link)}">${t('copyLink')}</button>${phone ? `<a href="https://wa.me/${phone}?text=${msg}" target="_blank" rel="noopener">${t('sendWa')}</a><a href="sms:+${phone}?&body=${msg}">${t('sendSms')}</a>` : ''}${p.client_email ? `<a href="mailto:${esc(p.client_email)}?subject=${encodeURIComponent((S.L === 'es' ? 'Tu proyecto con Sonec: ' : 'Your project with Sonec: ') + (p.title || ''))}&body=${msg}">${t('sendMail')}</a>` : ''}<a href="${esc(link)}" target="_blank" rel="noopener">${t('openPortal')}</a>${phone ? '' : `<small class="pophint">${t('noPhone')}</small>`}`;
+  return `<div class="prow">${menu(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>${t('uiContact')}`, contact)}${menu(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>${t('sharePortal')}`, share)}<button class="btn2 iconbtn" data-ctab="project" data-focus="client_name" aria-label="${t('editClient')}" title="${t('editClient')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button></div>`;
 }
 function buyForm() {
   return `<div class="card"><h2>${t('logBuy')}</h2><form class="form" id="buyf" style="margin-top:12px">
@@ -365,7 +380,7 @@ function cProj() {
   <label>${t('fullName')}${fld('projects', p, 'client_name')}</label>
   <div class="grid2"><label>${t('phone1')}${fld('projects', p, 'client_phone', 'tel')}</label><label>${t('email')}${fld('projects', p, 'client_email', 'email')}</label>
   <label>${t('phone2')}${fld('projects', p, 'client_phone2', 'tel')}</label></div>
-  ${contactBtns(p)}</div>
+  ${contactBtns(p)}${groupRow(p) ? `<div class="grpbox">${groupRow(p)}</div>` : ''}</div>
   <div class="card"><h2>${t('projCard')}</h2><div class="grid2" style="margin-top:12px">
   <label>${t('ptitle')}${fld('projects', p, 'title')}</label><label>${t('status')}${sel('projects', { ...p, status: stOf(p) }, 'status', STATUSES.map(s => [s, t('st_' + s)]))}</label>
   <label>${t('service')}${sel('projects', { ...p, service: p.service || 'other' }, 'service', S.SERVICES.map(s => [s, t('svc_' + s)]))}</label><label>${t('projAddress')}${fld('projects', p, 'address')}</label>
@@ -565,6 +580,7 @@ app.addEventListener('submit', async e => {
 
 app.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || (b.type === 'submit' && b.form) || b.dataset.busy) return; const d = b.dataset;
+  if (d.cgroup) { const k = lastInGroup[d.cgroup] || TABGROUPS[d.cgroup][0]; return S.vt ? S.vt(() => { ctab = k; render(); window.scrollTo(0, 0); }) : (ctab = k, render(), window.scrollTo(0, 0)); }
   if (d.loginmode) { loginMode = d.loginmode; err = ''; render(); const f = $(loginMode === 'pin' ? '#pin' : '#em'); if (f) f.focus(); return; }
   const guard = !(d.lang || d.ctab || d.photo || d.rc || d.nav || 'home' in d || 'print' in d);
   if (guard) { b.dataset.busy = '1'; b.disabled = true; }
