@@ -79,131 +79,143 @@ a{color:var(--cu2)}
 .live{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ok)}.live i{width:9px;height:9px;border-radius:50%;background:var(--ok)}
 @media (prefers-reduced-motion:no-preference){.live i{animation:pul 1.6s infinite}@keyframes pul{50%{opacity:.3}}}
 select{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.ph img,.ph .add{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.ph .add{display:grid;place-items:center;border:1.5px dashed var(--mute);background:none;color:var(--mute);font-weight:600;font-size:14px;text-align:center;padding:6px}
+.ph button.pic{all:unset;cursor:pointer;display:block;border-radius:10px}.ph button.pic:focus-visible{outline:3px solid var(--cu2)}
+.daybtn{all:unset;display:flex;gap:10px;align-items:center;width:100%;cursor:pointer;padding:10px 0;border-top:1px solid var(--line);min-height:48px}.daybtn:focus-visible{outline:3px solid var(--cu2)}
+.wkseg{display:flex;gap:6px;margin:0 0 10px}.wkseg button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:10px;min-height:42px;font-weight:600}.wkseg button[aria-pressed=true]{border-color:var(--cu);color:var(--cu2)}
+.sub2{font-size:15px;font-weight:700;margin:12px 0 2px}
 .kpi b{display:block;font-family:'Barlow Semi Condensed';font-size:28px;line-height:1.1}
 @media (prefers-reduced-motion:no-preference){.card,.toast{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<input type="file" id="picker" accept="image/*" multiple hidden>
 <script>
 (() => {
-const KEY = 'sonec-demo-equipo-v2';
+const KEY = 'sonec-demo-equipo-v3';
 const T = {
 es: {
   title: 'Subcontratistas', demo: 'DEMO', asSub: 'Subcontratista', asBoss: 'Victor', reset: 'Reiniciar', lang: 'EN', to: 'a',
   hi: 'Hola, {n}', counting: 'Contando tiempo en', since: 'desde las {t}', stopsAlone: 'Se detiene solo cuando sales de la obra.',
-  notCounting: 'No estás en ninguna obra', startsAlone: 'El tiempo empieza solo cuando llegues a una de tus obras.', yourJobs: 'Tus obras',
-  steps: 'Pasos de la obra', stepsHelp: 'Toca lo que terminaste. Victor lo ve al momento.', stepDone: 'Marcado. Victor ya lo ve.', stepUndone: 'Desmarcado.',
-  byYou: 'lo marcaste tú', by: 'marcó {n}',
-  material: '¿Saliste por material?', materialHelp: 'Si fuiste a comprar material, agrega ese tiempo. Victor lo revisa.', addMat: 'Agregar tiempo de material',
-  matT: 'Tiempo de material', from: 'Desde', until: 'Hasta', where: 'Para qué obra', noteL: 'Qué compraste (opcional)', save: 'Guardar', cancel: 'Cancelar', matSaved: 'Tiempo de material guardado',
-  myHours: 'Mis horas', thisWeek: 'Esta semana', weekOf: 'Semana del {d}', noHours: 'Todavía no hay horas.', total: 'Total', paid: 'Pagado', pending: 'Pendiente de pago', open: 'contando',
-  autoIn: 'llegó', autoOut: 'se fue', mat: 'material', fixed: 'corregido por Victor', rate: '{r}/hora',
-  simT: 'Solo para probar', simHelp: 'En la app de verdad esto pasa solo con la ubicación del celular.', simIn: 'Llegar a la obra', simOut: 'Salir de la obra',
+  notCounting: 'No estás en ninguna obra', startsAlone: 'El tiempo empieza solo cuando llegues a una de tus obras.',
+  myDay: 'Mi día de hoy', dayOf: 'Mi día: {d}', time: 'Tiempo', noTime: 'Todavía no hay tiempo hoy.',
+  steps: 'Pasos de la obra', stepsHelp: 'Toca los pasos que terminaste hoy.', byYou: 'lo terminaste tú', by: 'lo terminó {n}',
+  photos: 'Fotos de lo que hiciste', photosB: 'Fotos', addPhoto: '+ Agregar fotos', photoAdded: 'Foto agregada', photoFull: 'No caben más fotos en este demo. Reinícialo para seguir probando.', maxPh: 'Máximo 8 fotos por día.',
+  material: 'Agregar tiempo de material', matT: 'Tiempo de material', matHelp: 'Si saliste a comprar material, agrega ese tiempo.', from: 'Desde', until: 'Hasta', noteL: 'Qué compraste (opcional)', save: 'Guardar', cancel: 'Cancelar', matSaved: 'Tiempo de material guardado',
+  send: 'Enviar mi día a Victor', sendWait: 'Podrás enviar tu día cuando salgas de la obra.', sent: 'Enviado a Victor', sentT: 'Tu día se envió a Victor', resend: 'Enviar cambios',
+  pendingDays: 'Días sin enviar', myHours: 'Mis horas', thisWeek: 'Esta semana', lastWeek: 'Semana pasada', weekOf: 'Semana del {d}', totalH: 'Total de la semana', notSent: 'sin enviar', open: 'contando', mat: 'material', fixed: 'corregido',
+  simT: 'Solo para probar', simHelp: 'En la app de verdad esto pasa solo con la ubicación del celular.', simIn: 'Llegar a la obra', simOut: 'Salir de la obra', pickSim: 'Obra para simular',
   realGps: 'Probar con mi GPS real', realOn: 'GPS real activado: el tiempo empieza y para solo mientras esta página esté abierta.', realOff: 'Apagar GPS real', noGps: 'No se pudo leer la ubicación.',
-  pickSim: 'Obra para simular', startedT: 'Llegaste a {j}. Empezó a contar.', stoppedT: 'Saliste de {j}. Se detuvo el tiempo.',
+  startedT: 'Llegaste a {j}. Empezó a contar.', stoppedT: 'Saliste de {j}. Se detuvo el tiempo.',
   today: 'Hoy en las obras', nobody: 'Nadie ha llegado hoy.', now: 'ahora', at: 'Llegó {t}', left: 'Se fue {t}', seeLoc: 'Ver ubicación',
-  doneFeed: 'Pasos terminados', noFeed: 'Todavía no marcaron pasos.', undo: 'Deshacer',
-  toPay: 'Por pagar', toPayHelp: 'Las horas llegan solas. Revisa lo amarillo, corrige si hace falta y marca pagado.', nothingToPay: 'No hay nada por pagar.',
-  markPaid: 'Marcar pagado', how: 'Cómo pagaste', payT: 'Confirmar pago', payQ: '¿Le pagaste {a} a {n}?', yesPaid: 'Sí, ya le pagué', paidT: 'Pagado y anotado como Mano de obra',
-  history: 'Pagos hechos', editT: 'Corregir horas', inT: 'Llegada', outT: 'Salida', fixedT: 'Horas corregidas',
+  summary: 'Resumen de la semana', noDays: 'Nadie ha enviado días esta semana.', unsent: '{n} días sin enviar todavía', stepsN: '{n} pasos', photosN: '{n} fotos', rate: '{r}/hora',
+  markPaid: 'Marcar pagado', how: 'Cómo pagaste', payT: 'Confirmar pago', payQ: '¿Le pagaste {a} a {n}?', yesPaid: 'Sí, ya le pagué', paidT: 'Pagado y anotado como Mano de obra', paidAll: 'Pagado',
+  history: 'Pagos hechos', editT: 'Corregir horas', inT: 'Llegada', outT: 'Salida', fixedT: 'Horas corregidas', close: 'Cerrar', dayDetail: '{n} · {d}', noSteps: 'No marcó pasos.', noPhotos: 'No subió fotos.',
   jobsT: 'Obras', radius: 'Radio {m} m', useHere: 'Poner esta obra donde estoy (para probar)', jobMoved: 'Listo. La obra quedó donde estás ahora.', stepsOf: '{a} de {b} pasos',
   labor: 'Mano de obra por obra', laborSub: 'Lo que marcas pagado se anota solo en Gastos de cada proyecto.', nothingYet: 'Nada pagado todavía.',
-  kHours: 'Horas esta semana', kOwed: 'Por pagar', legend: 'Amarillo: tiempo de material o corregido. Revísalo antes de pagar.',
+  kHours: 'Horas esta semana', kOwed: 'Por pagar', tapDay: 'Toca un día para ver las horas, los pasos y las fotos.',
   dayNames: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], about: 'Demo con datos de ejemplo. Nada de esto toca la app real ni los proyectos de clientes.',
-  methods: ['Zelle', 'Efectivo', 'Cheque', 'Transferencia']
+  methods: ['Zelle', 'Efectivo', 'Cheque', 'Transferencia'], sample: 'Foto de ejemplo'
 },
 en: {
   title: 'Subcontractors', demo: 'DEMO', asSub: 'Subcontractor', asBoss: 'Victor', reset: 'Reset', lang: 'ES', to: 'to',
   hi: 'Hi, {n}', counting: 'Counting time at', since: 'since {t}', stopsAlone: 'It stops by itself when you leave the job.',
-  notCounting: "You're not at a job", startsAlone: 'Time starts by itself when you get to one of your jobs.', yourJobs: 'Your jobs',
-  steps: 'Job steps', stepsHelp: 'Tap what you finished. Victor sees it right away.', stepDone: 'Checked. Victor can see it.', stepUndone: 'Unchecked.',
-  byYou: 'checked by you', by: 'checked by {n}',
-  material: 'Went out for materials?', materialHelp: 'If you went to buy materials, add that time. Victor reviews it.', addMat: 'Add materials time',
-  matT: 'Materials time', from: 'From', until: 'Until', where: 'For which job', noteL: 'What you bought (optional)', save: 'Save', cancel: 'Cancel', matSaved: 'Materials time saved',
-  myHours: 'My hours', thisWeek: 'This week', weekOf: 'Week of {d}', noHours: 'No hours yet.', total: 'Total', paid: 'Paid', pending: 'Not paid yet', open: 'counting',
-  autoIn: 'arrived', autoOut: 'left', mat: 'materials', fixed: 'fixed by Victor', rate: '{r}/hour',
-  simT: 'For testing only', simHelp: "In the real app this happens by itself with the phone's location.", simIn: 'Arrive at the job', simOut: 'Leave the job',
+  notCounting: "You're not at a job", startsAlone: 'Time starts by itself when you get to one of your jobs.',
+  myDay: 'My day today', dayOf: 'My day: {d}', time: 'Time', noTime: 'No time yet today.',
+  steps: 'Job steps', stepsHelp: 'Tap the steps you finished today.', byYou: 'finished by you', by: 'finished by {n}',
+  photos: 'Photos of your work', photosB: 'Photos', addPhoto: '+ Add photos', photoAdded: 'Photo added', photoFull: 'No more room for photos in this demo. Reset it to keep testing.', maxPh: 'Up to 8 photos per day.',
+  material: 'Add materials time', matT: 'Materials time', matHelp: 'If you went out to buy materials, add that time.', from: 'From', until: 'Until', noteL: 'What you bought (optional)', save: 'Save', cancel: 'Cancel', matSaved: 'Materials time saved',
+  send: 'Send my day to Victor', sendWait: "You can send your day after you leave the job.", sent: 'Sent to Victor', sentT: 'Your day was sent to Victor', resend: 'Send changes',
+  pendingDays: 'Days not sent', myHours: 'My hours', thisWeek: 'This week', lastWeek: 'Last week', weekOf: 'Week of {d}', totalH: 'Week total', notSent: 'not sent', open: 'counting', mat: 'materials', fixed: 'fixed',
+  simT: 'For testing only', simHelp: "In the real app this happens by itself with the phone's location.", simIn: 'Arrive at the job', simOut: 'Leave the job', pickSim: 'Job to simulate',
   realGps: 'Test with my real GPS', realOn: 'Real GPS on: time starts and stops by itself while this page is open.', realOff: 'Turn off real GPS', noGps: "Couldn't read your location.",
-  pickSim: 'Job to simulate', startedT: 'You arrived at {j}. Time started.', stoppedT: 'You left {j}. Time stopped.',
+  startedT: 'You arrived at {j}. Time started.', stoppedT: 'You left {j}. Time stopped.',
   today: 'Today on the jobs', nobody: 'Nobody has arrived today.', now: 'now', at: 'Arrived {t}', left: 'Left {t}', seeLoc: 'See location',
-  doneFeed: 'Steps finished', noFeed: 'No steps checked yet.', undo: 'Undo',
-  toPay: 'To pay', toPayHelp: 'Hours come in by themselves. Check the yellow ones, fix if needed and mark paid.', nothingToPay: 'Nothing to pay.',
-  markPaid: 'Mark paid', how: 'How you paid', payT: 'Confirm payment', payQ: 'Did you pay {n} {a}?', yesPaid: 'Yes, I paid', paidT: 'Paid and booked as Labor',
-  history: 'Payments made', editT: 'Fix hours', inT: 'Arrival', outT: 'Leave', fixedT: 'Hours fixed',
+  summary: 'Week summary', noDays: 'Nobody has sent days this week.', unsent: '{n} days not sent yet', stepsN: '{n} steps', photosN: '{n} photos', rate: '{r}/hour',
+  markPaid: 'Mark paid', how: 'How you paid', payT: 'Confirm payment', payQ: 'Did you pay {n} {a}?', yesPaid: 'Yes, I paid', paidT: 'Paid and booked as Labor', paidAll: 'Paid',
+  history: 'Payments made', editT: 'Fix hours', inT: 'Arrival', outT: 'Leave', fixedT: 'Hours fixed', close: 'Close', dayDetail: '{n} · {d}', noSteps: 'No steps checked.', noPhotos: 'No photos.',
   jobsT: 'Jobs', radius: 'Radius {m} m', useHere: 'Put this job where I am (for testing)', jobMoved: 'Done. The job is now where you are.', stepsOf: '{a} of {b} steps',
   labor: 'Labor by job', laborSub: "What you mark paid goes into each project's Expenses automatically.", nothingYet: 'Nothing paid yet.',
-  kHours: 'Hours this week', kOwed: 'To pay', legend: 'Yellow: materials time or fixed. Check it before paying.',
+  kHours: 'Hours this week', kOwed: 'To pay', tapDay: 'Tap a day to see the hours, steps and photos.',
   dayNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], about: 'Demo with sample data. None of this touches the real app or client projects.',
-  methods: ['Zelle', 'Cash', 'Check', 'Bank transfer']
+  methods: ['Zelle', 'Cash', 'Check', 'Bank transfer'], sample: 'Sample photo'
 }};
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const DAY = 864e5, R = 150;
+const DAY = 864e5, R = 150, MAXPH = 8;
 const monday = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
 const at = (base, off, h, m) => { const x = new Date(base.getTime() + off * DAY); x.setHours(h, m || 0, 0, 0); return x.toISOString(); };
 const near = (j, n, e) => ({ lat: j.lat + n / 111320, lng: j.lng + e / (111320 * Math.cos(j.lat * Math.PI / 180)), acc: 18 });
 const short = n => n.replace(/ \(.*\)$/, '');
+const dkey = iso => { const d = new Date(iso); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const sampleImg = (hue, label) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="hsl(${hue},18%,62%)"/><rect x="40" y="70" width="220" height="150" rx="10" fill="hsl(${hue},18%,74%)"/><path d="M60 200l60-70 45 50 30-30 45 50z" fill="hsl(${hue},18%,52%)"/><text x="150" y="265" font-family="sans-serif" font-size="20" text-anchor="middle" fill="#fff">${label}</text></svg>`);
 
 function seed() {
-  const now = new Date(), mon = monday(now), prev = new Date(mon.getTime() - 7 * DAY), prev2 = new Date(mon.getTime() - 14 * DAY);
-  const st = (arr, done) => arr.map((n, i) => ({ id: 'p' + Math.random().toString(36).slice(2, 8), name: n, done: i < done.length ? done[i] : null }));
+  const now = new Date(), mon = monday(now), prev = new Date(mon.getTime() - 7 * DAY);
+  const st = (arr, n) => arr.map((name, i) => ({ id: 'p' + i + Math.random().toString(36).slice(2, 6), name, done: null }));
   const jobs = [
-    { id: 'j1', name: 'Remodelación Lehi (ejemplo)', addr: '2100 N Center St, Lehi, UT', lat: 40.4167, lng: -111.8507, r: R,
-      steps: st(['Demolición', 'Plomería y eléctrico', 'Colgar drywall', 'Tape y textura', 'Pintura', 'Limpieza final'], [{ by: 's2', at: at(prev, 1, 15) }, { by: 's1', at: at(prev, 3, 14) }]) },
-    { id: 'j2', name: 'Baño Draper (ejemplo)', addr: '12300 S Fort St, Draper, UT', lat: 40.5247, lng: -111.8638, r: R,
-      steps: st(['Quitar tina vieja', 'Plomería nueva', 'Drywall de baño', 'Azulejo', 'Instalar regadera y vanity'], [{ by: 's3', at: at(prev, 0, 13) }]) },
-    { id: 'j3', name: 'Cocina Salt Lake (ejemplo)', addr: '1300 E 2100 S, Salt Lake City, UT', lat: 40.7253, lng: -111.8535, r: R,
-      steps: st(['Quitar gabinetes', 'Pintura de paredes', 'Gabinetes nuevos', 'Cubierta', 'Backsplash'], [{ by: 's2', at: at(prev, 2, 11) }, { by: 's2', at: at(prev, 3, 16) }]) }
+    { id: 'j1', name: 'Remodelación Lehi (ejemplo)', addr: '2100 N Center St, Lehi, UT', lat: 40.4167, lng: -111.8507, r: R, steps: st(['Demolición', 'Plomería y eléctrico', 'Colgar drywall', 'Tape y textura', 'Pintura', 'Limpieza final']) },
+    { id: 'j2', name: 'Baño Draper (ejemplo)', addr: '12300 S Fort St, Draper, UT', lat: 40.5247, lng: -111.8638, r: R, steps: st(['Quitar tina vieja', 'Plomería nueva', 'Drywall de baño', 'Azulejo', 'Instalar regadera y vanity']) },
+    { id: 'j3', name: 'Cocina Salt Lake (ejemplo)', addr: '1300 E 2100 S, Salt Lake City, UT', lat: 40.7253, lng: -111.8535, r: R, steps: st(['Quitar gabinetes', 'Pintura de paredes', 'Gabinetes nuevos', 'Cubierta', 'Backsplash']) }
   ];
+  const done = (jid, i, by, iso) => { jobs.find(j => j.id === jid).steps[i].done = { by, at: iso }; };
   const subs = [
     { id: 's1', name: 'Juan Pérez (ejemplo)', trade: 'Drywall', rate: 28, jobs: ['j1', 'j2'] },
     { id: 's2', name: 'Pedro Ruiz (ejemplo)', trade: 'Pintura', rate: 25, jobs: ['j1', 'j3'] },
     { id: 's3', name: 'Luis Gómez (ejemplo)', trade: 'Plomería', rate: 35, jobs: ['j2'] }
   ];
-  const E = []; let n = 0;
-  const add = (sub, job, i, o, how, extra) => { const j = jobs.find(x => x.id === job);
-    E.push({ id: 'e' + (++n), sub, job, in: i, out: o, how: how || 'auto', loc: how === 'material' ? null : near(j, 30, -20), note: '', fixed: false, paid: null, ...extra }); };
-  // Two weeks ago, already paid
-  [0, 1, 2, 3].forEach(d => add('s2', 'j3', at(prev2, d, 8), at(prev2, d, 15, 30), 'auto', { paid: 'y1' }));
-  // Last week, not paid
-  [0, 1, 2, 3, 4].forEach(d => add('s1', d < 3 ? 'j1' : 'j2', at(prev, d, 7, 32), at(prev, d, 16, 4)));
-  [0, 1, 2].forEach(d => add('s2', 'j3', at(prev, d, 8, 5), at(prev, d, 15, 40)));
+  const E = [], P = [], sent = {}; let n = 0;
+  const add = (sub, job, i, o, how, extra) => { const j = jobs.find(x => x.id === job); E.push({ id: 'e' + (++n), sub, job, in: i, out: o, how: how || 'auto', loc: how === 'material' ? null : near(j, 30, -20), note: '', fixed: false, paid: null, ...extra }); };
+  const pic = (sub, job, iso, hue) => P.push({ id: 'f' + (++n), sub, job, date: dkey(iso), at: iso, data: sampleImg(hue, T.es.sample) });
+  // Last week, sent by everyone, not paid
+  [0, 1, 2, 3, 4].forEach(d => { const j = d < 3 ? 'j1' : 'j2'; add('s1', j, at(prev, d, 7, 32), at(prev, d, 16, 4)); sent['s1|' + dkey(at(prev, d, 12))] = at(prev, d, 16, 10); });
+  [0, 1, 2].forEach(d => { add('s2', 'j3', at(prev, d, 8, 5), at(prev, d, 15, 40)); sent['s2|' + dkey(at(prev, d, 12))] = at(prev, d, 15, 50); });
   add('s3', 'j2', at(prev, 0, 7, 2), at(prev, 0, 15, 11));
   add('s3', 'j2', at(prev, 1, 7, 10), at(prev, 1, 10, 48));
   add('s3', 'j2', at(prev, 1, 10, 48), at(prev, 1, 11, 35), 'material', { note: 'Tubería PEX en Home Depot' });
   add('s3', 'j2', at(prev, 1, 11, 35), at(prev, 1, 16, 2));
-  add('s3', 'j2', at(prev, 2, 7, 0), at(prev, 2, 14, 20));
+  [0, 1].forEach(d => sent['s3|' + dkey(at(prev, d, 12))] = at(prev, d, 16, 10));
+  add('s3', 'j2', at(prev, 2, 7, 0), at(prev, 2, 14, 20)); // never sent
+  done('j1', 0, 's2', at(prev, 0, 15)); done('j1', 1, 's1', at(prev, 2, 14)); done('j2', 0, 's3', at(prev, 0, 13)); done('j2', 1, 's3', at(prev, 1, 15)); done('j3', 0, 's2', at(prev, 1, 11));
+  pic('s1', 'j1', at(prev, 2, 13), 30); pic('s1', 'j1', at(prev, 2, 15), 200); pic('s3', 'j2', at(prev, 1, 15), 120); pic('s2', 'j3', at(prev, 1, 11), 260);
   // Today
   const h = now.getHours();
   if (h >= 9) add('s2', 'j1', at(now, 0, 8, 3), null);
-  if (h >= 12) { add('s3', 'j2', at(now, 0, 7, 5), at(now, 0, 11, 40)); }
-  return { v: 2, as: 'sub', lang: 'es', me: 's1', simJob: 'j1', jobs, subs, entries: E, pays: [{ id: 'y1', sub: 's2', amount: 750, method: 'Zelle', at: at(prev, 0, 18) }], expenses: [] };
+  if (h >= 12) add('s3', 'j2', at(now, 0, 7, 5), at(now, 0, 11, 40));
+  return { v: 3, as: 'sub', lang: 'es', me: 's1', simJob: 'j1', wk: 'prev', jobs, subs, entries: E, photos: P, sent, pays: [], expenses: [] };
 }
 
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch (e) { S = seed(); }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { return false; } };
 const t = (k, v) => { let s = (T[S.lang] || T.es)[k] ?? k; if (v) for (const a in v) s = s.replace('{' + a + '}', v[a]); return s; };
 const money = n => '$' + Math.round(n).toLocaleString('en-US');
 const tm = iso => new Date(iso).toLocaleTimeString(S.lang === 'en' ? 'en-US' : 'es-MX', { hour: 'numeric', minute: '2-digit' });
 const dname = iso => { const d = new Date(iso); return t('dayNames')[d.getDay()] + ' ' + d.getDate(); };
+const dnameK = k => dname(k + 'T12:00:00');
 const hrs = e => Math.max(0, ((e.out ? new Date(e.out) : new Date()) - new Date(e.in)) / 36e5);
 const hm = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
 const sub = id => S.subs.find(s => s.id === id), job = id => S.jobs.find(j => j.id === id);
 const weekOf = iso => monday(new Date(iso)).toISOString().slice(0, 10);
 const curWeek = () => monday(new Date()).toISOString().slice(0, 10);
+const prevWeek = () => monday(new Date(Date.now() - 7 * DAY)).toISOString().slice(0, 10);
 const dist = (a, b) => { const r = Math.PI / 180, x = (b.lng - a.lng) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return Math.sqrt(x * x + y * y) * 6371e3; };
 const inside = (j, loc) => loc && loc.acc < 500 && dist(j, loc) - Math.min(loc.acc, 100) <= j.r;
-const review = e => e.how === 'material' || e.fixed;
-const owedOf = sid => S.entries.filter(e => e.sub === sid && e.out && !e.paid);
 const openOf = sid => S.entries.find(e => e.sub === sid && !e.out);
+const dayEntries = (sid, k) => S.entries.filter(e => e.sub === sid && dkey(e.in) === k).sort((a, b) => a.in.localeCompare(b.in));
+const dayPhotos = (sid, k) => S.photos.filter(p => p.sub === sid && p.date === k);
+const daySteps = (sid, k) => S.jobs.flatMap(j => j.steps.filter(s => s.done && s.done.by === sid && dkey(s.done.at) === k).map(s => ({ j, s })));
+const isSent = (sid, k) => S.sent[sid + '|' + k];
+const daysOf = sid => [...new Set(S.entries.filter(e => e.sub === sid).map(e => dkey(e.in)))].sort();
+const todayK = () => dkey(new Date().toISOString());
+const owedOf = sid => S.entries.filter(e => e.sub === sid && e.out && !e.paid && isSent(sid, dkey(e.in)));
 
-// The demo's stand-in for the phone's geofence: start when inside a job, stop when outside
 function arrive(j, loc) { if (openOf(S.me)) return; S.entries.push({ id: 'e' + Date.now(), sub: S.me, job: j.id, in: new Date().toISOString(), out: null, how: 'auto', loc, note: '', fixed: false, paid: null }); toast(t('startedT', { j: short(j.name) })); }
-function leave() { const o = openOf(S.me); if (!o) return; o.out = new Date().toISOString();
+function leave(fromGps) { const o = openOf(S.me); if (!o) return; o.out = new Date().toISOString();
   // a stop under 2 minutes is a GPS blip, not work
-  if (hrs(o) < 2 / 60) S.entries = S.entries.filter(e => e !== o);
+  if (fromGps && hrs(o) < 2 / 60) S.entries = S.entries.filter(e => e !== o);
   toast(t('stoppedT', { j: short(job(o.job).name) })); }
 
 let watchId = null, outsideCount = 0;
@@ -213,7 +225,7 @@ function startGps() {
     const loc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) };
     const o = openOf(S.me), mine = sub(S.me).jobs.map(job);
     if (!o) { const j = mine.find(x => inside(x, loc)); if (j) { arrive(j, loc); save(); render(); } }
-    else if (!inside(job(o.job), loc)) { if (++outsideCount >= 2) { outsideCount = 0; leave(); save(); render(); } } // two readings in a row, so one bad reading does not stop the clock
+    else if (!inside(job(o.job), loc)) { if (++outsideCount >= 2) { outsideCount = 0; leave(true); save(); render(); } } // two readings in a row, so one bad reading does not stop the clock
     else outsideCount = 0;
   }, () => toast(t('noGps')), { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 });
   render();
@@ -223,31 +235,38 @@ function stopGps() { if (watchId != null) navigator.geolocation.clearWatch(watch
 let toastT;
 function toast(msg) { document.querySelector('.toast')?.remove(); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; document.body.append(el); clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 2800); }
 
-const tag = e => e.how === 'material' ? `<span class="pill wa">${t('mat')}</span>` : e.fixed ? `<span class="pill wa">${t('fixed')}</span>` : '';
-const entryRow = (e, edit) => `<li>${edit ? `<button class="li" data-fix="${e.id}">` : ''}<span class="dot ${review(e) ? 'wa' : 'ok'}"></span><span class="grow"><b>${esc(dname(e.in))}</b> · ${esc(short(job(e.job).name))}<br><span class="mute">${tm(e.in)} ${t('to')} ${e.out ? tm(e.out) : t('open')}${e.note ? ' · ' + esc(e.note) : ''}</span></span>${tag(e)}<span class="num">${hm(hrs(e))}</span>${edit ? '</button>' : ''}</li>`;
+const segRow = (e, fix) => `<li>${fix ? `<button class="li" data-fix="${e.id}">` : ''}<span class="dot ${e.how === 'material' || e.fixed ? 'wa' : 'ok'}"></span><span class="grow">${esc(short(job(e.job).name))}<br><span class="mute">${tm(e.in)} ${t('to')} ${e.out ? tm(e.out) : t('open')}${e.note ? ' · ' + esc(e.note) : ''}</span></span>${e.how === 'material' ? `<span class="pill wa">${t('mat')}</span>` : e.fixed ? `<span class="pill wa">${t('fixed')}</span>` : ''}<span class="num">${hm(hrs(e))}</span>${fix ? '</button>' : ''}</li>`;
+const photoGrid = (list, add) => `<div class="ph">${list.map(p => `<button class="pic" data-view="${p.id}" aria-label="${esc(dname(p.at))} ${tm(p.at)}"><img src="${p.data}" alt=""></button>`).join('')}${add ? `<button class="add" data-addph>${t('addPhoto')}</button>` : ''}</div>`;
 
-function stepsCard(j, mineId) {
-  const done = j.steps.filter(s => s.done).length;
-  return `<section class="card"><h2>${t('steps')}</h2><p class="mute" style="margin:0">${esc(j.name)} · ${t('stepsOf', { a: done, b: j.steps.length })}</p>
-    <div class="prog" role="img" aria-label="${t('stepsOf', { a: done, b: j.steps.length })}"><i style="width:${Math.round(done / j.steps.length * 100)}%"></i></div>
-    <p class="mute" style="margin:0 0 4px">${t('stepsHelp')}</p>
-    <div role="group">${j.steps.map(s => { const locked = s.done && s.done.by !== mineId; return `<button class="step" role="checkbox" aria-checked="${!!s.done}" data-step="${j.id}|${s.id}" ${locked ? 'aria-disabled="true"' : ''}><span class="bx" aria-hidden="true">${s.done ? '✓' : ''}</span><span class="grow"><span class="nm">${esc(s.name)}</span>${s.done ? `<br><span class="mute">${s.done.by === mineId ? t('byYou') : t('by', { n: esc(sub(s.done.by).name.split(' ')[0]) })} · ${dname(s.done.at)}</span>` : ''}</span></button>`; }).join('')}</div></section>`;
+// The day card: time, steps and photos go to Victor together
+function dayCard(k, isToday) {
+  const me = sub(S.me), es = dayEntries(me.id, k), o = openOf(me.id), h = es.reduce((a, e) => a + hrs(e), 0);
+  const j = es.length ? job(es[es.length - 1].job) : job(S.simJob) || job(me.jobs[0]);
+  const ph = dayPhotos(me.id, k), sentAt = isSent(me.id, k);
+  const changed = sentAt && (ph.some(p => p.at > sentAt) || daySteps(me.id, k).some(x => x.s.done.at > sentAt) || es.some(e => (e.out || '') > sentAt));
+  const counting = isToday && o;
+  return `<section class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${isToday ? t('myDay') : t('dayOf', { d: dnameK(k) })}</h2>${sentAt && !changed ? `<span class="pill ok">✓ ${t('sent')}</span>` : ''}</div>
+    <p class="sub2">${t('time')} · ${hm(h)} h</p>${es.length ? `<ul class="list">${es.map(e => segRow(e)).join('')}</ul>` : `<p class="mute" style="margin:0">${t('noTime')}</p>`}
+    <button class="btn sec" style="min-height:40px;font-size:14px;margin-top:6px" data-mat="${k}">${t('material')}</button>
+    <p class="sub2">${t('steps')} · ${esc(short(j.name))}</p><p class="mute" style="margin:0">${t('stepsHelp')}</p>
+    <div role="group">${j.steps.map(s => { const other = s.done && s.done.by !== me.id; return `<button class="step" role="checkbox" aria-checked="${!!s.done}" data-step="${j.id}|${s.id}|${k}" ${other ? 'aria-disabled="true"' : ''}><span class="bx" aria-hidden="true">${s.done ? '✓' : ''}</span><span class="grow"><span class="nm">${esc(s.name)}</span>${s.done ? `<br><span class="mute">${s.done.by === me.id ? t('byYou') : t('by', { n: esc(sub(s.done.by).name.split(' ')[0]) })} · ${dname(s.done.at)}</span>` : ''}</span></button>`; }).join('')}</div>
+    <p class="sub2">${t('photos')}</p><p class="mute" style="margin:0">${t('maxPh')}</p>${photoGrid(ph, ph.length < MAXPH ? k : false)}
+    ${counting ? `<p class="note cu">${t('sendWait')}</p>` : es.length && (!sentAt || changed) ? `<button class="btn" style="margin-top:12px" data-send="${k}">${sentAt ? t('resend') : t('send')}</button>` : ''}</section>`;
 }
 
 function subView() {
-  const me = sub(S.me), o = openOf(me.id), cur = o ? job(o.job) : job(S.simJob) || job(me.jobs[0]);
+  const me = sub(S.me), o = openOf(me.id), tk = todayK();
+  const pend = daysOf(me.id).filter(k => k !== tk && !isSent(me.id, k));
   const weeks = [...new Set(S.entries.filter(e => e.sub === me.id).map(e => weekOf(e.in)))].sort().reverse();
-  if (!weeks.includes(curWeek())) weeks.unshift(curWeek());
-  return `<section class="card"><div class="who"><span class="av">${esc(me.name[0])}</span><div><h2 style="margin:0">${t('hi', { n: esc(me.name.split(' ')[0]) })}</h2><span class="mute">${esc(me.trade)} · ${t('rate', { r: money(me.rate) })}</span></div></div></section>
+  return `<section class="card"><div class="who"><span class="av">${esc(me.name[0])}</span><div><h2 style="margin:0">${t('hi', { n: esc(me.name.split(' ')[0]) })}</h2><span class="mute">${esc(me.trade)}</span></div></div></section>
   ${o ? `<section class="card" aria-live="polite"><span class="live"><i></i>${t('counting')}</span><h2 style="margin-top:4px">${esc(job(o.job).name)}</h2>
       <div class="big" id="clock">${hm(hrs(o))}</div><p class="mute" style="margin:4px 0 0">${t('since', { t: tm(o.in) })} · ${t('stopsAlone')}</p></section>`
-    : `<section class="card" aria-live="polite"><h2>${t('notCounting')}</h2><p class="mute" style="margin:4px 0 8px">${t('startsAlone')}</p><b>${t('yourJobs')}</b><ul class="list">${me.jobs.map(id => `<li><span class="grow">${esc(job(id).name)}<br><span class="mute">${esc(job(id).addr)}</span></span></li>`).join('')}</ul></section>`}
-  ${stepsCard(cur, me.id)}
-  <section class="card"><h2>${t('material')}</h2><p class="mute" style="margin:4px 0 10px">${t('materialHelp')}</p><button class="btn sec" data-mat>${t('addMat')}</button></section>
+    : `<section class="card" aria-live="polite"><h2>${t('notCounting')}</h2><p class="mute" style="margin:4px 0 0">${t('startsAlone')}</p></section>`}
+  ${dayCard(tk, true)}
+  ${pend.length ? `<h2 style="margin:18px 4px 8px">${t('pendingDays')}</h2>${pend.map(k => dayCard(k, false)).join('')}` : ''}
   <h2 style="margin:18px 4px 8px">${t('myHours')}</h2>
-  ${weeks.map(w => { const es = S.entries.filter(e => e.sub === me.id && weekOf(e.in) === w).sort((a, b) => a.in.localeCompare(b.in)); const h = es.reduce((a, e) => a + hrs(e), 0); const allPaid = es.length && es.every(e => e.paid); const anyDone = es.some(e => e.out);
-    return `<section class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${w === curWeek() ? t('thisWeek') : t('weekOf', { d: dname(w + 'T12:00:00') })}</h2>${anyDone ? `<span class="pill ${allPaid ? 'ok' : 'cu'}">${allPaid ? t('paid') : t('pending')}</span>` : ''}</div>
-    ${es.length ? `<ul class="list">${es.map(e => entryRow(e, false)).join('')}</ul><div class="tot"><span>${t('total')} · ${hm(h)} h × ${money(me.rate)}</span><span>${money(h * me.rate)}</span></div>` : `<p class="mute">${t('noHours')}</p>`}</section>`; }).join('')}
+  ${weeks.map(w => { const ks = daysOf(me.id).filter(k => weekOf(k + 'T12:00:00') === w); const tot = ks.reduce((a, k) => a + dayEntries(me.id, k).reduce((b, e) => b + hrs(e), 0), 0);
+    return `<section class="card"><h2>${w === curWeek() ? t('thisWeek') : t('weekOf', { d: dnameK(w) })}</h2><ul class="list">${ks.map(k => `<li><span class="grow"><b>${dnameK(k)}</b>${isSent(me.id, k) || k === tk ? '' : ` · <span class="mute">${t('notSent')}</span>`}</span><span class="num">${hm(dayEntries(me.id, k).reduce((b, e) => b + hrs(e), 0))} h</span></li>`).join('')}</ul><div class="tot"><span>${t('totalH')}</span><span>${hm(tot)} h</span></div></section>`; }).join('')}
   <section class="card" style="border-style:dashed"><h2>${t('simT')}</h2><p class="mute" style="margin:4px 0 8px">${t('simHelp')}</p>
     <label class="mute" for="simjob">${t('pickSim')}</label><select id="simjob">${me.jobs.map(id => `<option value="${id}"${S.simJob === id ? ' selected' : ''}>${esc(job(id).name)}</option>`).join('')}</select>
     <div class="row2" style="margin-top:10px"><button class="btn" data-simin ${o ? 'disabled' : ''}>${t('simIn')}</button><button class="btn stop" data-simout ${o ? '' : 'disabled'}>${t('simOut')}</button></div>
@@ -257,18 +276,25 @@ function subView() {
 function bossView() {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const todays = S.entries.filter(e => new Date(e.in) >= today && e.how !== 'material');
+  const wk = S.wk === 'cur' ? curWeek() : prevWeek();
   const wkH = S.entries.filter(e => weekOf(e.in) === curWeek()).reduce((a, e) => a + hrs(e), 0);
   const owedTot = S.subs.reduce((a, s) => a + owedOf(s.id).reduce((b, e) => b + hrs(e), 0) * s.rate, 0);
-  const feed = S.jobs.flatMap(j => j.steps.filter(s => s.done).map(s => ({ j, s }))).sort((a, b) => b.s.done.at.localeCompare(a.s.done.at)).slice(0, 6);
   const byJob = {}; S.expenses.forEach(x => byJob[x.job] = (byJob[x.job] || 0) + x.amount);
+  const cards = S.subs.map(s => {
+    const ks = daysOf(s.id).filter(k => weekOf(k + 'T12:00:00') === wk), sentK = ks.filter(k => isSent(s.id, k)), unsent = ks.filter(k => !isSent(s.id, k) && k !== todayK()).length;
+    if (!sentK.length && !unsent) return '';
+    const es = sentK.flatMap(k => dayEntries(s.id, k)), h = es.reduce((a, e) => a + hrs(e), 0), owe = es.filter(e => !e.paid && e.out), oweAmt = owe.reduce((a, e) => a + hrs(e), 0) * s.rate;
+    return `<div style="border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px"><div class="who"><span class="av">${esc(s.name[0])}</span><div><b>${esc(s.name)}</b><br><span class="mute">${esc(s.trade)} · ${t('rate', { r: money(s.rate) })}</span></div></div>
+      <div style="margin-top:6px">${sentK.map(k => { const de = dayEntries(s.id, k), dh = de.reduce((a, e) => a + hrs(e), 0), flag = de.some(e => e.how === 'material' || e.fixed);
+        return `<button class="daybtn" data-day="${s.id}|${k}"><span class="dot ${flag ? 'wa' : 'ok'}"></span><span class="grow"><b>${dnameK(k)}</b> · ${esc(short(job(de[de.length - 1].job).name))}<br><span class="mute">${t('stepsN', { n: daySteps(s.id, k).length })} · ${t('photosN', { n: dayPhotos(s.id, k).length })}</span></span><span class="num">${hm(dh)} h</span></button>`; }).join('')}</div>
+      ${unsent ? `<p class="note wa">${t('unsent', { n: unsent })}</p>` : ''}
+      <div class="tot"><span>${hm(h)} h × ${money(s.rate)}</span><span>${money(h * s.rate)}</span></div>
+      ${owe.length ? `<button class="btn ok" style="margin-top:10px" data-pay="${s.id}|${wk}">${t('markPaid')} · ${money(oweAmt)}</button>` : es.length ? `<p class="note ok" style="text-align:center">✓ ${t('paidAll')}</p>` : ''}</div>`; }).join('');
   return `<div class="kpis"><div class="kpi"><span class="mute">${t('kHours')}</span><b>${hm(wkH)}</b></div><div class="kpi"><span class="mute">${t('kOwed')}</span><b>${money(owedTot)}</b></div></div>
+  <section class="card"><h2>${t('summary')}</h2><div class="wkseg" role="group"><button data-wk="prev" aria-pressed="${S.wk === 'prev'}">${t('lastWeek')}</button><button data-wk="cur" aria-pressed="${S.wk === 'cur'}">${t('thisWeek')}</button></div>
+    <p class="mute" style="margin:0">${t('tapDay')}</p>${cards || `<p class="mute">${t('noDays')}</p>`}</section>
   <section class="card"><h2>${t('today')}</h2>${S.jobs.map(j => { const es = todays.filter(e => e.job === j.id); if (!es.length) return ''; return `<h3 style="margin-top:8px">${esc(j.name)}</h3><ul class="list">${es.map(e => `<li><span class="dot ${e.out ? 'mu' : 'ok'}"></span><span class="grow"><b>${esc(sub(e.sub).name)}</b><br><span class="mute">${t('at', { t: tm(e.in) })}${e.out ? ' · ' + t('left', { t: tm(e.out) }) : ' · <span class="live">' + t('now') + '</span>'} · ${hm(hrs(e))} h</span></span>${e.loc ? `<a href="https://maps.google.com/?q=${e.loc.lat.toFixed(5)},${e.loc.lng.toFixed(5)}" target="_blank" rel="noopener">${t('seeLoc')}</a>` : ''}</li>`).join('')}</ul>`; }).join('') || `<p class="mute">${t('nobody')}</p>`}</section>
-  <section class="card"><h2>${t('doneFeed')}</h2>${feed.length ? `<ul class="list">${feed.map(({ j, s }) => `<li><span class="dot ok"></span><span class="grow"><b>${esc(s.name)}</b> · ${esc(short(j.name))}<br><span class="mute">${t('by', { n: esc(sub(s.done.by).name.split(' ')[0]) })} · ${dname(s.done.at)} ${tm(s.done.at)}</span></span><button class="btn sec" style="width:auto;min-height:40px;font-size:14px" data-undo="${j.id}|${s.id}">${t('undo')}</button></li>`).join('')}</ul>` : `<p class="mute">${t('noFeed')}</p>`}</section>
-  <section class="card"><h2>${t('toPay')}</h2><p class="mute">${t('toPayHelp')} ${t('legend')}</p>${S.subs.map(s => { const es = owedOf(s.id).sort((a, b) => a.in.localeCompare(b.in)); if (!es.length) return ''; const h = es.reduce((a, e) => a + hrs(e), 0);
-      return `<div style="border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px"><div class="who"><span class="av">${esc(s.name[0])}</span><div><b>${esc(s.name)}</b><br><span class="mute">${esc(s.trade)} · ${t('rate', { r: money(s.rate) })}</span></div></div>
-        <ul class="list" style="margin-top:6px">${es.map(e => entryRow(e, true)).join('')}</ul><div class="tot"><span>${hm(h)} h × ${money(s.rate)}</span><span>${money(h * s.rate)}</span></div>
-        <button class="btn ok" style="margin-top:10px" data-pay="${s.id}">${t('markPaid')} · ${money(h * s.rate)}</button></div>`; }).join('') || `<p class="mute">${t('nothingToPay')}</p>`}</section>
-  ${S.pays.filter(p => p.amount).length ? `<section class="card"><h2>${t('history')}</h2><ul class="list">${S.pays.filter(p => p.amount).slice().reverse().map(p => `<li><span class="dot ok"></span><span class="grow"><b>${esc(sub(p.sub).name)}</b><br><span class="mute">${dname(p.at)} · ${esc(p.method)}</span></span><span class="num">${money(p.amount)}</span></li>`).join('')}</ul></section>` : ''}
+  ${S.pays.length ? `<section class="card"><h2>${t('history')}</h2><ul class="list">${S.pays.slice().reverse().map(p => `<li><span class="dot ok"></span><span class="grow"><b>${esc(sub(p.sub).name)}</b><br><span class="mute">${dname(p.at)} · ${esc(p.method)}</span></span><span class="num">${money(p.amount)}</span></li>`).join('')}</ul></section>` : ''}
   <section class="card"><h2>${t('jobsT')}</h2><ul class="list">${S.jobs.map(j => { const d = j.steps.filter(s => s.done).length; return `<li><span class="grow"><b>${esc(j.name)}</b><br><span class="mute">${t('stepsOf', { a: d, b: j.steps.length })} · ${t('radius', { m: j.r })}</span><div class="prog"><i style="width:${Math.round(d / j.steps.length * 100)}%"></i></div><button class="btn sec" style="min-height:40px;font-size:14px;margin-top:4px" data-here="${j.id}">${t('useHere')}</button></span></li>`; }).join('')}</ul></section>
   <section class="card"><h2>${t('labor')}</h2><p class="mute">${t('laborSub')}</p>${Object.keys(byJob).length ? `<ul class="list">${Object.entries(byJob).map(([id, a]) => `<li><span class="grow">${esc(job(id).name)}</span><span class="num">${money(a)}</span></li>`).join('')}</ul>` : `<p class="mute">${t('nothingYet')}</p>`}</section>`;
 }
@@ -280,33 +306,55 @@ function render() {
     <main>${S.as === 'sub' ? subView() : bossView()}<p class="mute" style="text-align:center;margin-top:18px">${t('about')}</p></main>`;
 }
 
+let lastFocus = null;
 function sheet(html, onSave) {
-  const el = document.createElement('div'); el.className = 'sheet'; el.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`;
+  lastFocus = document.activeElement;
+  const el = document.createElement('div'); el.className = 'sheet'; el.innerHTML = `<div role="dialog" aria-modal="true" style="max-height:88vh;overflow:auto">${html}</div>`;
   const close = () => { el.remove(); document.removeEventListener('keydown', k); }; const k = e => e.key === 'Escape' && close();
-  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-x]')) close(); if (e.target.closest('[data-ok]')) { if (onSave(el) !== false) { close(); save(); render(); } } });
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-x]')) close(); else if (e.target.closest('[data-ok]')) { if (onSave(el) !== false) { close(); save(); render(); } } });
   document.addEventListener('keydown', k); document.body.append(el); el.querySelector('input,select,textarea,button')?.focus();
+  return el;
 }
 const toLocal = iso => { const d = new Date(iso); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
 const btns = ok => `<div class="row2" style="margin-top:14px"><button class="btn sec" data-x>${t('cancel')}</button><button class="btn" data-ok>${ok}</button></div>`;
 const validRange = (el, a, b) => { const i = el.querySelector(a).value, o = el.querySelector(b).value; if (!i || !o || new Date(o) <= new Date(i)) { el.querySelector(b).setAttribute('aria-invalid', 'true'); return null; } return [new Date(i).toISOString(), new Date(o).toISOString()]; };
 
+// Photos are shrunk on the phone before saving, like the real app would before upload
+function shrink(file) { return new Promise((res, rej) => { const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => { const m = 900, sc = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.7)); };
+  img.onerror = () => { URL.revokeObjectURL(url); rej(); }; img.src = url; }); }
+let photoDay = null;
+document.getElementById('picker').addEventListener('change', async e => {
+  const files = [...e.target.files].filter(f => f.type.startsWith('image/')); e.target.value = '';
+  const me = sub(S.me), k = photoDay, es = dayEntries(me.id, k), j = es.length ? es[es.length - 1].job : S.simJob;
+  for (const f of files) { if (dayPhotos(me.id, k).length >= MAXPH) break; try { S.photos.push({ id: 'f' + Date.now() + Math.random().toString(36).slice(2, 5), sub: me.id, job: j, date: k, at: new Date().toISOString(), data: await shrink(f) }); } catch (x) {} if (!save()) { S.photos.pop(); toast(t('photoFull')); render(); return; } }
+  toast(t('photoAdded')); render();
+});
+
 document.addEventListener('change', e => { if (e.target.id === 'simjob') { S.simJob = e.target.value; save(); render(); } });
 document.addEventListener('click', async ev => {
-  const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+  const b = ev.target.closest('button'); if (!b || (b.closest('.sheet') && ('x' in b.dataset || 'ok' in b.dataset))) return; const d = b.dataset;
   if ('as' in d) S.as = d.as;
   else if ('lang' in d) S.lang = S.lang === 'es' ? 'en' : 'es';
   else if ('reset' in d) { stopGps(); S = seed(); }
+  else if ('wk' in d) S.wk = d.wk;
   else if ('simin' in d) { const j = job(S.simJob); arrive(j, near(j, 40, -30)); }
   else if ('simout' in d) leave();
   else if ('gps' in d) { watchId != null ? stopGps() : startGps(); return; }
+  else if ('addph' in d) { photoDay = b.closest('section').querySelector('[data-mat]').dataset.mat; document.getElementById('picker').click(); return; }
   else if ('step' in d) {
-    const [jid, sid] = d.step.split('|'), s = job(jid).steps.find(x => x.id === sid);
+    const [jid, sid, k] = d.step.split('|'), s = job(jid).steps.find(x => x.id === sid);
     if (s.done && s.done.by !== S.me) return;
-    s.done = s.done ? null : { by: S.me, at: new Date().toISOString() }; toast(s.done ? t('stepDone') : t('stepUndone'));
-  } else if ('undo' in d) { const [jid, sid] = d.undo.split('|'); job(jid).steps.find(x => x.id === sid).done = null; }
-  else if ('mat' in d) {
-    const me = sub(S.me), base = new Date(); base.setMinutes(0, 0, 0);
-    sheet(`<h2>${t('matT')}</h2><label for="m-j">${t('where')}</label><select id="m-j">${me.jobs.map(id => `<option value="${id}">${esc(job(id).name)}</option>`).join('')}</select>
+    const when = k === todayK() ? new Date().toISOString() : new Date(k + 'T17:00:00').toISOString();
+    s.done = s.done ? null : { by: S.me, at: when };
+  } else if ('send' in d) { S.sent[S.me + '|' + d.send] = new Date().toISOString(); toast(t('sentT')); }
+  else if ('view' in d) {
+    const p = S.photos.find(x => x.id === d.view);
+    const el = document.createElement('div'); el.className = 'sheet'; el.innerHTML = `<div role="dialog" aria-modal="true"><img src="${p.data}" alt="" style="width:100%;border-radius:12px;max-height:70vh;object-fit:contain"><p class="mute">${esc(sub(p.sub).name)} · ${esc(short(job(p.job).name))} · ${dname(p.at)} ${tm(p.at)}</p><button class="btn sec" data-x>${t('close')}</button></div>`;
+    el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-x]')) el.remove(); }); document.body.append(el); el.querySelector('button').focus(); return;
+  } else if ('mat' in d) {
+    const me = sub(S.me), k = d.mat, base = k === todayK() ? new Date() : new Date(k + 'T12:00:00'); base.setMinutes(0, 0, 0);
+    sheet(`<h2>${t('matT')}</h2><p class="mute" style="margin:4px 0 0">${t('matHelp')}</p><label for="m-j">${t('jobsT')}</label><select id="m-j">${me.jobs.map(id => `<option value="${id}">${esc(job(id).name)}</option>`).join('')}</select>
       <label for="m-a">${t('from')}</label><input id="m-a" type="datetime-local" value="${toLocal(new Date(base - 36e5).toISOString())}">
       <label for="m-b">${t('until')}</label><input id="m-b" type="datetime-local" value="${toLocal(base.toISOString())}">
       <label for="m-n">${t('noteL')}</label><input id="m-n" type="text" maxlength="120">${btns(t('save'))}`, el => {
@@ -314,7 +362,16 @@ document.addEventListener('click', async ev => {
       S.entries.push({ id: 'e' + Date.now(), sub: S.me, job: el.querySelector('#m-j').value, in: r[0], out: r[1], how: 'material', loc: null, note: el.querySelector('#m-n').value.trim(), fixed: false, paid: null }); toast(t('matSaved'));
     });
     return;
+  } else if ('day' in d) {
+    const [sid, k] = d.day.split('|'), s = sub(sid), es = dayEntries(sid, k), st = daySteps(sid, k), ph = dayPhotos(sid, k);
+    sheet(`<h2>${t('dayDetail', { n: esc(s.name), d: dnameK(k) })}</h2>
+      <p class="sub2">${t('time')} · ${hm(es.reduce((a, e) => a + hrs(e), 0))} h</p><ul class="list">${es.map(e => segRow(e, !e.paid)).join('')}</ul>
+      <p class="sub2">${t('steps')}</p>${st.length ? `<ul class="list">${st.map(x => `<li><span class="dot ok"></span><span class="grow">${esc(x.s.name)} · <span class="mute">${esc(short(x.j.name))}</span></span></li>`).join('')}</ul>` : `<p class="mute" style="margin:0">${t('noSteps')}</p>`}
+      <p class="sub2">${t('photosB')}</p>${ph.length ? photoGrid(ph, false) : `<p class="mute" style="margin:0">${t('noPhotos')}</p>`}
+      <button class="btn sec" style="margin-top:14px" data-x>${t('close')}</button>`, () => {});
+    return;
   } else if ('fix' in d) {
+    document.querySelector('.sheet')?.remove();
     const e = S.entries.find(x => x.id === d.fix);
     sheet(`<h2>${t('editT')}</h2><p class="mute" style="margin:4px 0 0">${esc(sub(e.sub).name)} · ${esc(dname(e.in))}</p>
       <label for="f-a">${t('inT')}</label><input id="f-a" type="datetime-local" value="${toLocal(e.in)}">
@@ -323,7 +380,7 @@ document.addEventListener('click', async ev => {
     });
     return;
   } else if ('pay' in d) {
-    const s = sub(d.pay), es = owedOf(s.id), amt = es.reduce((a, e) => a + hrs(e), 0) * s.rate;
+    const [sid, wk] = d.pay.split('|'), s = sub(sid), es = owedOf(sid).filter(e => weekOf(e.in) === wk), amt = es.reduce((a, e) => a + hrs(e), 0) * s.rate;
     sheet(`<h2>${t('payT')}</h2><p style="margin:6px 0 0">${t('payQ', { a: money(amt), n: esc(s.name.split(' ')[0]) })}</p>
       <label for="p-m">${t('how')}</label><select id="p-m">${t('methods').map(m => `<option>${esc(m)}</option>`).join('')}</select>${btns(t('yesPaid'))}`, el => {
       const p = { id: 'y' + Date.now(), sub: s.id, amount: Math.round(amt * 100) / 100, method: el.querySelector('#p-m').value, at: new Date().toISOString() }; S.pays.push(p);
