@@ -598,3 +598,37 @@ button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-
 .stline{display:flex;align-items:center;gap:8px;font-weight:600;margin:10px 0 0}.stline.ok{color:var(--ok)}.stline.wait{color:var(--cu2)}
 .sttest{font-size:12px;font-weight:700;background:#fff3cd;color:#7a5a00;border-radius:999px;padding:2px 10px;margin-inline-start:8px}
 @media(max-width:600px){.payrow,.paychoose{margin-left:0}.payrow .primary,.paychoose .primary,.paychoose .btn2{width:100%}}
+
+/* ---- v23: proyecto mas compacto en celular ---- */
+.cbar .wrap{gap:0}
+.cbar button{position:relative}
+.cbar .dot,.subseg .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cu);margin-left:5px;vertical-align:2px}
+@media(max-width:759px){.cbar,.cbar .wrap{-webkit-mask-image:none;mask-image:none}.cbar .wrap{overflow:visible;justify-content:space-between}.cbar button{flex:1 1 auto;padding:12px 4px;font-size:14px;min-width:0}}
+.phead{flex-wrap:nowrap;gap:6px;margin:4px 0 4px}
+.phead .titleinp{flex:1 1 auto;min-width:0}
+.backbtn{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:-10px;border:0;border-radius:12px;background:none;color:var(--ink)}
+.backbtn svg,.prow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.backbtn:hover{background:var(--line)}
+.pmeta{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin:0 0 12px}
+.pmeta .stlab{margin:0}
+.pwho{display:flex;flex-direction:column;min-width:0;line-height:1.25}.pwho b{font-size:15px}.pwho small{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow{display:flex;gap:8px;margin:0 0 16px}
+.prow>details{flex:1 1 0;display:block}
+.prow summary.btn2{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;font-weight:600}
+.prow .iconbtn{flex:none;width:48px;min-height:44px;padding:0;display:grid;place-items:center}
+.prow .pop{min-width:240px}.prow details:nth-of-type(2) .pop{right:0;left:auto}
+.pophint{display:block;padding:8px 14px 10px;color:var(--mute);font-size:13px;line-height:1.35}
+.subseg{display:flex;gap:4px;padding:4px;margin:0 0 16px;border-radius:14px;background:light-dark(#ebe8e3,#1d1d20);overflow-x:auto;scrollbar-width:none}
+.subseg button{flex:1 0 auto;min-height:40px;padding:6px 12px;border:0;border-radius:10px;background:none;color:var(--mute);font-weight:600;font-size:14px;white-space:nowrap}
+.subseg button.on{background:light-dark(#fff,#2c2c30);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.grpbox{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.pc-line{display:flex;justify-content:space-between;gap:8px;margin-top:6px;color:var(--mute);font-size:14px}
+.pc-line b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* concepto del estimado: 2 lineas en celular (concepto + borrar / tipo, cantidad, precio) */
+@media(max-width:759px){
+  .row.r-item{grid-template-columns:minmax(0,1.25fr) 58px minmax(0,1fr) 44px!important}
+  .row.r-item .dd{grid-area:1/1/2/4}.row.r-item .x{grid-area:1/4}.row.r-item .tp{grid-area:2/1}.row.r-item .q{grid-area:2/2}.row.r-item .p{grid-area:2/3/3/5}
+  .phead .titleinp{font-size:24px}
+}
+.pmeta{flex-wrap:nowrap}.pwho{flex:1 1 0}.pwho b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:760px){.prow>details{flex:0 0 auto}.prow summary.btn2{padding:0 20px}.subseg{max-width:560px}}
