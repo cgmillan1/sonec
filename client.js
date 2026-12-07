@@ -1,6 +1,7 @@
 {
 const S = SONEC, t = S.t, esc = S.esc, money = S.money, fdate = S.fdate, $ = q => document.querySelector(q), app = $('#app');
 const tok = new URLSearchParams(location.search).get('p') || '';
+const qTab = new URLSearchParams(location.search).get('tab') || '';
 let b = null, contact = {}, state = 'loading', tab = 'overview', mf = 'all', sending = false, signFor = null, pad = null;
 let sib = null, hub = false, curTok = tok;
 const hashTok = () => decodeURIComponent(location.hash.slice(1) || '');
@@ -9,6 +10,7 @@ let payFor = null, paying = false;
 let myName = ''; try { myName = localStorage.getItem('sonec-name') || ''; } catch (_) {}
 S.setLang(S.L);
 let NEED = [];
+if (qTab) tab = qTab;
 let visits = 0; try { visits = +(localStorage.getItem('sonec-visits') || 0) + 1; localStorage.setItem('sonec-visits', String(visits)); } catch (_) {}
 const keepName = v => { myName = v; try { localStorage.setItem('sonec-name', v); } catch (_) {} };
 
@@ -108,7 +110,7 @@ function pays(c) {
   <div class="kpis" style="margin:0"><div class="kpi pos"><small>${t('paidSoFar')}</small><b>${money(c.paid)}</b></div><div class="kpi"><small>${t('remaining')}</small><b>${money(c.bal)}</b></div><div class="kpi"><small>${t('total')}</small><b>${money(c.tot)}</b></div></div>
   <div class="bar" style="height:16px;margin-top:16px"><i style="width:${pc}%;background:var(--ok)"></i></div><p class="sub">${Math.round(pc)}% ${t('paidPct')}</p></div>
   ${c.ms.length ? `<div class="card"><h2>${t('schedule')}</h2>${b.pay && b.pay.on ? `<p class="sub">${t('payOnline')}</p>` : ''}${c.ms.map(m => { const due = msDue(m.id), proc = procFor(m.id); return `<div class="ms"><span class="dot ${m.st === 'paid' ? 'y' : ''}">✓</span><div><b>${esc(m.label)}</b><small>${m.st === 'partial' ? money(m.covered) + ' ' + t('coveredOf') + ' ' + money(m.amount) : ''}</small><span class="pill ${proc ? 'next' : m.st}" style="margin-top:4px">${proc ? t('payProc') : t('ms_' + m.st)}</span>${proc ? `<small class="sub" style="display:block">${t('payProcS')}</small>` : ''}</div><span class="n">${money(m.amount)}</span>${b.pay && b.pay.on && due >= 1 && !proc ? (payFor === m.id ? `<div class="paychoose"><p class="sub">${t('payHow').replace('{a}', money(due))}</p><button class="primary" data-paywith="ach" data-ms="${m.id}"${paying ? ' disabled aria-busy="true"' : ''}>${paying ? t('payGoing') : t('payAch')}</button><button class="btn2" data-paywith="card" data-ms="${m.id}"${paying ? ' disabled' : ''}>${t('payCard')}</button><small class="sub">${t('payNote')}</small><button class="linkbtn" data-paycancel>${t('cancel')}</button></div>` : `<div class="payrow"><button class="primary${m.st === 'next' ? ' glow' : ''}" data-payms="${m.id}">${t('payBtn').replace('{a}', money(due))}</button></div>`) : ''}</div>`; }).join('')}</div>` : ''}
-  <div class="card"><h2>${t('history')}</h2>${b.payments.length ? `<table><thead><tr><th>${t('date')}</th><th>${t('note')}</th><th class="n">${t('amt')}</th></tr></thead><tbody>${b.payments.map(x => `<tr><td style="white-space:nowrap">${fdate(x.paid_on)}</td><td>${esc(x.note)}</td><td class="n">${money(x.amount)}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td colspan="2">${t('paidSoFar')}</td><td class="n">${money(c.paid)}</td></tr><tr><td colspan="2"><b>${t('remaining')}</b></td><td class="n"><b>${money(c.bal)}</b></td></tr></tfoot></table>` : `<p class="sub">${t('none')}</p>`}</div>`;
+  <div class="card"><h2>${t('history')}</h2>${b.payments.length ? `<table><thead><tr><th>${t('date')}</th><th>${t('note')}</th><th class="n">${t('amt')}</th></tr></thead><tbody>${b.payments.map(x => `<tr><td style="white-space:nowrap">${fdate(x.paid_on)}</td><td>${esc(x.note)}${x.receipt_file ? ` <a class="rcptlink" href="${esc(API.docUrl(x.receipt_file))}" target="_blank" rel="noopener">${t('rcptView')}</a>` : ''}</td><td class="n">${money(x.amount)}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td colspan="2">${t('paidSoFar')}</td><td class="n">${money(c.paid)}</td></tr><tr><td colspan="2"><b>${t('remaining')}</b></td><td class="n"><b>${money(c.bal)}</b></td></tr></tfoot></table>` : `<p class="sub">${t('none')}</p>`}</div>`;
 }
 
 function signForm(kind, id, isDoc) {

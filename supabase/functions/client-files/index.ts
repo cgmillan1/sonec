@@ -1,7 +1,7 @@
 // Sonec: signed links for the client portal (proyecto.html?p=TOKEN).
 // Photos and documents live in private buckets. The client has no login, only the private project token,
 // so this function checks the token with client_project() and signs ONLY the files that function already
-// shows the client (shared photos, photos inside updates, sent or signed documents). Links expire in 6 hours.
+// shows the client (shared photos, photos inside updates, sent or signed documents, payment receipts). Links expire in 6 hours.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const cors = {
@@ -41,6 +41,7 @@ Deno.serve(async (req) => {
   for (const u of b.updates || []) for (const p of u.photos || []) if (typeof p === "string") photoPaths.push(p);
   const docPaths: string[] = [];
   for (const d of b.documents || []) if (d && d.file) docPaths.push(d.file);
+  for (const x of b.payments || []) if (x && x.receipt_file) docPaths.push(x.receipt_file);
 
   const [photos, docs] = await Promise.all([sign("photos", photoPaths), sign("docs", docPaths)]);
   return reply({ photos, docs, ttl: TTL });

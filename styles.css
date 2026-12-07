@@ -807,3 +807,7 @@ details.fold[open]>summary{margin-bottom:10px}
 .nd-row .primary{min-height:48px;padding:0 18px;flex:1 1 100%}
 @media(min-width:560px){.nd-row .primary{flex:0 0 auto}}
 .nd-row.info .nd-t b{font-weight:600}
+
+.sendr{display:inline-flex;align-items:center;gap:6px;color:var(--cu);border-color:var(--cu)}.sendr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.sr-sub{text-align:center;color:var(--mute);margin:-6px 0 14px}
+.rcptlink{display:inline-flex;align-items:center;min-height:36px;margin-left:6px;font-weight:700;color:var(--cu2)}
