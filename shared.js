@@ -180,6 +180,21 @@ S.toast = function (msg, undo) {
   clearTimeout(S._tt); S._tt = setTimeout(() => d.remove(), 5000);
 };
 
+/* a field with an error shakes once so the eye goes straight to it (off with reduced motion) */
+S.shake = function (n) {
+  if (!n || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  n.classList.remove('shake'); void n.offsetWidth; n.classList.add('shake');
+  n.addEventListener('animationend', () => n.classList.remove('shake'), { once: true });
+};
+/* a money figure that counts from one value to another in about 450 ms */
+S.countTo = function (el, from, to, fmt, ms = 450) {
+  if (!el) return;
+  if (from === to || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const step = now => { if (!el.isConnected) return; const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  el.textContent = fmt(from); requestAnimationFrame(step);
+};
+
 /* shrink phone photos before uploading */
 S.compress = function (file, max = 1600, q = .82) {
   return new Promise((res) => {

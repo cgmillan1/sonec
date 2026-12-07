@@ -17,10 +17,12 @@ const shareOf = c => { const s = c.sub * pct() / 100, r = c.tot > 0 ? Math.min(1
 const kinds = () => [['mat', t('materials')], ['lab', t('labor')]];
 const kpi = (l, v, cls = '', e = '') => `<div class="kpi ${cls}"><small>${l}</small><b>${money(v)}</b>${e ? `<em>${e}</em>` : ''}</div>`;
 /* ---------- UI v2: compact summaries (no cents), dropdown menus ---------- */
+Object.assign(SONEC.T.es, { setEmpty: 'Sin llenar', setOn: 'Activados', setOff: 'Apagados', setNA: 'No disponible', setConnected: 'Conectado', setNotConnected: 'Sin conectar', setPending: 'Pendiente', setAlerts: 'Avisos y app', setPayGroup: 'Pagos con tarjeta', setAutoSave: 'Se guarda solo al salir del campo.', payNotSaved: 'No se guardó el pago. Revisa tu conexión e intenta otra vez.' });
+Object.assign(SONEC.T.en, { setEmpty: 'Not set', setOn: 'On', setOff: 'Off', setNA: 'Not available', setConnected: 'Connected', setNotConnected: 'Not connected', setPending: 'Pending', setAlerts: 'Alerts and app', setPayGroup: 'Card payments', setAutoSave: 'Saves when you leave the field.', payNotSaved: 'The payment was not saved. Check your connection and try again.' });
 Object.assign(SONEC.T.es, { sendRcpt: 'Mandar', seeRcpt: 'Ver', sendRcptT: 'Mandar recibo', rcptMaking: 'Preparando el recibo…', srPdf: 'Mandar el PDF', srPdfSub: 'Elige WhatsApp, correo o mensajes en tu teléfono', srWa: 'WhatsApp a {n}', srSms: 'Texto a {p}', srMail: 'Correo a {e}', srLinkSub: 'Con el link para ver y bajar su recibo', srDl: 'Bajar el PDF', srDlSub: 'Para adjuntarlo tú', srMailSubj: 'Recibo de pago {no}', srNoContact: 'Agrega el teléfono o correo del cliente para mandarle el recibo.', srAfterSub: 'PDF o link por WhatsApp, texto o correo', waRcpt: 'Hola {n}, aquí está tu recibo de pago de {a}. Lo puedes ver y bajar aquí: {l}', tdT: 'Pendientes de hoy', tdOk: 'Todo al día', tdOkSub: 'No hay nada pendiente en tus proyectos.', ckNow: 'Ahora', afStep: '{s}: terminado', afPay: 'Pago de {a} guardado', afPhoto: 'Subir foto de esto', afPhotoSub: 'El cliente la ve en su portal', afPhotoText: 'Terminamos: {s}.', afWa: 'Avisarle a {n} por WhatsApp', afWaSub: 'El mensaje ya va escrito con su link', afNoPhone: 'Agrega el teléfono del cliente para avisarle por WhatsApp.', afDone: 'Listo', waStep: 'Hola {n}, terminamos: {s}. Puedes ver las fotos y el avance aquí: {l}', waPay: 'Hola {n}, recibimos tu pago de {a}. ¡Gracias! Tu recibo y el avance están aquí: {l}', client: 'Cliente', qaExpense: 'Anotar gasto o recibo', qaExpenseSub: 'Material, mano de obra u otro', payAll: 'Todo', stageN: 'Etapa {n}', paidOf: 'Pagado {a} de {b}', stillDue: 'Falta {a}', paidFull: 'Pagado completo', logPayBtn: 'Registrar pago', mat: 'Material', lab: 'Mano de obra', noSplit: 'Sin separar', doneEdit: 'Listo', noMs: 'Todavía no hay etapas de pago.', logOtherPay: 'Registrar otro pago', half: 'La mitad', payMethod: '¿Cómo pagó?', whereGoes: '¿A dónde va el dinero?', spEst: 'Según el estimado ({p}% material)', spMat: 'Todo material', spLab: 'Todo mano de obra', spCustom: 'Yo lo divido', savePay: 'Guardar pago', savingPay: 'Guardando y creando el recibo…', willBeFull: 'Con esto la etapa queda pagada completa.', willBePart: 'Pago parcial: faltarán {a} de esta etapa.', payOkRcpt: 'Pago guardado. El recibo quedó guardado en el historial.', saveErr: 'No se pudo guardar. Revisa la conexión e inténtalo otra vez.', tgDash: 'Resumen', tgMoney: 'Dinero', tgWork: 'Obra', tgDocs: 'Docs', tgMsgs: 'Mensajes', tgClient: 'Cliente', ts_estimate: 'Estimado', ts_pays: 'Pagos', ts_money: 'Gastos', ts_changes: 'Cambios', ts_progress: 'Avance', ts_materials: 'Materiales', sharePortal: 'Compartir', copyLink: 'Copiar enlace del portal', sendWa: 'Mandar por WhatsApp', sendSms: 'Mandar por texto', sendMail: 'Mandar por correo', openPortal: 'Ver como el cliente', addContact: 'Agregar teléfono o correo', noEstYet: 'Sin estimado todavía', uiContact: 'Contactar', uiMore: 'Más opciones', uiSummary: 'Resumen', uiNeeds: 'Próximos pasos', uiAddExpense: '+ Registrar gasto', uiAddPay: '+ Registrar pago', uiCompanyData: 'Datos de la empresa y comisión' });
 Object.assign(SONEC.T.en, { sendRcpt: 'Send', seeRcpt: 'View', sendRcptT: 'Send receipt', rcptMaking: 'Preparing the receipt…', srPdf: 'Send the PDF', srPdfSub: 'Pick WhatsApp, email or messages on your phone', srWa: 'WhatsApp {n}', srSms: 'Text {p}', srMail: 'Email {e}', srLinkSub: 'With the link to view and download their receipt', srDl: 'Download the PDF', srDlSub: 'To attach it yourself', srMailSubj: 'Payment receipt {no}', srNoContact: 'Add the client phone or email to send the receipt.', srAfterSub: 'PDF or link by WhatsApp, text or email', waRcpt: 'Hi {n}, here is your receipt for your payment of {a}. View and download it here: {l}', tdT: 'To do today', tdOk: 'All caught up', tdOkSub: 'Nothing pending on your projects.', ckNow: 'Now', afStep: '{s}: done', afPay: 'Payment of {a} saved', afPhoto: 'Post a photo of this', afPhotoSub: 'The client sees it in their portal', afPhotoText: 'Done: {s}.', afWa: 'Let {n} know on WhatsApp', afWaSub: 'The message is ready with their link', afNoPhone: 'Add the client phone to message them on WhatsApp.', afDone: 'Done', waStep: 'Hi {n}, we finished: {s}. See the photos and progress here: {l}', waPay: 'Hi {n}, we received your payment of {a}. Thank you! Your receipt and progress are here: {l}', client: 'Client', qaExpense: 'Log expense or receipt', qaExpenseSub: 'Materials, labor or other', payAll: 'All', stageN: 'Stage {n}', paidOf: 'Paid {a} of {b}', stillDue: '{a} left', paidFull: 'Paid in full', logPayBtn: 'Log payment', mat: 'Materials', lab: 'Labor', noSplit: 'Not split', doneEdit: 'Done', noMs: 'No payment stages yet.', logOtherPay: 'Log another payment', half: 'Half', payMethod: 'How did they pay?', whereGoes: 'Where does the money go?', spEst: 'Like the estimate ({p}% materials)', spMat: 'All materials', spLab: 'All labor', spCustom: 'I will split it', savePay: 'Save payment', savingPay: 'Saving and making the receipt…', willBeFull: 'This pays the stage in full.', willBePart: 'Partial payment: {a} of this stage will still be due.', payOkRcpt: 'Payment saved. The receipt is saved in the history.', saveErr: 'Could not save. Check the connection and try again.', tgDash: 'Overview', tgMoney: 'Money', tgWork: 'Work', tgDocs: 'Docs', tgMsgs: 'Messages', tgClient: 'Client', ts_estimate: 'Estimate', ts_pays: 'Payments', ts_money: 'Expenses', ts_changes: 'Changes', ts_progress: 'Progress', ts_materials: 'Materials', sharePortal: 'Share', copyLink: 'Copy portal link', sendWa: 'Send by WhatsApp', sendSms: 'Send by text', sendMail: 'Send by email', openPortal: 'See it as the client', addContact: 'Add phone or email', noEstYet: 'No estimate yet', uiContact: 'Contact', uiMore: 'More options', uiSummary: 'Summary', uiNeeds: 'Next steps', uiAddExpense: '+ Log expense', uiAddPay: '+ Log payment', uiCompanyData: 'Company details and commission' });
 const m0 = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Math.round(+n || 0));
-const stat = (l, v, cls = '', e = '') => `<div class="st ${cls}"><small>${l}</small><b>${m0(v)}</b>${e ? `<em>${e}</em>` : ''}</div>`;
+const stat = (l, v, cls = '', e = '', at = '') => `<div class="st ${cls}"><small>${l}</small><b${at}>${m0(v)}</b>${e ? `<em>${e}</em>` : ''}</div>`;
 const line = (l, v, cls = '', e = '') => `<div class="ln ${cls}"><span>${l}${e ? ` <em>${e}</em>` : ''}</span><b>${m0(v)}</b></div>`;
 const shareFold = (sh, k = 'share') => `<details class="fold"${fo(k)}><summary><span>${t('share')} ${pct()}%</span><b>${m0(sh.s)}</b></summary><div class="lns">${line(t('shareEarned'), sh.earned, 'pos')}${line(t('sharePending'), sh.pending)}${line(t('profitAfter'), sh.after, sh.after < 0 ? 'neg' : '')}</div></details>`;
 const OPENF = new Set(), fo = k => ` data-fold="${k}"${OPENF.has(k) ? ' open' : ''}`;
@@ -145,20 +147,47 @@ function leadsView() {
   ${all.length ? leadsCard() : `<div class="card empty"><svg viewBox="0 0 24 24" class="eico" aria-hidden="true">${ICO.leads}</svg><p><b>${t('noLeadsT')}</b></p><p class="sub">${t('noLeadsS')}</p></div>`}
   </div></main>` + appnav();
 }
+let setOpen = null; // Ajustes: fila abierta (null = la lista)
+const setFields = [['company', 'company'], ['contact_name', 'cname'], ['phone', 'phone'], ['whatsapp', ''], ['email', 'email'], ['share_pct', 'sharePct']];
 function settingsView() {
-  return topbar() + `<main class="withnav ed"><div class="wrap"><div class="secthead"><h1>${t('navSettings')}</h1></div>
-  <section class="card"><h2>${t('uiCompanyData')}</h2><div class="grid2" style="margin-top:12px"><label>${t('company')}${fld('settings', settings, 'company')}</label><label>${t('cname')}${fld('settings', settings, 'contact_name')}</label><label>${t('phone')}${fld('settings', settings, 'phone', 'tel')}</label><label>WhatsApp${fld('settings', settings, 'whatsapp', 'tel')}</label><label>${t('email')}${fld('settings', settings, 'email', 'email')}</label><label>${t('sharePct')}${fld('settings', { ...settings, share_pct: pct() }, 'share_pct', 'number')}</label></div><p class="hint">${t('shareHint')}</p></section>
-  <section class="card"><h2>${t('setPhone')}</h2>
-    ${pushSt === 'on' ? `<p class="okline">✓ ${t('pushIsOn')}</p>` : pushSt === 'unsupported' ? `<p class="sub">${t('pushNo')}</p>` : `<p class="sub">${t('pushS')}</p><div class="acts"><button class="primary" data-push>${t('pushOn')}</button></div>`}
+  const page = inner => topbar() + `<main class="withnav ed"><div class="wrap">${inner}</div></main>` + appnav();
+  if (setOpen) return page(setDetail(setOpen));
+  const lab = k => k ? t(k) : 'WhatsApp';
+  const val = f => f === 'share_pct' ? pct() + '%' : (settings[f] ? esc(settings[f]) : `<span class="setnone">${t('setEmpty')}</span>`);
+  const row = (k, label, v, cls = '') => `<button class="setrow ${cls}" data-setopen="${k}"><span>${label}</span><em>${v}</em><i class="chev" aria-hidden="true"></i></button>`;
+  const phoneV = pushSt === 'on' ? t('setOn') : pushSt === 'unsupported' ? t('setNA') : t('setOff');
+  const stV = stripeSt === null ? '' : stripeSt.error || !stripeSt.account ? t('setNotConnected') : stripeSt.charges_enabled ? `<span class="setok">${t('setConnected')}</span>` : t('setPending');
+  const off = window.Insights && window.Insights.isOff && window.Insights.isOff();
+  return page(`<div class="secthead"><h1>${t('navSettings')}</h1></div>
+  <h2 class="setgh">${t('uiCompanyData')}</h2><div class="setlist">${setFields.map(([f, k]) => row('f:' + f, lab(k), val(f))).join('')}</div>
+  <h2 class="setgh">${t('setPhone')}</h2><div class="setlist">${row('phone', t('setAlerts'), phoneV)}</div>
+  <h2 class="setgh">${t('setPayGroup')}</h2><div class="setlist">${row('stripe', 'Stripe', stV)}</div>
+  <h2 class="setgh">${t('privT')}</h2><div class="setlist"><label class="setrow toggle-row"><span>${t('privUsage')}<small class="sub">${t('privUsageS')}</small></span><input type="checkbox" id="usageon" ${off ? '' : 'checked'}></label>
+    <a class="setrow" href="${S.L === 'en' ? 'privacy.html' : 'privacidad.html'}" target="_blank" rel="noopener"><span>${S.L === 'en' ? 'Privacy' : 'Privacidad'}</span><em></em><i class="chev" aria-hidden="true"></i></a>
+    <a class="setrow" href="${S.L === 'en' ? 'terms.html' : 'terminos.html'}" target="_blank" rel="noopener"><span>${S.L === 'en' ? 'Terms' : 'Términos'}</span><em></em><i class="chev" aria-hidden="true"></i></a></div>
+  <h2 class="setgh">${t('setMore')}</h2><div class="setlist"><button class="setrow" data-sample><span>${t('sampleProject')}</span><em></em><i class="chev" aria-hidden="true"></i></button></div>
+  <div class="setout"><button data-logout>${t('logout')}</button></div>`);
+}
+function setDetail(k) {
+  const back = `<button class="btn2 setback" data-setback><span aria-hidden="true">‹ </span>${t('navSettings')}</button>`;
+  let title = '', body = '';
+  if (k.startsWith('f:')) {
+    const f = k.slice(2), item = setFields.find(x => x[0] === f); if (!item) { setOpen = null; return ''; }
+    title = item[1] ? t(item[1]) : 'WhatsApp';
+    body = `<section class="card"><label>${title}${f === 'share_pct' ? fld('settings', { ...settings, share_pct: pct() }, 'share_pct', 'number') : fld('settings', settings, f, f === 'phone' || f === 'whatsapp' ? 'tel' : f === 'email' ? 'email' : 'text')}</label>
+      <p class="hint">${f === 'share_pct' ? t('shareHint') : t('setAutoSave')}</p></section>`;
+  } else if (k === 'phone') {
+    title = t('setPhone');
+    body = `<section class="card">${pushSt === 'on' ? `<p class="okline">✓ ${t('pushIsOn')}</p>` : pushSt === 'unsupported' ? `<p class="sub">${t('pushNo')}</p>` : `<p class="sub">${t('pushS')}</p><div class="acts"><button class="primary" data-push>${t('pushOn')}</button></div>`}
     ${S.canInstall && S.canInstall() ? `<div class="inst"><img src="icon-180.png" alt="" width="44" height="44"><div><b>${t('inT')}</b><p class="sub" style="margin:2px 0 6px">${t(/iPhone|iPad/.test(navigator.userAgent) ? 'inSAdmin' : 'inS')}</p><button class="btn2" data-inshow>${t('inHow')}</button></div></div>` : ''}
-    <button class="btn2" data-pwa-install hidden>${t('installApp')}</button></section>
-  <section class="card" id="stripe"><h2>${t('stT')}${stripeSt && stripeSt.live === false ? `<span class="sttest">${t('stTest')}</span>` : ''}</h2><p class="sub">${t('stS')}</p>
+    <button class="btn2" data-pwa-install hidden>${t('installApp')}</button></section>`;
+  } else if (k === 'stripe') {
+    title = t('stT');
+    body = `<section class="card" id="stripe"><h2>${t('stT')}${stripeSt && stripeSt.live === false ? `<span class="sttest">${t('stTest')}</span>` : ''}</h2><p class="sub">${t('stS')}</p>
     ${stripeSt === null ? `<p class="sub">${t('stLoading')}</p>` : stripeSt.error ? `<p class="sub">${t('stOff')}</p>` : !stripeSt.account ? `<div class="acts"><button class="primary" data-stripe="onboard">${t('stConnect')}</button></div>` : stripeSt.charges_enabled ? `<p class="stline ok">✓ ${t('stOn')}</p>${stripeSt.payouts_enabled ? '' : `<p class="stline wait">${t('stNoPayout')}</p>`}<div class="acts"><a class="btn2" href="https://dashboard.stripe.com/" target="_blank" rel="noopener">${t('stOpen')}</a></div>` : `<p class="stline wait">${stripeSt.details_submitted ? t('stPending') : ''}</p><div class="acts"><button class="primary" data-stripe="onboard">${t('stContinue')}</button></div>`}
-    <p class="hint">${t('stFeeNote')}</p></section>
-  <section class="card"><h2>${t('privT')}</h2><label class="toggle-row"><input type="checkbox" id="usageon" ${window.Insights && window.Insights.isOff && window.Insights.isOff() ? '' : 'checked'}><span>${t('privUsage')}<small class="sub">${t('privUsageS')}</small></span></label>
-    <p class="legal-links"><a href="${S.L === 'en' ? 'privacy.html' : 'privacidad.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Privacy' : 'Privacidad'}</a> · <a href="${S.L === 'en' ? 'terms.html' : 'terminos.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Terms' : 'Términos'}</a></p></section>
-  <section class="card"><h2>${t('setMore')}</h2><div class="acts"><button class="btn2" data-sample>${t('sampleProject')}</button><button class="btn2" data-logout>${t('logout')}</button></div></section>
-  </div></main>` + appnav();
+    <p class="hint">${t('stFeeNote')}</p></section>`;
+  } else { setOpen = null; return ''; }
+  return `<div class="setdet">${back}<h1 id="set-h" tabindex="-1">${title}</h1>${body}</div>`;
 }
 
 const fe = k => `<small class="ferr" id="err-${k}" role="alert"></small>`;
@@ -294,7 +323,7 @@ function cDash() {
   const c = S.calc(cur);
   const banner = stOf(cur.project) === 'estimate_accepted' && !cur.documents.some(x => x.kind === 'contract' && x.status !== 'void') ? `<div class="card" style="border-color:var(--cu);display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="flex:1 1 260px">${t('contractBanner')}</b><button class="primary" data-ctab="docs">${t('goDocs')}</button></div>` : '';
   return nextCard() + banner + reviewCard(cur.project) + `<div class="bigacts"><button class="bigact pay" data-paysheet="${(c.ms.find(m => m.st === 'next' || m.st === 'partial') || {}).id || ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><b>${t('logPayBtn')}</b><small>${c.bal > 0 ? t('stillDue').replace('{a}', m0(c.bal)) : t('paidFull')}</small></span></button><button class="bigact exp" data-goexp><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span><b>${t('qaExpense')}</b><small>${t('qaExpenseSub')}</small></span></button></div>
-  <section class="card sum"><div class="sts">${stat(t('receivable'), c.bal)}${stat(t('profit'), c.profit, c.profit < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contract'), c.tot)}${line(t('collected'), c.paid)}${line(t('budget'), c.bud)}${line(t('spent'), c.spent, '', (c.bud ? Math.round(c.spent / c.bud * 100) : 0) + '%')}${line(t('left'), c.left, c.left < 0 ? 'neg' : '')}</div>${shareFold(shareOf(c), 'share-p')}</section>
+  <section class="card sum"><div class="sts">${stat(t('receivable'), c.bal, '', '', ' data-bal')}${stat(t('profit'), c.profit, c.profit < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contract'), c.tot)}${line(t('collected'), c.paid)}${line(t('budget'), c.bud)}${line(t('spent'), c.spent, '', (c.bud ? Math.round(c.spent / c.bud * 100) : 0) + '%')}${line(t('left'), c.left, c.left < 0 ? 'neg' : '')}</div>${shareFold(shareOf(c), 'share-p')}</section>
   <div class="cols"><div class="card"><h2>${t('byCat')}</h2>${catBars(c)}</div><div class="card"><h2>${t('recent')}</h2>${expSorted().slice(0, 6).map(e => `<div class="mat"><div><b>${esc(e.description)}</b><small>${fdate(e.spent_on)} · ${esc(e.vendor)} · ${esc(catName(e.budget_id))}</small></div><span class="n">${money(e.amount)}</span></div>`).join('') || `<p class="sub">${t('none')}</p>`}</div></div>`;
 }
 const expSorted = () => cur.expenses.slice().sort((a, b) => String(b.spent_on).localeCompare(String(a.spent_on)));
@@ -340,7 +369,7 @@ function cPays() {
     ${m.st === 'paid' ? `<p class="msc-line">${t('paidFull')}</p>` : ''}
     ${m.pays.length ? `<p class="msc-pays">${m.pays.map(x => `${fdate(x.paid_on)} · ${m0(x.amount)}${x.method ? ' · ' + esc(payM(x.method)) : ''}`).join('<br>')}</p>` : ''}
     ${m.st !== 'paid' ? `<div class="msc-acts"><button class="${m.st === 'next' || m.st === 'partial' ? 'primary' : 'btn2'}" data-paysheet="${m.id}">${t('logPayBtn')}</button><button class="btn2" data-inv="${m.id}">${t('invoiceBtn')}</button></div>` : ''}</div>`;
-  return `<section class="paysum"><div class="ps-row"><div><small>${t('collected')}</small><b class="ps-in">${m0(c.paid)}</b></div><div class="ps-r"><small>${t('receivable')}</small><b class="ps-due">${m0(c.bal)}</b></div></div>
+  return `<section class="paysum"><div class="ps-row"><div><small>${t('collected')}</small><b class="ps-in">${m0(c.paid)}</b></div><div class="ps-r"><small>${t('receivable')}</small><b class="ps-due" data-bal>${m0(c.bal)}</b></div></div>
     <div class="ps-bar" role="img" aria-label="${pct}% ${t('collected')}"><i style="width:${pct}%"></i></div><p class="ps-of">${pct}% ${t('of')} ${m0(c.tot)}</p>
     ${c.paid ? `<div class="ps-split"><span class="sw-mat"></span>${t('mat')} <b>${m0(matIn)}</b><span class="sw-lab"></span>${t('lab')} <b>${m0(labIn)}</b>${noSplit > 0.5 ? `<span class="sw-no"></span>${t('noSplit')} <b>${m0(noSplit)}</b>` : ''}</div>` : ''}</section>
   <div class="card"><div class="cardhead"><h2>${t('schedule')}</h2><button class="btn2 sm" data-msedit aria-pressed="${msEdit}">${msEdit ? t('doneEdit') : t('edit')}</button></div>
@@ -348,9 +377,9 @@ function cPays() {
       : c.ms.length ? `<div class="mslist">${c.ms.map(card).join('')}</div>` : `<p class="sub">${t('noMs')}</p><button class="add" data-msedit>${t('addMs')}</button>`}
     ${!msEdit ? `<button class="btn2 wide" data-paysheet="">${t('logOtherPay')}</button>` : ''}</div>
   <div class="card"><h2>${t('history')}</h2>${pays.slice().reverse().map(x => `<div class="payrow2"><div class="pr-main"><b>${m0(x.amount)}</b><small>${fdate(x.paid_on)}${x.method ? ' · ' + esc(payM(x.method)) : ''}${x.milestone_id ? ' · ' + esc((c.ms.find(m => m.id === x.milestone_id) || {}).label || '') : ''}</small>${(+x.material_amount || +x.labor_amount) ? `<small class="pr-split"><span class="sw-mat"></span>${m0(x.material_amount)} <span class="sw-lab"></span>${m0(x.labor_amount)}</small>` : ''}${x.note ? `<small>${esc(x.note)}</small>` : ''}</div>
-    <div class="pr-acts"><button class="btn2 sm sendr" data-sendrcpt="${x.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>${t('sendRcpt')}</button>${x.receipt_file ? `<button class="btn2 sm" data-rcptfile="${esc(x.receipt_file)}">${t('seeRcpt')}</button>` : `<button class="btn2 sm" data-rcpt="${x.id}">${t('seeRcpt')}</button>`}${del('payments', x.id)}</div></div>`).join('') || `<p class="sub">${t('none')}</p>`}</div>`;
+    <div class="pr-acts">${String(x.id).startsWith('tmp-') ? '' : `<button class="btn2 sm sendr" data-sendrcpt="${x.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg>${t('sendRcpt')}</button>${x.receipt_file ? `<button class="btn2 sm" data-rcptfile="${esc(x.receipt_file)}">${t('seeRcpt')}</button>` : `<button class="btn2 sm" data-rcpt="${x.id}">${t('seeRcpt')}</button>`}${del('payments', x.id)}`}</div></div>`).join('') || `<p class="sub">${t('none')}</p>`}</div>`;
 }
-function paySheet(msId) {
+function paySheet(msId, from) {
   const c = S.calc(cur), m = c.ms.find(x => x.id === msId) || null, due = m ? m.left : Math.max(0, c.bal), mix = estMix();
   const el = document.createElement('div'); el.className = 'insheet psheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'ps-h');
   const chip = (name, v, lab, on) => `<label class="chipr"><input type="radio" name="${name}" value="${esc(v)}"${on ? ' checked' : ''}><span>${lab}</span></label>`;
@@ -364,7 +393,9 @@ function paySheet(msId) {
       <p class="ps-splitp" id="ps-splitp"></p></fieldset>
     <div class="grid2"><label>${t('date')}<input id="ps-date" type="date" value="${S.today()}"></label><label>${t('note')}<input id="ps-note" type="text" placeholder="${t('optional')}"></label></div>
     <div class="in-acts"><button class="primary" type="submit">${t('savePay')}</button><button class="btn2" type="button" data-psclose>${t('cancel')}</button></div></form>`;
+  if (from) el.classList.add('grow');
   document.body.appendChild(el);
+  if (from) { const r = from.getBoundingClientRect(), bx = el.querySelector('.in-box').getBoundingClientRect(); el.querySelector('.in-box').style.transformOrigin = `${Math.round(r.left + r.width / 2 - bx.left)}px ${Math.round(r.top + r.height / 2 - bx.top)}px`; }
   const $e = q => el.querySelector(q), amt = () => Math.max(0, +$e('#ps-amt').value || 0);
   const split = () => { const v = (el.querySelector('[name=ps-sp]:checked') || {}).value, a = amt();
     if (v === 'mat') return [a, 0]; if (v === 'lab') return [0, a];
@@ -383,17 +414,28 @@ function paySheet(msId) {
   el.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   $e('#psf').addEventListener('submit', async e => {
     e.preventDefault(); const a = amt(); if (!a) return $e('#ps-amt').focus();
-    const btn = $e('#psf .primary'); if (btn.disabled) return; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = t('savingPay');
+    const btn = $e('#psf .primary'); if (btn.disabled) return; btn.disabled = true; btn.setAttribute('aria-busy', 'true');
     const [mt, lb] = split();
-    try {
-      const row = await API.insert('payments', { project_id: cur.project.id, milestone_id: m ? m.id : null, amount: a, paid_on: $e('#ps-date').value || S.today(), method: (el.querySelector('[name=ps-m]:checked') || {}).value || '', material_amount: mt, labor_amount: lb, note: $e('#ps-note').value.trim() });
-      cur.payments.push(row); close(); render(); afterSheet('pay', row);
-      try { // recibo guardado (completo o parcial)
-        const file = await receiptFile(row);
-        if (file) { const up = await API.update('payments', row.id, { receipt_file: file }); Object.assign(row, up); render(); }
-        S.toast(t('payOkRcpt'));
-      } catch (er) { console.error(er); S.toast(t('payOk')); }
-    } catch (er) { console.error(er); btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = t('savePay'); S.toast(t('saveErr')); }
+    const rec = { project_id: cur.project.id, milestone_id: m ? m.id : null, amount: a, paid_on: $e('#ps-date').value || S.today(), method: (el.querySelector('[name=ps-m]:checked') || {}).value || '', material_amount: mt, labor_amount: lb, note: $e('#ps-note').value.trim() };
+    // Responde al instante (menos de 400 ms): palomita en el botón y el saldo baja contando.
+    // El pago se guarda atrás; si el servidor falla, se quita y se avisa.
+    const p = cur.project, pays = cur.payments, before = S.calc(cur).bal, tmp = { ...rec, id: 'tmp-' + Date.now() };
+    btn.classList.add('done'); btn.innerHTML = `<svg class="pck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">${t('payOk')}</span>`;
+    pays.push(tmp);
+    const saving = API.insert('payments', rec);
+    await new Promise(r => setTimeout(r, 420));
+    close();
+    if (cur && cur.project === p) { render(); const after = S.calc(cur).bal; document.querySelectorAll('[data-bal]').forEach(n => S.countTo(n, before, after, m0)); }
+    let row;
+    try { [row] = await Promise.all([saving, new Promise(r => setTimeout(r, 480))]); }
+    catch (er) { console.error(er); const i = pays.indexOf(tmp); if (i > -1) pays.splice(i, 1); render(); S.toast(t('payNotSaved')); return; }
+    const i = pays.indexOf(tmp); if (i > -1) pays[i] = row;
+    if (cur && cur.project === p) { render(); afterSheet('pay', row); }
+    try { // recibo guardado (completo o parcial)
+      const file = await receiptFile(row);
+      if (file) { const up = await API.update('payments', row.id, { receipt_file: file }); Object.assign(row, up); render(); }
+      S.toast(t('payOkRcpt'));
+    } catch (er) { console.error(er); S.toast(t('payOk')); }
   });
   upd(); setTimeout(() => $e('#ps-amt').focus(), 60);
 }
@@ -571,7 +613,7 @@ function render() {
   const key = ds.f ? `[data-t="${ds.t}"][data-id="${ds.id}"][data-f="${ds.f}"]` : ds.del ? `[data-del="${ds.del}"]` : (a && a.id ? '#' + a.id : null);
   const y = scrollY;
   app.innerHTML = view === 'setup' ? setup() : view === 'login' ? login() : view === 'home' ? home() : view === 'leads' ? leadsView() : view === 'settings' ? settingsView() : view === 'biz' ? topbar() + S.biz.view(B, leads, { stOf, isStale }).replace('<main>', '<main class="withnav">') + appnav() : view === 'project' ? project() : S.skeleton(4);
-  if (view === 'home' && /^#stripe/.test(location.hash)) { try { history.replaceState(null, '', location.pathname); } catch (_) {} view = 'settings'; loadStripe(); return render(); }
+  if (view === 'home' && /^#stripe/.test(location.hash)) { try { history.replaceState(null, '', location.pathname); } catch (_) {} view = 'settings'; setOpen = 'stripe'; loadStripe(); return render(); }
   if (view !== lastView) { const mn = app.querySelector('main.withnav'); if (mn) mn.classList.add('enter'); lastView = view; }
   document.title = 'Sonec · ' + t('contractor');
   scrollTo(0, y);
@@ -667,14 +709,15 @@ app.addEventListener('change', async e => {
   if (d.t === 'leads' && d.f === 'quote_amount' && v != null) v = Math.max(0, v);
   if (n.type === 'date' && !v) v = null;
   if (d.f === 'budget_id' && !v) v = null;
-  if (d.t === 'projects' && (d.f === 'client_phone' || d.f === 'client_phone2') && v) { if (!S.phoneOk(v)) { S.toast(t('errPhone')); n.setAttribute('aria-invalid', 'true'); return n.focus(); } v = S.fmtPhone(v); n.value = v; n.removeAttribute('aria-invalid'); }
-  if (d.t === 'projects' && d.f === 'client_email' && v) { if (!S.emailOk(v)) { S.toast(t('errEmail')); n.setAttribute('aria-invalid', 'true'); return n.focus(); } v = v.trim().toLowerCase(); n.value = v; n.removeAttribute('aria-invalid'); }
+  if (d.t === 'projects' && (d.f === 'client_phone' || d.f === 'client_phone2') && v) { if (!S.phoneOk(v)) { S.toast(t('errPhone')); n.setAttribute('aria-invalid', 'true'); S.shake(n); return n.focus(); } v = S.fmtPhone(v); n.value = v; n.removeAttribute('aria-invalid'); }
+  if (d.t === 'projects' && d.f === 'client_email' && v) { if (!S.emailOk(v)) { S.toast(t('errEmail')); n.setAttribute('aria-invalid', 'true'); S.shake(n); return n.focus(); } v = v.trim().toLowerCase(); n.value = v; n.removeAttribute('aria-invalid'); }
   if (d.t === 'projects' && d.f === 'client_name' && !String(v).trim()) { n.value = rowOf('projects', d.id).client_name || ''; return S.toast(t('errName')); }
-  if (d.t === 'settings' && d.f === 'review_url' && v) { v = v.trim(); if (!/^https:\/\/[^\s]+$/i.test(v)) { S.toast(t('revUrlErr')); n.setAttribute('aria-invalid', 'true'); return n.focus(); } n.removeAttribute('aria-invalid'); }
-  if (d.t === 'settings' && d.f === 'notify_email' && v) { if (!S.emailOk(v)) { S.toast(t('errEmail')); n.setAttribute('aria-invalid', 'true'); return n.focus(); } v = v.trim().toLowerCase(); n.value = v; n.removeAttribute('aria-invalid'); }
+  if (d.t === 'settings' && d.f === 'review_url' && v) { v = v.trim(); if (!/^https:\/\/[^\s]+$/i.test(v)) { S.toast(t('revUrlErr')); n.setAttribute('aria-invalid', 'true'); S.shake(n); return n.focus(); } n.removeAttribute('aria-invalid'); }
+  if (d.t === 'settings' && d.f === 'notify_email' && v) { if (!S.emailOk(v)) { S.toast(t('errEmail')); n.setAttribute('aria-invalid', 'true'); S.shake(n); return n.focus(); } v = v.trim().toLowerCase(); n.value = v; n.removeAttribute('aria-invalid'); }
   if (d.f === 'share_pct') { v = Math.min(100, Math.max(0, +v || 0)); n.value = v; }
   if (d.t === 'projects' && d.f === 'title' && !String(v).trim()) { n.value = rowOf('projects', d.id).title || ''; return n.focus(); }
   const okSaved = await save(d.t, d.id, d.f, v);
+  if (okSaved && d.t === 'settings' && setOpen) return; // en una página de Ajustes: no repintar, así el toque en Regresar no se pierde
   if (okSaved && (n.type !== 'text' || d.t === 'projects' || /category|title/.test(d.f) && ctab !== 'progress') && n.tagName !== 'TEXTAREA') render();
 });
 
@@ -711,7 +754,7 @@ app.addEventListener('submit', async e => {
       if (!S.emailOk(v('email'))) errs.push(['email', 'errEmail']);
       if (v('phone2') && !S.phoneOk(v('phone2'))) errs.push(['phone2', 'errPhone']);
       if (errs.length) {
-        errs.forEach(([k, m]) => { const n = $('#np-' + k); n.setAttribute('aria-invalid', 'true'); const e = $('#err-' + k); if (e) e.textContent = t(m); else S.toast(t(m)); });
+        errs.forEach(([k, m]) => { const n = $('#np-' + k); n.setAttribute('aria-invalid', 'true'); S.shake(n); const e = $('#err-' + k); if (e) e.textContent = t(m); else S.toast(t(m)); });
         return $('#np-' + errs[0][0]).focus();
       }
       const svc = $('#np-service').value;
@@ -752,6 +795,12 @@ app.addEventListener('submit', async e => {
   finally { if (sb && id !== 'loginf') sb.disabled = false; }
 });
 
+app.addEventListener('input', e => {
+  const n = e.target; if (!n.getAttribute || n.getAttribute('aria-invalid') !== 'true') return;
+  const key = (n.dataset.f || n.id || ''), v = n.value || '', tel = n.type === 'tel' || /phone/.test(key), em = n.type === 'email' || /email/.test(key);
+  if (tel ? S.phoneOk(v) : em ? S.emailOk(v) : v.trim()) { n.removeAttribute('aria-invalid'); const er = n.id && document.getElementById('err-' + n.id.replace(/^np-/, '')); if (er) er.textContent = ''; }
+});
+
 app.addEventListener('click', async e => {
   if (window.SonecQuick && SonecQuick.click(e)) return;
   const b = e.target.closest('button'); if (!b || (b.type === 'submit' && b.form) || b.dataset.busy) return; const d = b.dataset;
@@ -761,7 +810,9 @@ app.addEventListener('click', async e => {
   if (d.stepdone) { const st = cur.steps.find(s => s.id === d.stepdone); if (st) stepDone(st.id, !st.done); return; }
   if ('stepedit' in d) { stepEdit = !stepEdit; render(); return; }
   if ('goexp' in d) { ctab = 'money'; render(); window.scrollTo(0, 0); setTimeout(() => { const f = $('#xe-desc'); if (f) { f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); } }, 80); return; }
-  if ('paysheet' in d) { paySheet(d.paysheet || null); return; }
+  if ('paysheet' in d) { paySheet(d.paysheet || null, b); return; }
+  if (d.setopen) { setOpen = d.setopen; render(); window.scrollTo(0, 0); $('#set-h')?.focus(); return; }
+  if ('setback' in d) { const k = setOpen; setOpen = null; render(); document.querySelector(`[data-setopen="${k}"]`)?.focus(); return; }
   if ('msedit' in d) { msEdit = !msEdit; render(); return; }
   if ('inshow' in d) { S.installSheet('admin', true); return; }
   if (d.cgroup) { const k = lastInGroup[d.cgroup] || TABGROUPS[d.cgroup][0]; return S.vt ? S.vt(() => { ctab = k; render(); window.scrollTo(0, 0); }) : (ctab = k, render(), window.scrollTo(0, 0)); }
@@ -770,8 +821,8 @@ app.addEventListener('click', async e => {
   if (guard) { b.dataset.busy = '1'; b.disabled = true; }
   try {
     if (d.lang) { S.setLang(d.lang); render(); }
-    else if (d.stripe) { x.disabled = true; try { const r = await API.stripeConnect(d.stripe); if (r && r.url) { location.href = r.url; return; } } catch (er) { S.toast(t('stOff')); } x.disabled = false; }
-    else if (d.nav) { const to = d.nav; if (to === 'settings') loadStripe(); if (view === to) { scrollTo({ top: 0, behavior: 'smooth' }); return; } S.vt(() => { view = to; cur = null; creating = false; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); scrollTo(0, 0); }); }
+    else if (d.stripe) { b.disabled = true; try { const r = await API.stripeConnect(d.stripe); if (r && r.url) { location.href = r.url; return; } } catch (er) { S.toast(t('stOff')); } b.disabled = false; }
+    else if (d.nav) { const to = d.nav; if (to === 'settings') { loadStripe(); if (setOpen) { setOpen = null; if (view === to) return render(); } } if (view === to) { scrollTo({ top: 0, behavior: 'smooth' }); return; } S.vt(() => { view = to; cur = null; creating = false; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); scrollTo(0, 0); }); }
     else if ('logout' in d) { await API.signOut(); try { localStorage.removeItem(CACHE_K); } catch (_) {} B = []; cur = null; view = 'login'; render(); }
     else if ('hideinstall' in d) { try { localStorage.setItem('sonec-noinstall', '1'); } catch (_) {} render(); }
     else if (d.visit) { visitFor = d.visit; render(); $('#vf-at')?.focus(); }
@@ -931,7 +982,7 @@ async function makeSample() {
 if (window.SonecQuick) {
   SonecQuick.ctx = () => B;
   SonecQuick.go = dest => {
-    if (dest.nav) { if (dest.nav === 'settings') loadStripe(); view = dest.nav; cur = null; creating = false; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); return scrollTo(0, 0); }
+    if (dest.nav) { if (dest.nav === 'settings') { loadStripe(); setOpen = null; } view = dest.nav; cur = null; creating = false; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); return scrollTo(0, 0); }
     ctab = dest.tab || 'dash'; openProject(dest.project); SonecQuick.focus(dest.sel);
   };
 }
