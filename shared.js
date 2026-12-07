@@ -3,7 +3,7 @@
 const T = {
 es: {
  client:'Cliente',contractor:'Contratista',thanks:'Gracias por confiar en nosotros',dream:'Tu sueño es nuestro sueño',enter:'Ver mi proyecto',skip:'Saltar',
- overview:'Resumen',estimate:'Estimado',pays:'Pagos',changes:'Cambios',materials:'Materiales',steps:'Pasos',updates:'Avances',messages:'Mensajes',
+ cgMoney:'Dinero',cgWork:'Obra',seeMore:'Ver más',seeLess:'Ver menos',overview:'Resumen',estimate:'Estimado',pays:'Pagos',changes:'Cambios',materials:'Materiales',steps:'Pasos',updates:'Avances',messages:'Mensajes',
  done:'completado',start:'Inicio',end:'Entrega estimada',st_estimate_sent:'Estimado enviado',st_estimate_accepted:'Estimado aceptado',st_progress:'En progreso',st_done:'Terminado',st_planning:'Estimado enviado',st_paused:'En progreso',
  total:'Total del proyecto',labor:'Mano de obra',subtotal:'Subtotal',taxMat:'Impuesto sobre materiales',desc:'Concepto',qty:'Cant.',price:'Precio',amount:'Importe',
  paidSoFar:'Has pagado',remaining:'Falta por pagar',paidPct:'del total pagado',history:'Historial de pagos',date:'Fecha',note:'Nota',amt:'Monto',
@@ -41,7 +41,7 @@ es: {
 },
 en: {
  client:'Client',contractor:'Contractor',thanks:'Thank you for trusting us',dream:'Your dream is our dream',enter:'See my project',skip:'Skip',
- overview:'Overview',estimate:'Estimate',pays:'Payments',changes:'Changes',materials:'Materials',steps:'Steps',updates:'Updates',messages:'Messages',
+ cgMoney:'Money',cgWork:'Work',seeMore:'See more',seeLess:'See less',overview:'Overview',estimate:'Estimate',pays:'Payments',changes:'Changes',materials:'Materials',steps:'Steps',updates:'Updates',messages:'Messages',
  done:'complete',start:'Start',end:'Estimated completion',st_estimate_sent:'Estimate sent',st_estimate_accepted:'Estimate accepted',st_progress:'In progress',st_done:'Completed',st_planning:'Estimate sent',st_paused:'In progress',
  total:'Project total',labor:'Labor',subtotal:'Subtotal',taxMat:'Tax on materials',desc:'Description',qty:'Qty',price:'Price',amount:'Amount',
  paidSoFar:'You have paid',remaining:'Still due',paidPct:'of the total paid',history:'Payment history',date:'Date',note:'Note',amt:'Amount',

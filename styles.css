@@ -632,3 +632,23 @@ button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-
 }
 .pmeta{flex-wrap:nowrap}.pwho{flex:1 1 0}.pwho b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:760px){.prow>details{flex:0 0 auto}.prow summary.btn2{padding:0 20px}.subseg{max-width:560px}}
+
+/* ---- portal del cliente: encabezado compacto y 5 pestanas ---- */
+.hero-c{padding:18px 0 20px}
+.hero-c .wrap{display:flex!important;align-items:center;gap:16px}
+.hc-txt{flex:1 1 auto;min-width:0}
+.hero-c .who{font-size:14px;margin-bottom:2px}
+.hero-c h1{font-size:clamp(24px,6.4vw,40px);line-height:1.1;margin:0}
+.hc-meta{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:10px}
+.hc-meta .chip{margin:0;font-size:13px}.hc-meta small{color:#a4a29d;font-size:13px}
+.ring.ring-s{flex:none;width:96px;height:96px;margin:0}
+.ring.ring-s b{font-size:26px}.ring.ring-s small{font-size:11px}
+@media(min-width:760px){.ring.ring-s{width:140px;height:140px}.ring.ring-s b{font-size:36px}.ring.ring-s small{font-size:13px}}
+@media(max-width:759px){.ctabs .wrap{overflow:visible;justify-content:space-between;gap:0}.ctabs button{flex:1 1 auto;padding:13px 4px;font-size:15px;min-width:0}}
+.ctabs .badge{margin-left:5px}
+.subseg .badge{margin-left:5px}
+.about .more summary{list-style:none;cursor:pointer}.about .more summary::-webkit-details-marker{display:none}
+.about .clamp{white-space:pre-wrap;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.about .more[open] .clamp{display:block;-webkit-line-clamp:unset}
+.moreBtn{display:inline-block;margin-top:8px;color:var(--cu2);font-weight:600;min-height:32px}
+.moreBtn .m2,.more[open] .moreBtn .m1{display:none}.more[open] .moreBtn .m2{display:inline}
