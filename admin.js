@@ -2,7 +2,7 @@
 const S = SONEC, t = S.t, esc = S.esc, money = S.money, fdate = S.fdate, $ = q => document.querySelector(q), app = $('#app');
 const STATUSES = ['estimate_sent', 'estimate_accepted', 'progress', 'done'];
 const stOf = p => STATUSES.includes(p.status) ? p.status : (p.status === 'paused' ? 'progress' : 'estimate_sent');
-let pfilter = 'all', creating = false, leads = [], lastEmail = '', view = 'boot', B = [], cur = null, ctab = 'dash', settings = {}, busy = false, err = '';
+let pfilter = 'all', creating = false, leads = [], lastEmail = '', view = 'boot', B = [], cur = null, ctab = 'dash', settings = {}, busy = false, err = '', loginMode = 'pin';
 S.setLang(S.L);
 
 /* ---------- small builders ---------- */
@@ -36,12 +36,17 @@ const fail = e => { console.error(e); if (!/fetch|network/i.test(e.message || ''
 /* ---------- screens ---------- */
 function setup() { return `<div class="lock"><div class="box">${S.MARK('l')}<h1>${t('setupT')}</h1><p>${t('setupS')}</p></div></div>`; }
 function login() {
+  const legal = `<p class="legal" style="margin-top:14px;font-size:13px;opacity:.75"><a href="${S.L === 'en' ? 'privacy.html' : 'privacidad.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Privacy' : 'Privacidad'}</a> · <a href="${S.L === 'en' ? 'terms.html' : 'terminos.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Terms' : 'Términos'}</a></p>
+  <div style="margin-top:16px">${S.langSeg()}</div>`;
+  if (loginMode === 'pin') return `<div class="lock"><form class="box" id="pinf">${S.MARK('l')}<h1>${t('loginT')}</h1><p>${t('pinS')}</p>
+  <input id="pin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="••••••" aria-label="${t('pinL')}"${busy ? ' disabled' : ''}>
+  <div class="err" role="alert">${esc(err)}</div><button class="primary" type="submit"${busy ? ' disabled aria-busy="true"' : ''}>${busy ? t('pinBusy') : t('login')}</button>
+  <button type="button" class="back" data-loginmode="email">${t('useEmail')}</button>${legal}</form></div>`;
   return `<div class="lock"><form class="box" id="loginf">${S.MARK('l')}<h1>${t('loginT')}</h1><p>${t('loginS')}</p>
   <input id="em" type="email" value="${esc(lastEmail)}" autocomplete="username" placeholder="${t('email')}" aria-label="${t('email')}" style="letter-spacing:0;font-size:17px;text-align:start">
   <input id="pw" type="password" autocomplete="current-password" placeholder="${t('password')}" aria-label="${t('password')}" style="letter-spacing:0;font-size:17px;text-align:start">
   <div class="err" role="alert">${esc(err)}</div><button class="primary" type="submit"${busy ? ' disabled' : ''}>${busy ? t('loading') : t('login')}</button>
-  <p class="legal" style="margin-top:14px;font-size:13px;opacity:.75"><a href="${S.L === 'en' ? 'privacy.html' : 'privacidad.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Privacy' : 'Privacidad'}</a> · <a href="${S.L === 'en' ? 'terms.html' : 'terminos.html'}" target="_blank" rel="noopener">${S.L === 'en' ? 'Terms' : 'Términos'}</a></p>
-  <div style="margin-top:16px">${S.langSeg()}</div></form></div>`;
+  <button type="button" class="back" data-loginmode="pin">${t('usePin')}</button>${legal}</form></div>`;
 }
 const offBar = () => !offline && refreshing ? `<div class="offbar fresh" role="status">${t('refreshing')}</div>` : offline ? `<div class="offbar" role="status">${t('offline').replace('{t}', new Date(offline).toLocaleString(S.L === 'en' ? 'en-US' : 'es-MX', { weekday: 'short', hour: 'numeric', minute: '2-digit' }))}</div>` : '';
 const topbar = () => offBar() + S.header(`<span id="savedot" class="savedot" aria-live="polite"></span>`, `<span class="role">${esc(settings.contact_name || settings.company || t('contractor'))}</span>`);
@@ -484,13 +489,25 @@ app.addEventListener('change', async e => {
   if (okSaved && (n.type !== 'text' || d.t === 'projects' || /category|title/.test(d.f) && ctab !== 'progress') && n.tagName !== 'TEXTAREA') render();
 });
 
+app.addEventListener('input', e => {
+  // PIN: solo numeros y entra solo al llegar a 6
+  if (e.target.id === 'pin') { const v = e.target.value.replace(/\D/g, '').slice(0, 6); if (v !== e.target.value) e.target.value = v; if (v.length === 6 && !busy) $('#pinf').requestSubmit(); }
+});
 app.addEventListener('focusout', e => {
   const n = e.target; if (n.id === 'np-phone' || n.id === 'np-phone2') n.value = S.fmtPhone(n.value);
 });
 app.addEventListener('submit', async e => {
   e.preventDefault(); const id = e.target.id, sb = e.target.querySelector('[type=submit]');
-  if (id !== 'loginf') { if (sb && sb.disabled) return; if (sb) sb.disabled = true; }
+  if (id !== 'loginf' && id !== 'pinf') { if (sb && sb.disabled) return; if (sb) sb.disabled = true; }
   try {
+    if (id === 'pinf') {
+      const pin = $('#pin').value.replace(/\D/g, ''); if (busy) return;
+      if (pin.length !== 6) { err = t('pinShort'); return render(); }
+      busy = true; err = ''; render();
+      try { await API.pinSignIn(pin); await loadAll(); view = 'home'; busy = false; const h = location.hash.slice(1); if (h && B.some(b => b.project.id === h)) return openProject(h); }
+      catch (x) { err = x.code === 'wrong_pin' ? t('pinWrong') : x.code === 'locked' ? t('pinLocked') : t('pinErr'); view = 'login'; }
+      busy = false; render(); const pi = $('#pin'); if (pi) pi.focus(); return;
+    }
     if (id === 'loginf') {
       lastEmail = $('#em').value.trim(); const pw = $('#pw').value; busy = true; err = ''; render();
       try { await API.signIn(lastEmail, pw); await loadAll(); view = 'home'; const h = location.hash.slice(1); busy = false; if (h && B.some(b => b.project.id === h)) return openProject(h); }
@@ -548,6 +565,7 @@ app.addEventListener('submit', async e => {
 
 app.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || (b.type === 'submit' && b.form) || b.dataset.busy) return; const d = b.dataset;
+  if (d.loginmode) { loginMode = d.loginmode; err = ''; render(); const f = $(loginMode === 'pin' ? '#pin' : '#em'); if (f) f.focus(); return; }
   const guard = !(d.lang || d.ctab || d.photo || d.rc || d.nav || 'home' in d || 'print' in d);
   if (guard) { b.dataset.busy = '1'; b.disabled = true; }
   try {

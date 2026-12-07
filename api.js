@@ -65,6 +65,12 @@
     async session() { return ok(await sb.auth.getSession()).session; },
     onAuth(cb) { sb.auth.onAuthStateChange((_e, s) => cb(s)); },
     async signIn(email, password) { return ok(await sb.auth.signInWithPassword({ email, password })); },
+    async pinSignIn(pin) {
+      // el PIN se revisa en el servidor (pin-login); aqui solo canjeamos el enlace de un solo uso por la sesion
+      const { data, error } = await sb.functions.invoke('pin-login', { body: { pin } });
+      if (error) { let code = 'server'; try { code = (await error.context.json()).error || code; } catch (_) {} const e = new Error(code); e.code = code; throw e; }
+      return ok(await sb.auth.verifyOtp({ token_hash: data.token_hash, type: 'magiclink' }));
+    },
     async signOut() { await sb.auth.signOut(); },
 
     async getSettings() {

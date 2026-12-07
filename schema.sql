@@ -650,3 +650,9 @@ grant execute on function public.client_siblings(text) to anon, authenticated;
 -- payments.stripe_session (unique, one payment per checkout), private_config.platform_fee_pct = 10,
 -- and client_project() returns pay = { on, processing[] }. Edge Functions: stripe-connect (JWT),
 -- pay-create (token, computes the amount on the server), stripe-webhook (verifies the Stripe signature).
+
+-- v10 (dic 2026): entrada al panel con PIN. Tabla pin_attempts (sin acceso para anon/authenticated) y
+-- funcion pin_check(ip, pin) SECURITY DEFINER, solo service_role: hash bcrypt en private_config.admin_pin_hash,
+-- correo del dueno en private_config.admin_pin_email, 5 intentos malos por direccion cada 15 min y 30 por hora en total.
+-- La Edge Function pin-login (verify_jwt off) llama pin_check y devuelve un enlace de un solo uso que el navegador canjea con verifyOtp.
+-- Cambiar el PIN: update private_config set value = extensions.crypt('NUEVO', extensions.gen_salt('bf',10)) where key='admin_pin_hash';

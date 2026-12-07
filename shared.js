@@ -18,7 +18,7 @@ es: {
  noLink:'Usa el enlace que te mandó tu contratista para ver tu proyecto.',notFound:'No encontramos este proyecto. Revisa el enlace.',loading:'Cargando…',
  refresh:'Actualizar',error:'Algo salió mal',retry:'Intentar de nuevo',
  /* contractor */
- login:'Entrar',email:'Correo',password:'Contraseña',loginT:'Panel del contratista',loginS:'Entra con tu cuenta de Sonec.',logout:'Salir',
+ login:'Entrar',email:'Correo',password:'Contraseña',loginT:'Panel del contratista',loginS:'Entra con tu cuenta de Sonec.',pinS:'Escribe tu PIN de 6 números.',pinL:'PIN de 6 números',pinBusy:'Entrando…',pinShort:'El PIN tiene 6 números.',pinWrong:'PIN incorrecto. Inténtalo de nuevo.',pinLocked:'Demasiados intentos. Espera 15 minutos e inténtalo otra vez.',pinErr:'No se pudo entrar. Revisa tu conexión e inténtalo de nuevo.',useEmail:'Entrar con correo y contraseña',usePin:'Entrar con PIN',logout:'Salir',
  setupT:'Falta conectar la base de datos',setupS:'Abre config.js y pega la URL y la llave de tu proyecto de Supabase. Los pasos están en el README.',
  projects:'Proyectos',newProject:'+ Nuevo proyecto',sampleProject:'Crear proyecto de ejemplo',allProjects:'Todos los proyectos',
  contracts:'Contratos',collected:'Cobrado',receivable:'Por cobrar',spent:'Gastado',profit:'Ganancia estimada',budget:'Presupuesto de costos',left:'Queda del presupuesto',
@@ -55,7 +55,7 @@ en: {
  printEst:'Print / PDF estimate',signClient:'Client signature',signContractor:'Contractor signature',prepared:'Prepared for',estNo:'Estimate',
  noLink:'Use the link your contractor sent you to see your project.',notFound:'We could not find this project. Check the link.',loading:'Loading…',
  refresh:'Refresh',error:'Something went wrong',retry:'Try again',
- login:'Sign in',email:'Email',password:'Password',loginT:'Contractor panel',loginS:'Sign in with your Sonec account.',logout:'Sign out',
+ login:'Sign in',email:'Email',password:'Password',loginT:'Contractor panel',loginS:'Sign in with your Sonec account.',pinS:'Enter your 6-digit PIN.',pinL:'6-digit PIN',pinBusy:'Signing in…',pinShort:'The PIN has 6 digits.',pinWrong:'Wrong PIN. Try again.',pinLocked:'Too many attempts. Wait 15 minutes and try again.',pinErr:'Could not sign in. Check your connection and try again.',useEmail:'Sign in with email and password',usePin:'Sign in with PIN',logout:'Sign out',
  setupT:'The database is not connected yet',setupS:'Open config.js and paste your Supabase project URL and key. The steps are in the README.',
  projects:'Projects',newProject:'+ New project',sampleProject:'Create sample project',allProjects:'All projects',
  contracts:'Contracts',collected:'Collected',receivable:'Still to collect',spent:'Spent',profit:'Estimated profit',budget:'Cost budget',left:'Budget left',
