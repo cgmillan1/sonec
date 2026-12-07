@@ -743,3 +743,8 @@ button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-
 .qhit{animation:qhit 1.6s ease-out}
 @keyframes qhit{0%,30%{box-shadow:0 0 0 3px var(--cu)}100%{box-shadow:0 0 0 3px transparent}}
 @media(prefers-reduced-motion:reduce){.qmic.on,.qhit{animation:none}.qhit{box-shadow:0 0 0 3px var(--cu)}}
+.psheet label{display:block;font-weight:600;font-size:14px}
+.psheet .ps-cust input,.psheet .grid2 input{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:16px}
+.psheet .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ps-split .sw-no+*{white-space:nowrap}
+.pill.partial{background:#fdf1dc;color:#7a4e0f}

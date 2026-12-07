@@ -659,3 +659,8 @@ grant execute on function public.client_siblings(text) to anon, authenticated;
 
 -- v11 (dic 2026): settings.whatsapp (numero solo de WhatsApp; phone = numero principal para llamar).
 -- client_project devuelve contact.whatsapp. El portal: Llamar usa phone, WhatsApp usa whatsapp (o phone si esta vacio).
+
+-- v12 (dic 2026): payments.milestone_id, method, material_amount, labor_amount, receipt_file.
+-- Lo pagado se aplica por orden a las etapas (pagado, parcial, siguiente, pendiente), igual que pay-create.
+-- Cada pago registrado en el panel guarda su recibo PDF en el bucket docs (<project_id>/recibo-...pdf).
+-- client_project devuelve milestone_id de cada pago, nunca la separacion material/mano de obra.
