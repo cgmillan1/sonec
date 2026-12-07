@@ -8,6 +8,7 @@ if (hashTok()) curTok = hashTok();
 let payFor = null, paying = false;
 let myName = ''; try { myName = localStorage.getItem('sonec-name') || ''; } catch (_) {}
 S.setLang(S.L);
+let visits = 0; try { visits = +(localStorage.getItem('sonec-visits') || 0) + 1; localStorage.setItem('sonec-visits', String(visits)); } catch (_) {}
 const keepName = v => { myName = v; try { localStorage.setItem('sonec-name', v); } catch (_) {} };
 
 function shell(inner) { return S.header() + inner; }
@@ -73,7 +74,8 @@ function overview(c) {
   const rv = b.project.status === 'done' && /^https:\/\//i.test(contact.review_url || '') ? `<div class="card review"><span class="stars" aria-hidden="true">★★★★★</span><h2>${t('revClientT')}</h2><p class="sub">${t('revClientS')}</p><div class="acts"><a class="primary" href="${esc(contact.review_url)}" target="_blank" rel="noopener">${t('revClientBtn')}</a></div></div>` : '';
   const nm = b.pay && b.pay.on ? (b.milestones || []).slice().sort((x, y) => x.sort - y.sort).find(m => msDue(m.id) >= 1 && !procFor(m.id)) : null;
   const payCard = nm ? `<div class="card paynext"><div><small>${t('hubNextPay')}</small><b>${money(msDue(nm.id))}</b><span class="sub">${esc(nm.label)}</span></div><button class="primary" data-tab="pays">${t('payGo')}</button></div>` : '';
-  return `${rv}${payCard}${pend.length ? `<div class="card" style="border-color:var(--cu)"><h2>${t('co_pending')}</h2><p class="sub">${pend.map(x => esc(x.title) + ' · ' + money(x.amount)).join('<br>')}</p><button class="primary glow" data-tab="changes">${t('changes')}</button></div>` : ''}
+  const inCard = visits >= 2 && S.installCardOk && S.installCardOk('client') ? `<div class="card incard"><img src="icon-180.png" alt="" width="44" height="44"><div><b>${t('inCardT')}</b><button class="linkbtn" data-inshow>${t('inHow')} ›</button></div><button class="x" data-inhide aria-label="${t('close')}">×</button></div>` : '';
+  return `${inCard}${rv}${payCard}${pend.length ? `<div class="card" style="border-color:var(--cu)"><h2>${t('co_pending')}</h2><p class="sub">${pend.map(x => esc(x.title) + ' · ' + money(x.amount)).join('<br>')}</p><button class="primary glow" data-tab="changes">${t('changes')}</button></div>` : ''}
   ${b.project.details ? `<div class="card about"><h2>${t('aboutProject')}</h2>${b.project.details.length > 220 ? `<details class="more"><summary><p class="clamp">${esc(b.project.details)}</p><span class="moreBtn"><span class="m1">${t('seeMore')}</span><span class="m2">${t('seeLess')}</span></span></summary></details>` : `<p style="white-space:pre-wrap;margin:6px 0 0">${esc(b.project.details)}</p>`}</div>` : ''}
   <div class="kpis"><div class="kpi"><small>${t('total')}</small><b>${money(c.tot)}</b></div><div class="kpi pos"><small>${t('paidSoFar')}</small><b>${money(c.paid)}</b></div><div class="kpi"><small>${t('remaining')}</small><b>${money(c.bal)}</b></div><div class="kpi"><small>${t('materials')}</small><b>${c.mb} / ${b.materials.length}</b></div></div>
   <div class="cols"><div class="card"><h2>${t('next')}</h2>${nx ? `<p class="sub">${esc(nx.title)}${nx.due_date ? ' · ' + fdate(nx.due_date) : ''}</p>` : `<p class="sub">${t('st_done')}</p>`}<div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.sd} / ${b.steps.length} ${t('steps').toLowerCase()}</small></div>
@@ -172,6 +174,8 @@ app.addEventListener('click', async e => {
   else if (d.dsresend) { x.disabled = true; try { await API.clientComment(curTok, (b.project.client_name || '').replace(/\s*\(.*\)\s*$/, ''), t('dsResendMsg')); S.toast(t('dsResendOk')); await load(); } catch (er) { x.disabled = false; S.toast(t('error') || 'Error'); } }
   else if (d.goto) { const to = d.goto, gt = d.gotab || 'overview', was = curTok; curTok = to; S.vt(() => { hub = false; tab = gt; if (to !== was || !b || b.project.id !== (sib.find(z => z.tok === to) || {}).d?.project.id) { const y = sib.find(z => z.tok === to); if (y) { const v = y.d; b = { project: v.project, items: v.items, materials: v.materials, steps: v.steps, updates: v.updates, payments: v.payments, milestones: v.milestones, change_orders: v.change_orders, comments: v.comments, documents: v.documents || [], pay: v.pay || { on: false, processing: [] } }; } } history.pushState(null, '', '#' + encodeURIComponent(to)); render(); scrollTo(0, 0); }); load(); }
   else if ('hub' in d) { S.vt(() => { hub = true; history.pushState(null, '', location.pathname + location.search); render(); scrollTo(0, 0); }); }
+  else if ('inshow' in d) S.installSheet('client', true);
+  else if ('inhide' in d) { S.installCardHide('client'); render(); }
   else if (d.cg) { const k = cgLast[d.cg] || CGROUPS[d.cg][0]; S.vt(() => { tab = k; render(); }); $('.tabs')?.scrollIntoView({ block: 'start' }); }
   else if (d.tab) { S.vt(() => { tab = d.tab; render(); }); $('.tabs')?.scrollIntoView({ block: 'start' }); }
   else if (d.mf) { mf = d.mf; render(); }

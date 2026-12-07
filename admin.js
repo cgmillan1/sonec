@@ -96,7 +96,7 @@ function settingsView() {
   <section class="card"><h2>${t('uiCompanyData')}</h2><div class="grid2" style="margin-top:12px"><label>${t('company')}${fld('settings', settings, 'company')}</label><label>${t('cname')}${fld('settings', settings, 'contact_name')}</label><label>${t('phone')}${fld('settings', settings, 'phone', 'tel')}</label><label>${t('email')}${fld('settings', settings, 'email', 'email')}</label><label>${t('sharePct')}${fld('settings', { ...settings, share_pct: pct() }, 'share_pct', 'number')}</label></div><p class="hint">${t('shareHint')}</p></section>
   <section class="card"><h2>${t('setPhone')}</h2>
     ${pushSt === 'on' ? `<p class="okline">✓ ${t('pushIsOn')}</p>` : pushSt === 'unsupported' ? `<p class="sub">${t('pushNo')}</p>` : `<p class="sub">${t('pushS')}</p><div class="acts"><button class="primary" data-push>${t('pushOn')}</button></div>`}
-    ${showInstall() ? `<div class="inst"><img src="icon-180.png" alt="" width="44" height="44"><div><b>${t('installT')}</b><p class="sub" style="margin:2px 0 0">${t('installS')}</p></div></div>` : ''}
+    ${S.canInstall && S.canInstall() ? `<div class="inst"><img src="icon-180.png" alt="" width="44" height="44"><div><b>${t('inT')}</b><p class="sub" style="margin:2px 0 6px">${t(/iPhone|iPad/.test(navigator.userAgent) ? 'inSAdmin' : 'inS')}</p><button class="btn2" data-inshow>${t('inHow')}</button></div></div>` : ''}
     <button class="btn2" data-pwa-install hidden>${t('installApp')}</button></section>
   <section class="card" id="stripe"><h2>${t('stT')}${stripeSt && stripeSt.live === false ? `<span class="sttest">${t('stTest')}</span>` : ''}</h2><p class="sub">${t('stS')}</p>
     ${stripeSt === null ? `<p class="sub">${t('stLoading')}</p>` : stripeSt.error ? `<p class="sub">${t('stOff')}</p>` : !stripeSt.account ? `<div class="acts"><button class="primary" data-stripe="onboard">${t('stConnect')}</button></div>` : stripeSt.charges_enabled ? `<p class="stline ok">✓ ${t('stOn')}</p>${stripeSt.payouts_enabled ? '' : `<p class="stline wait">${t('stNoPayout')}</p>`}<div class="acts"><a class="btn2" href="https://dashboard.stripe.com/" target="_blank" rel="noopener">${t('stOpen')}</a></div>` : `<p class="stline wait">${stripeSt.details_submitted ? t('stPending') : ''}</p><div class="acts"><button class="primary" data-stripe="onboard">${t('stContinue')}</button></div>`}
@@ -392,7 +392,9 @@ function cProj() {
 }
 
 /* ---------- render keeps focus where the user was typing ---------- */
+let instTried = false;
 function render() {
+  if (view === 'home' && !instTried && S.installSheet) { instTried = true; setTimeout(() => { if (view === 'home') S.installSheet('admin'); }, 1500); }
   const a = document.activeElement, ds = (a && a.dataset) || {};
   const key = ds.f ? `[data-t="${ds.t}"][data-id="${ds.id}"][data-f="${ds.f}"]` : ds.del ? `[data-del="${ds.del}"]` : (a && a.id ? '#' + a.id : null);
   const y = scrollY;
@@ -580,6 +582,7 @@ app.addEventListener('submit', async e => {
 
 app.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || (b.type === 'submit' && b.form) || b.dataset.busy) return; const d = b.dataset;
+  if ('inshow' in d) { S.installSheet('admin', true); return; }
   if (d.cgroup) { const k = lastInGroup[d.cgroup] || TABGROUPS[d.cgroup][0]; return S.vt ? S.vt(() => { ctab = k; render(); window.scrollTo(0, 0); }) : (ctab = k, render(), window.scrollTo(0, 0)); }
   if (d.loginmode) { loginMode = d.loginmode; err = ''; render(); const f = $(loginMode === 'pin' ? '#pin' : '#em'); if (f) f.focus(); return; }
   const guard = !(d.lang || d.ctab || d.photo || d.rc || d.nav || 'home' in d || 'print' in d);
