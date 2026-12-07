@@ -838,3 +838,13 @@ details.fold[open]>summary{margin-bottom:10px}
 .setback{min-height:44px}
 @keyframes slidein{from{transform:translateX(40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.shake,.insheet.grow .in-box,.setdet,.pck{animation:none}.pck{stroke-dashoffset:0}}
+
+/* material y mano de obra en un lugar */
+.splitc h2{margin-bottom:2px}
+.sp-row{padding:14px 0;border-top:1px solid var(--line)}.sp-row:first-of-type{border-top:0}
+.sp-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.sp-h b{font-size:16px}
+.sp-n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sp-n small{display:block;font-size:12px;color:var(--mute)}.sp-n b{font-size:18px;font-variant-numeric:tabular-nums}
+.sp-n b.pos{color:var(--okc,#1f8a4c)}.sp-n b.neg2{color:#b5541c}
+.sp-bar{height:8px;margin:10px 0 6px;border-radius:99px;background:var(--line);overflow:hidden}.sp-bar i{display:block;height:100%;background:#b5541c}
+.sp-left{color:var(--mute);font-size:13px}.sp-left b{color:var(--ink)}.sp-left b.neg{color:#c23b2b}
+.sp-extra{margin:8px 0 0;font-size:13px;color:var(--mute)}
