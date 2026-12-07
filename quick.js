@@ -24,7 +24,7 @@
     expense: { tab: 'money', sel: '#xe-desc', w: ['gasto', 'gastos', 'gaste', 'recibo', 'recibos', 'factura', 'compre', 'expense', 'receipt', 'spent', 'bought'] },
     done: { tab: 'progress', sel: '.r-step', w: ['termin', 'listo', 'lista', 'complet', 'paso', 'pasos', 'etapa', 'acab', 'finish', 'done', 'complete', 'step'] },
     change: { tab: 'changes', sel: '[data-add=change_orders]', w: ['cambio', 'cambios', 'extra', 'adicional', 'change', 'changes'] },
-    pay: { tab: 'pays', sel: '#xp-amt', w: ['pago', 'pagos', 'pago', 'cobr', 'abono', 'anticipo', 'deposit', 'payment', 'paid', 'pay', 'collect'] },
+    pay: { tab: 'pays', sel: '.mscard.st-partial [data-paysheet], .mscard.st-next [data-paysheet]', w: ['pago', 'pagos', 'pago', 'cobr', 'abono', 'anticipo', 'deposit', 'payment', 'paid', 'pay', 'collect'] },
     mats: { tab: 'materials', sel: '.r-mat2', w: ['material', 'materiales', 'materials', 'shopping', 'comprar'] },
     msgs: { tab: 'messages', sel: 'textarea', w: ['mensaje', 'mensajes', 'chat', 'escrib', 'message', 'messages', 'text'] },
     docs: { tab: 'docs', sel: '', w: ['contrato', 'document', 'firma', 'firmar', 'docusign', 'contract', 'sign'] },
@@ -141,7 +141,7 @@
         if (sel === '.r-mat2') el = el.closest('.card') || el;
         if (sel.startsWith('[data-id=')) el = el.closest('.row') || el;
         el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-        const box = el.closest('.row,.card') || el; box.classList.remove('qhit'); void box.offsetWidth; box.classList.add('qhit');
+        const box = el.closest('.mscard,.row,.card') || el; box.classList.remove('qhit'); void box.offsetWidth; box.classList.add('qhit');
         if (/^(INPUT|TEXTAREA)$/.test(el.tagName)) el.focus({ preventScroll: true });
       }, 120);
     }

@@ -748,3 +748,18 @@ button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-
 .psheet .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ps-split .sw-no+*{white-space:nowrap}
 .pill.partial{background:#fdf1dc;color:#7a4e0f}
+
+/* acciones grandes en Resumen (antes eran menus que se abrian) */
+.bigacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.bigact{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:start}
+.bigact svg{flex:none;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bigact span{display:flex;flex-direction:column;gap:2px;min-width:0}.bigact b{font-size:16px;line-height:1.2}.bigact small{font-size:13px;opacity:.8}
+.bigact.pay{background:var(--cu);border-color:var(--cu);color:#fff}
+.bigact.exp svg{color:var(--cu)}
+.bigact:active{transform:scale(.98)}
+@media(max-width:420px){.bigacts{grid-template-columns:1fr}}
+/* menus plegables que quedan: fila tocable con fondo y flecha clara */
+details.fold>summary{min-height:52px;margin:-6px -8px;padding:6px 12px;border-radius:12px}
+details.fold>summary:hover{background:var(--line)}
+details.fold>summary::after{width:11px;height:11px;border-width:0 3px 3px 0;border-color:var(--cu)}
+details.fold[open]>summary{margin-bottom:10px}
