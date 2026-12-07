@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0d0d0f">
+<title>Sonec · Demo subcontratistas</title>
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#0d0d0f);--card:light-dark(#fff,#18181b);--ink:light-dark(#17171a,#ecebe8);--mute:light-dark(#62605c,#a4a29d);--line:light-dark(#e2ded8,#2a2a2e);--cu:#a24c1c;--cu2:light-dark(#a8501d,#ec9259);--ok:light-dark(#1f7a45,#62c48a);--okbg:light-dark(#e3f4ea,#10291b);--wa:light-dark(#8a5a0e,#e8b04f);--wabg:light-dark(#fdf1dc,#2b2111);--no:light-dark(#b23a26,#ec7a5a);--nobg:light-dark(#fbe4df,#2c1511)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Barlow Semi Condensed',Barlow,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cu2);outline-offset:2px}
+.top{background:#0d0d0f;color:#ecebe8;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:5}
+.top .row{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+.top b{font-family:'Barlow Semi Condensed';font-size:20px;letter-spacing:.02em}
+.demo{background:#ec9259;color:#1a0f08;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.top .sp{flex:1}
+.lnk{background:none;border:1px solid #3a3a3f;color:#ecebe8;border-radius:10px;padding:6px 10px;min-height:36px;font-size:14px}
+.seg{display:flex;gap:4px;background:#1e1e22;border-radius:12px;padding:4px;max-width:640px;margin:10px auto 0}
+.seg button{flex:1;border:0;background:none;color:#cfcdc8;border-radius:9px;min-height:40px;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--cu);color:#fff}
+main{max-width:640px;margin:0 auto;padding:14px 14px calc(120px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h2{font-size:20px;margin-bottom:8px}
+.card h3{font-size:17px}
+.mute{color:var(--mute);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.wa{background:var(--wabg);color:var(--wa)}.pill.no{background:var(--nobg);color:var(--no)}.pill.cu{background:light-dark(#fbe9dc,#2a1a10);color:var(--cu2)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.dot.ok{background:var(--ok)}.dot.wa{background:var(--wa)}.dot.no{background:var(--no)}
+.btn{border:0;border-radius:12px;min-height:48px;padding:0 18px;font-weight:700;font-size:17px;background:var(--cu);color:#fff;width:100%}
+.btn.sec{background:none;border:1.5px solid var(--line);color:var(--ink);font-weight:600}
+.btn.ok{background:#1f7a45}.btn.stop{background:#17171a;color:#fff}
+.btn:disabled{opacity:.55}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+.jobs{display:grid;gap:8px}
+.job{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px;min-height:56px}
+.job[aria-pressed=true]{border-color:var(--cu);background:light-dark(#fbf3ec,#22170f)}
+.job .r{width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);flex:none}
+.job[aria-pressed=true] .r{border:6px solid var(--cu)}
+.big{font-family:'Barlow Semi Condensed';font-size:44px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:4}
+.dock>div{max-width:640px;margin:0 auto}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .grow{flex:1;min-width:0}
+.list button.li{all:unset;display:flex;gap:10px;align-items:center;width:100%;cursor:pointer;border-radius:8px}
+.list button.li:focus-visible{outline:3px solid var(--cu2)}
+.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:6px;padding-top:8px;font-weight:700}
+.note{font-size:14px;border-radius:10px;padding:10px 12px;margin:8px 0}
+.note.wa{background:var(--wabg);color:var(--wa)}.note.ok{background:var(--okbg);color:var(--ok)}.note.cu{background:light-dark(#fbe9dc,#2a1a10)}
+.sim{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sim button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:38px;font-size:14px}
+.sim button[aria-pressed=true]{border-color:var(--cu);color:var(--cu2);font-weight:700}
+a{color:var(--cu2)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet>div{background:var(--card);width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.sheet input,.sheet textarea{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#17171a;color:#fff;border-radius:12px;padding:10px 16px;z-index:10;max-width:90vw;font-size:15px}
+.who{display:flex;gap:10px;align-items:center}
+.av{width:36px;height:36px;border-radius:50%;background:var(--cu);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{display:block;font-family:'Barlow Semi Condensed';font-size:28px;line-height:1.1}
+@media (prefers-reduced-motion:no-preference){.card,.toast{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(() => {
+const KEY = 'sonec-demo-equipo-v1';
+const T = {
+es: {
+  title: 'Subcontratistas', demo: 'DEMO', asSub: 'Subcontratista', asBoss: 'Victor', reset: 'Reiniciar', lang: 'EN',
+  hi: 'Hola, {n}', to: 'a', pickJob: '¿En qué obra estás?', arrived: 'Llegué', leave: 'Me voy', working: 'Trabajando en', since: 'desde las {t}',
+  locating: 'Buscando tu ubicación...', atJob: 'Estás en la obra ({d})', farJob: 'Estás a {d} de la obra. Igual se guarda, Victor lo va a ver en amarillo.', noGps: 'No se pudo leer la ubicación. Igual se guarda, Victor lo va a ver en amarillo.',
+  sim: 'Para probar desde tu casa, elige qué ubicación simular:', simReal: 'GPS real', simIn: 'En la obra', simFar: 'Lejos', simNone: 'Sin GPS',
+  thisWeek: 'Esta semana', lastWeek: 'Semana del {d}', noHours: 'Todavía no hay horas.', total: 'Total', send: 'Enviar mi cobro a Victor', sent: 'Enviado a Victor', approved: 'Aprobado', paid: 'Pagado', commented: 'Victor dejó un comentario',
+  resend: 'Corregir y volver a enviar', rate: '{r}/hora', edited: 'corregido', auto: 'se cerró solo', open: 'en curso',
+  editT: 'Corregir horas', inT: 'Llegada', outT: 'Salida', noteL: 'Nota (opcional)', save: 'Guardar', cancel: 'Cancelar', locked: 'Esta semana ya está aprobada.', sentLock: 'Ya lo enviaste. Si Victor te deja un comentario, lo puedes corregir.',
+  myDocs: 'Mis papeles', w9: 'W-9', ins: 'Seguro vence {d}', insSoon: 'Tu seguro vence pronto ({d}). Mándale el nuevo a Victor.',
+  ownRecord: 'Estas son tus horas para cobrar. Tú las anotas, las revisas y las mandas.',
+  today: 'Hoy en las obras', nobody: 'Nadie marcó llegada hoy.', at: 'Llegó {t}', left: 'Se fue {t}', seeLoc: 'Ver ubicación',
+  review: 'Cobros por revisar', noReview: 'No hay cobros por revisar.', approve: 'Aprobar', comment: 'Comentar', markPaid: 'Marcar pagado',
+  commentQ: '¿Qué le quieres decir?', commentPh: 'Ej.: el martes saliste a las 3, no a las 5', sendC: 'Enviar comentario',
+  booked: 'Anotado como Mano de obra: {x}', subs: 'Subcontratistas', insExp: 'Seguro vencido', insWarn: 'Seguro vence en {n} días', insOk: 'Seguro al día',
+  jobsT: 'Obras', radius: 'Radio {m} m', useHere: 'Poner esta obra donde estoy (para probar)', jobMoved: 'Listo. La obra quedó donde estás ahora.',
+  labor: 'Mano de obra por obra', laborSub: 'Lo aprobado se anota solo en Gastos de cada proyecto.', nothingYet: 'Nada aprobado todavía.',
+  kHours: 'Horas esta semana', kOwed: 'Por pagar', legend: 'Verde: estaba en la obra. Amarillo: lejos, sin GPS o se cerró solo. Revísalo antes de aprobar.',
+  dayNames: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], toastIn: 'Llegada guardada', toastOut: 'Salida guardada', toastSent: 'Cobro enviado a Victor', toastAppr: 'Aprobado y anotado en Gastos', toastPaid: 'Marcado como pagado', toastC: 'Comentario enviado',
+  about: 'Demo con datos de ejemplo. Nada de esto toca la app real ni los proyectos de clientes.'
+},
+en: {
+  title: 'Subcontractors', demo: 'DEMO', asSub: 'Subcontractor', asBoss: 'Victor', reset: 'Reset', lang: 'ES',
+  hi: 'Hi, {n}', to: 'to', pickJob: 'Which job are you at?', arrived: 'I arrived', leave: "I'm leaving", working: 'Working at', since: 'since {t}',
+  locating: 'Finding your location...', atJob: "You're at the job ({d})", farJob: "You're {d} from the job. It still saves; Victor will see it in yellow.", noGps: "Couldn't read your location. It still saves; Victor will see it in yellow.",
+  sim: 'To test from home, pick a location to simulate:', simReal: 'Real GPS', simIn: 'At the job', simFar: 'Far away', simNone: 'No GPS',
+  thisWeek: 'This week', lastWeek: 'Week of {d}', noHours: 'No hours yet.', total: 'Total', send: 'Send my invoice to Victor', sent: 'Sent to Victor', approved: 'Approved', paid: 'Paid', commented: 'Victor left a comment',
+  resend: 'Fix and send again', rate: '{r}/hour', edited: 'fixed', auto: 'closed automatically', open: 'in progress',
+  editT: 'Fix hours', inT: 'Arrival', outT: 'Leave', noteL: 'Note (optional)', save: 'Save', cancel: 'Cancel', locked: 'This week is already approved.', sentLock: 'Already sent. If Victor leaves a comment, you can fix it.',
+  myDocs: 'My paperwork', w9: 'W-9', ins: 'Insurance expires {d}', insSoon: 'Your insurance expires soon ({d}). Send Victor the new one.',
+  ownRecord: 'These are your hours to bill. You log them, check them and send them.',
+  today: 'Today on the jobs', nobody: 'Nobody has checked in today.', at: 'Arrived {t}', left: 'Left {t}', seeLoc: 'See location',
+  review: 'Invoices to review', noReview: 'No invoices to review.', approve: 'Approve', comment: 'Comment', markPaid: 'Mark paid',
+  commentQ: 'What do you want to tell them?', commentPh: 'E.g.: on Tuesday you left at 3, not 5', sendC: 'Send comment',
+  booked: 'Booked as Labor: {x}', subs: 'Subcontractors', insExp: 'Insurance expired', insWarn: 'Insurance expires in {n} days', insOk: 'Insurance current',
+  jobsT: 'Jobs', radius: 'Radius {m} m', useHere: 'Put this job where I am (for testing)', jobMoved: 'Done. The job is now where you are.',
+  labor: 'Labor by job', laborSub: 'What you approve goes into each project\'s Expenses automatically.', nothingYet: 'Nothing approved yet.',
+  kHours: 'Hours this week', kOwed: 'To pay', legend: 'Green: was at the job. Yellow: far away, no GPS or closed automatically. Check it before approving.',
+  dayNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], toastIn: 'Arrival saved', toastOut: 'Leave saved', toastSent: 'Invoice sent to Victor', toastAppr: 'Approved and added to Expenses', toastPaid: 'Marked as paid', toastC: 'Comment sent',
+  about: 'Demo with sample data. None of this touches the real app or client projects.'
+}};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const R = 150;
+const DAY = 864e5;
+const monday = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+const at = (base, dayOff, h, m) => { const x = new Date(base.getTime() + dayOff * DAY); x.setHours(h, m || 0, 0, 0); return x.toISOString(); };
+const near = (j, metersN, metersE) => ({ lat: j.lat + metersN / 111320, lng: j.lng + metersE / (111320 * Math.cos(j.lat * Math.PI / 180)) });
+
+function seed() {
+  const jobs = [
+    { id: 'j1', name: 'Remodelación Lehi (ejemplo)', addr: '2100 N Center St, Lehi, UT', lat: 40.4167, lng: -111.8507, r: R },
+    { id: 'j2', name: 'Baño Draper (ejemplo)', addr: '12300 S Fort St, Draper, UT', lat: 40.5247, lng: -111.8638, r: R },
+    { id: 'j3', name: 'Cocina Salt Lake (ejemplo)', addr: '1300 E 2100 S, Salt Lake City, UT', lat: 40.7253, lng: -111.8535, r: R }
+  ];
+  const now = new Date(), mon = monday(now), prev = new Date(mon.getTime() - 7 * DAY);
+  const ins = days => new Date(now.getTime() + days * DAY).toISOString().slice(0, 10);
+  const subs = [
+    { id: 's1', name: 'Juan Pérez (ejemplo)', trade: 'Drywall', rate: 28, w9: true, ins: ins(20), jobs: ['j1', 'j2'] },
+    { id: 's2', name: 'Pedro Ruiz (ejemplo)', trade: 'Pintura', rate: 25, w9: true, ins: ins(140), jobs: ['j1', 'j3'] },
+    { id: 's3', name: 'Luis Gómez (ejemplo)', trade: 'Plomería', rate: 35, w9: false, ins: ins(-3), jobs: ['j2'] }
+  ];
+  const E = []; let n = 0;
+  const add = (sub, job, inI, outI, flag, extra) => { const j = jobs.find(x => x.id === job); const loc = flag === 'far' ? { ...near(j, 1800, 1500), acc: 25 } : flag === 'nogps' ? null : { ...near(j, 30, -20), acc: 18 };
+    E.push({ id: 'e' + (++n), sub, job, in: inI, out: outI, inLoc: loc, outLoc: outI && flag !== 'auto' ? { ...near(j, 10, 25), acc: 20 } : null, flag, edited: false, note: '', ...extra }); };
+  // Last week: Juan (not sent yet), Pedro (sent), Luis (sent, with problems)
+  [0, 1, 2, 3, 4].forEach(d => add('s1', d < 3 ? 'j1' : 'j2', at(prev, d, 7, 30), at(prev, d, 16, 0), 'ok'));
+  [0, 1, 2, 3].forEach(d => add('s2', 'j3', at(prev, d, 8, 0), at(prev, d, 15, 30), 'ok'));
+  add('s2', 'j1', at(prev, 4, 8, 0), at(prev, 4, 12, 0), 'ok');
+  add('s3', 'j2', at(prev, 0, 7, 0), at(prev, 0, 15, 0), 'ok');
+  add('s3', 'j2', at(prev, 1, 7, 15), at(prev, 1, 16, 0), 'far', { note: 'Fui por material a Home Depot primero' });
+  add('s3', 'j2', at(prev, 2, 7, 0), at(prev, 2, 18, 0), 'auto');
+  add('s3', 'j2', at(prev, 3, 7, 0), at(prev, 3, 14, 0), 'nogps');
+  // Today: Pedro and Luis already checked in (if it is past their start time)
+  const t1 = new Date(Math.min(Date.now() - 2 * 36e5, new Date(now).setHours(8, 0, 0, 0)));
+  const t2 = new Date(Math.min(Date.now() - 36e5, new Date(now).setHours(9, 15, 0, 0)));
+  add('s2', 'j1', t1.toISOString(), null, 'ok');
+  add('s3', 'j2', t2.toISOString(), null, 'far');
+  const wk = prev.toISOString().slice(0, 10);
+  return { v: 1, as: 'sub', lang: 'es', sim: 'in', me: 's1', sel: 'j1', jobs, subs, entries: E, expenses: [],
+    claims: [{ id: 'c1', sub: 's2', week: wk, status: 'sent' }, { id: 'c2', sub: 's3', week: wk, status: 'sent' }] };
+}
+
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch (e) { S = seed(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const t = (k, v) => { let s = (T[S.lang] || T.es)[k] ?? k; if (v) for (const a in v) s = s.replace('{' + a + '}', v[a]); return s; };
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const tm = iso => new Date(iso).toLocaleTimeString(S.lang === 'en' ? 'en-US' : 'es-MX', { hour: 'numeric', minute: '2-digit' });
+const dname = iso => { const d = new Date(iso); return t('dayNames')[d.getDay()] + ' ' + d.getDate(); };
+const hrs = e => Math.max(0, ((e.out ? new Date(e.out) : new Date()) - new Date(e.in)) / 36e5);
+const hm = h => { const m = Math.round(h * 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
+const sub = id => S.subs.find(s => s.id === id), job = id => S.jobs.find(j => j.id === id);
+const weekOf = iso => monday(new Date(iso)).toISOString().slice(0, 10);
+const curWeek = () => monday(new Date()).toISOString().slice(0, 10);
+const claimFor = (s, w) => S.claims.find(c => c.sub === s && c.week === w);
+const dist = (a, b) => { const r = Math.PI / 180, x = (b.lng - a.lng) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return Math.sqrt(x * x + y * y) * 6371e3; };
+const fmtD = m => m < 1000 ? Math.round(m) + ' m' : (m / 1609.34).toFixed(1) + ' mi';
+const flagOf = (j, loc) => !loc || loc.acc > 500 ? 'nogps' : dist(j, loc) - Math.min(loc.acc, 100) <= j.r ? 'ok' : 'far';
+const dotC = f => f === 'ok' ? 'ok' : 'wa';
+const insDays = s => Math.ceil((new Date(s.ins + 'T12:00:00') - new Date()) / DAY);
+
+// Close entries left open on an earlier day at 6 pm, flagged for review
+function autoClose() { const today = new Date(); today.setHours(0, 0, 0, 0);
+  S.entries.forEach(e => { if (!e.out && new Date(e.in) < today) { const c = new Date(e.in); c.setHours(18, 0, 0, 0); e.out = c.toISOString(); e.flag = 'auto'; } }); }
+autoClose();
+
+let toastT;
+function toast(msg) { document.querySelector('.toast')?.remove(); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; document.body.append(el); clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 2600); }
+
+function getLoc(j) {
+  if (S.sim === 'in') return Promise.resolve({ ...near(j, 40, -30), acc: 15 });
+  if (S.sim === 'far') return Promise.resolve({ ...near(j, 2600, 900), acc: 20 });
+  if (S.sim === 'none' || !navigator.geolocation) return Promise.resolve(null);
+  return new Promise(res => navigator.geolocation.getCurrentPosition(p => res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) }), () => res(null), { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }));
+}
+
+const flagPill = e => e.flag === 'ok' ? '' : `<span class="pill wa">${e.flag === 'auto' ? t('auto') : e.flag === 'nogps' ? t('simNone') : fmtD(e.inLoc ? dist(job(e.job), e.inLoc) : 0)}</span>`;
+
+function weekBlock(sid, w, mine) {
+  const es = S.entries.filter(e => e.sub === sid && weekOf(e.in) === w).sort((a, b) => a.in.localeCompare(b.in));
+  const s = sub(sid), c = claimFor(sid, w), h = es.reduce((a, e) => a + hrs(e), 0);
+  const title = w === curWeek() ? t('thisWeek') : t('lastWeek', { d: dname(w + 'T12:00:00') });
+  const st = c ? `<span class="pill ${c.status === 'paid' || c.status === 'approved' ? 'ok' : c.status === 'comment' ? 'wa' : 'cu'}">${t(c.status === 'comment' ? 'commented' : c.status)}</span>` : '';
+  const rows = es.map(e => `<li><button class="li" data-edit="${e.id}" ${mine ? '' : 'disabled'} aria-label="${esc(dname(e.in))}"><span class="dot ${dotC(e.flag)}"></span><span class="grow"><b>${esc(dname(e.in))}</b> · ${esc(job(e.job).name.replace(/ \(.*\)$/, ''))}<br><span class="mute">${tm(e.in)} ${t('to')} ${e.out ? tm(e.out) : t('open')}${e.edited ? ' · ' + t('edited') : ''}${e.note ? ' · ' + esc(e.note) : ''}</span></span>${flagPill(e)}<span class="num">${hm(hrs(e))}</span></button></li>`).join('');
+  const canSend = mine && es.length && es.every(e => e.out) && (!c || c.status === 'comment');
+  return `<section class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>${title}</h2>${st}</div>
+    ${es.length ? `<ul class="list">${rows}</ul><div class="tot"><span>${t('total')} · ${hm(h)} h × ${money(s.rate)}</span><span>${money(h * s.rate)}</span></div>` : `<p class="mute">${t('noHours')}</p>`}
+    ${c && c.status === 'comment' ? `<p class="note wa"><b>Victor:</b> ${esc(c.comment)}</p>` : ''}
+    ${canSend ? `<button class="btn" style="margin-top:10px" data-send="${w}">${c ? t('resend') : t('send')}</button>` : ''}</section>`;
+}
+
+function subView() {
+  const me = sub(S.me), open = S.entries.find(e => e.sub === me.id && !e.out);
+  const weeks = [...new Set(S.entries.filter(e => e.sub === me.id).map(e => weekOf(e.in)))].sort().reverse();
+  if (!weeks.includes(curWeek())) weeks.unshift(curWeek());
+  const dI = insDays(me);
+  return `<p class="mute" style="margin:2px 2px 10px">${t('ownRecord')}</p>
+  <section class="card"><div class="who"><span class="av">${esc(me.name[0])}</span><div><h2 style="margin:0">${t('hi', { n: esc(me.name.split(' ')[0]) })}</h2><span class="mute">${esc(me.trade)} · ${t('rate', { r: money(me.rate) })}</span></div></div></section>
+  ${open ? `<section class="card" aria-live="polite"><span class="mute">${t('working')}</span><h2>${esc(job(open.job).name)}</h2>
+      <div class="big" id="clock">${hm(hrs(open))}</div><p class="mute" style="margin:4px 0 0">${t('since', { t: tm(open.in) })}</p>
+      <p class="note ${open.flag === 'ok' ? 'ok' : 'wa'}">${open.flag === 'ok' ? t('atJob', { d: fmtD(dist(job(open.job), open.inLoc)) }) : open.flag === 'far' ? t('farJob', { d: fmtD(dist(job(open.job), open.inLoc)) }) : t('noGps')}</p></section>`
+    : `<section class="card"><h2>${t('pickJob')}</h2><div class="jobs" role="radiogroup">${me.jobs.map(id => { const j = job(id); return `<button class="job" role="radio" aria-pressed="${S.sel === id}" aria-checked="${S.sel === id}" data-sel="${id}"><span class="r"></span><span><b>${esc(j.name)}</b><br><span class="mute">${esc(j.addr)}</span></span></button>`; }).join('')}</div></section>`}
+  <section class="card"><span class="mute">${t('sim')}</span><div class="sim">${['in', 'far', 'none', 'real'].map(k => `<button data-sim="${k}" aria-pressed="${S.sim === k}">${t('sim' + k[0].toUpperCase() + k.slice(1))}</button>`).join('')}</div></section>
+  ${weeks.map(w => weekBlock(me.id, w, true)).join('')}
+  <section class="card"><h2>${t('myDocs')}</h2><p style="margin:0">${me.w9 ? '✓' : '✗'} ${t('w9')} · ${t('ins', { d: esc(me.ins) })}</p>${dI <= 30 ? `<p class="note wa">${t('insSoon', { d: esc(me.ins) })}</p>` : ''}</section>
+  <div class="dock"><div>${open ? `<button class="btn stop" data-out="${open.id}">${t('leave')}</button>` : `<button class="btn" data-in>${t('arrived')}</button>`}</div></div>`;
+}
+
+function bossView() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const todays = S.entries.filter(e => new Date(e.in) >= today);
+  const cw = curWeek(), wkH = S.entries.filter(e => weekOf(e.in) === cw).reduce((a, e) => a + hrs(e), 0);
+  const owed = S.claims.filter(c => c.status === 'approved').reduce((a, c) => a + claimTotal(c), 0);
+  const pend = S.claims.filter(c => c.status === 'sent');
+  const byJob = {}; S.expenses.forEach(x => byJob[x.job] = (byJob[x.job] || 0) + x.amount);
+  return `<div class="kpis"><div class="kpi"><span class="mute">${t('kHours')}</span><b>${hm(wkH)}</b></div><div class="kpi"><span class="mute">${t('kOwed')}</span><b>${money(owed)}</b></div></div>
+  <section class="card"><h2>${t('today')}</h2>${S.jobs.map(j => { const es = todays.filter(e => e.job === j.id); if (!es.length) return ''; return `<h3 style="margin-top:8px">${esc(j.name)}</h3><ul class="list">${es.map(e => `<li><span class="dot ${dotC(e.flag)}"></span><span class="grow"><b>${esc(sub(e.sub).name)}</b><br><span class="mute">${t('at', { t: tm(e.in) })}${e.out ? ' · ' + t('left', { t: tm(e.out) }) : ''} · ${hm(hrs(e))} h</span></span>${e.flag !== 'ok' ? flagPill(e) : ''}${e.inLoc ? `<a href="https://maps.google.com/?q=${e.inLoc.lat.toFixed(5)},${e.inLoc.lng.toFixed(5)}" target="_blank" rel="noopener">${t('seeLoc')}</a>` : flagPill(e)}</li>`).join('')}</ul>`; }).join('') || `<p class="mute">${t('nobody')}</p>`}</section>
+  <section class="card"><h2>${t('review')}</h2><p class="mute">${t('legend')}</p>${pend.length ? pend.map(c => claimCard(c)).join('') : `<p class="mute">${t('noReview')}</p>`}
+    ${S.claims.filter(c => c.status === 'approved').map(c => `<div class="note ok" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b>${esc(sub(c.sub).name)}</b> · ${money(claimTotal(c))} · ${t('approved')}</span><button class="btn ok" style="width:auto;min-height:40px;font-size:15px" data-paid="${c.id}">${t('markPaid')}</button></div>`).join('')}</section>
+  <section class="card"><h2>${t('labor')}</h2><p class="mute">${t('laborSub')}</p>${Object.keys(byJob).length ? `<ul class="list">${Object.entries(byJob).map(([id, a]) => `<li><span class="grow">${esc(job(id).name)}</span><span class="num">${money(a)}</span></li>`).join('')}</ul>` : `<p class="mute">${t('nothingYet')}</p>`}</section>
+  <section class="card"><h2>${t('subs')}</h2><ul class="list">${S.subs.map(s => { const d = insDays(s); return `<li><span class="av">${esc(s.name[0])}</span><span class="grow"><b>${esc(s.name)}</b><br><span class="mute">${esc(s.trade)} · ${t('rate', { r: money(s.rate) })}</span></span><span style="text-align:right">${!s.w9 ? `<span class="pill no">${t('w9')} ✗</span><br>` : ''}<span class="pill ${d < 0 ? 'no' : d <= 30 ? 'wa' : 'ok'}">${d < 0 ? t('insExp') : d <= 30 ? t('insWarn', { n: d }) : t('insOk')}</span></span></li>`; }).join('')}</ul></section>
+  <section class="card"><h2>${t('jobsT')}</h2><ul class="list">${S.jobs.map(j => `<li><span class="grow"><b>${esc(j.name)}</b><br><span class="mute">${esc(j.addr)} · ${t('radius', { m: j.r })}</span><br><button class="btn sec" style="min-height:40px;font-size:14px;margin-top:6px" data-here="${j.id}">${t('useHere')}</button></span></li>`).join('')}</ul></section>`;
+}
+
+const claimEntries = c => S.entries.filter(e => e.sub === c.sub && weekOf(e.in) === c.week && e.out);
+const claimTotal = c => claimEntries(c).reduce((a, e) => a + hrs(e), 0) * sub(c.sub).rate;
+function claimCard(c) {
+  const s = sub(c.sub), es = claimEntries(c).sort((a, b) => a.in.localeCompare(b.in)), h = es.reduce((a, e) => a + hrs(e), 0);
+  return `<div style="border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px"><div class="who"><span class="av">${esc(s.name[0])}</span><div><b>${esc(s.name)}</b><br><span class="mute">${t('lastWeek', { d: dname(c.week + 'T12:00:00') })}</span></div></div>
+    <ul class="list" style="margin-top:6px">${es.map(e => `<li><span class="dot ${dotC(e.flag)}"></span><span class="grow"><b>${esc(dname(e.in))}</b> · ${tm(e.in)} ${t('to')} ${tm(e.out)}${e.edited ? ' · ' + t('edited') : ''}${e.note ? `<br><span class="mute">${esc(e.note)}</span>` : ''}</span>${flagPill(e)}<span class="num">${hm(hrs(e))}</span></li>`).join('')}</ul>
+    <div class="tot"><span>${hm(h)} h × ${money(s.rate)}</span><span>${money(h * s.rate)}</span></div>
+    <div class="row2" style="margin-top:10px"><button class="btn sec" data-comment="${c.id}">${t('comment')}</button><button class="btn" data-approve="${c.id}">${t('approve')}</button></div></div>`;
+}
+
+function render() {
+  document.documentElement.lang = S.lang;
+  document.getElementById('app').innerHTML = `<header class="top"><div class="row"><b>Sonec</b><span class="demo">${t('demo')}</span><span class="sp"></span><button class="lnk" data-lang>${t('lang')}</button><button class="lnk" data-reset>${t('reset')}</button></div>
+    <div class="seg" role="group" aria-label="${t('title')}"><button data-as="sub" aria-pressed="${S.as === 'sub'}">${t('asSub')}</button><button data-as="boss" aria-pressed="${S.as === 'boss'}">${t('asBoss')}</button></div></header>
+    <main>${S.as === 'sub' ? subView() : bossView()}<p class="mute" style="text-align:center;margin-top:18px">${t('about')}</p></main>`;
+}
+
+function sheet(html, onSave) {
+  const el = document.createElement('div'); el.className = 'sheet'; el.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`;
+  const close = () => { el.remove(); document.removeEventListener('keydown', k); }; const k = e => e.key === 'Escape' && close();
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-x]')) close(); if (e.target.closest('[data-ok]')) { if (onSave(el) !== false) close(); } });
+  document.addEventListener('keydown', k); document.body.append(el); el.querySelector('input,textarea,button')?.focus();
+}
+const toLocalInput = iso => { const d = new Date(iso); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
+
+let busy = false;
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b || busy) return; const d = b.dataset;
+  if ('as' in d) { S.as = d.as; }
+  else if ('lang' in d) { S.lang = S.lang === 'es' ? 'en' : 'es'; }
+  else if ('reset' in d) { S = seed(); }
+  else if ('sel' in d) { S.sel = d.sel; }
+  else if ('sim' in d) { S.sim = d.sim; }
+  else if ('in' in d) {
+    const j = job(S.sel); busy = true; b.disabled = true; b.setAttribute('aria-busy', 'true'); b.textContent = t('locating');
+    const loc = await getLoc(j); busy = false;
+    S.entries.push({ id: 'e' + Date.now(), sub: S.me, job: j.id, in: new Date().toISOString(), out: null, inLoc: loc, outLoc: null, flag: flagOf(j, loc), edited: false, note: '' });
+    toast(t('toastIn'));
+  } else if ('out' in d) {
+    const e = S.entries.find(x => x.id === d.out); busy = true; b.disabled = true; b.textContent = t('locating');
+    e.outLoc = await getLoc(job(e.job)); e.out = new Date().toISOString(); busy = false; toast(t('toastOut'));
+  } else if ('edit' in d) {
+    const e = S.entries.find(x => x.id === d.edit), c = claimFor(e.sub, weekOf(e.in));
+    if (c && c.status !== 'comment') { toast(t(c.status === 'sent' ? 'sentLock' : 'locked')); return; }
+    sheet(`<h2>${t('editT')}</h2><p class="mute" style="margin:4px 0 0">${esc(dname(e.in))} · ${esc(job(e.job).name)}</p>
+      <label for="f-in">${t('inT')}</label><input id="f-in" type="datetime-local" value="${toLocalInput(e.in)}">
+      <label for="f-out">${t('outT')}</label><input id="f-out" type="datetime-local" value="${e.out ? toLocalInput(e.out) : ''}">
+      <label for="f-note">${t('noteL')}</label><textarea id="f-note" rows="2">${esc(e.note)}</textarea>
+      <div class="row2" style="margin-top:14px"><button class="btn sec" data-x>${t('cancel')}</button><button class="btn" data-ok>${t('save')}</button></div>`, el => {
+      const i = el.querySelector('#f-in').value, o = el.querySelector('#f-out').value;
+      if (!i || (o && new Date(o) <= new Date(i))) { el.querySelector('#f-out').setAttribute('aria-invalid', 'true'); return false; }
+      const ni = new Date(i).toISOString(), no = o ? new Date(o).toISOString() : null;
+      if (ni !== e.in || no !== e.out) e.edited = true;
+      e.in = ni; e.out = no; e.note = el.querySelector('#f-note').value.trim().slice(0, 200); save(); render();
+    });
+    return;
+  } else if ('send' in d) {
+    const c = claimFor(S.me, d.send); if (c) { c.status = 'sent'; delete c.comment; } else S.claims.push({ id: 'c' + Date.now(), sub: S.me, week: d.send, status: 'sent' });
+    toast(t('toastSent'));
+  } else if ('approve' in d) {
+    const c = S.claims.find(x => x.id === d.approve), s = sub(c.sub), per = {};
+    claimEntries(c).forEach(e => per[e.job] = (per[e.job] || 0) + hrs(e) * s.rate);
+    Object.entries(per).forEach(([j, a]) => S.expenses.push({ job: j, sub: s.id, claim: c.id, amount: Math.round(a * 100) / 100 }));
+    c.status = 'approved';
+    toast(t('toastAppr') + ' · ' + Object.entries(per).map(([j, a]) => job(j).name.replace(/ \(.*\)$/, '') + ' ' + money(a)).join(', '));
+  } else if ('paid' in d) { S.claims.find(x => x.id === d.paid).status = 'paid'; toast(t('toastPaid')); }
+  else if ('comment' in d) {
+    const c = S.claims.find(x => x.id === d.comment);
+    sheet(`<h2>${t('commentQ')}</h2><p class="mute" style="margin:4px 0 0">${esc(sub(c.sub).name)}</p><label for="f-c">${t('comment')}</label><textarea id="f-c" rows="3" placeholder="${esc(t('commentPh'))}"></textarea>
+      <div class="row2" style="margin-top:14px"><button class="btn sec" data-x>${t('cancel')}</button><button class="btn" data-ok>${t('sendC')}</button></div>`, el => {
+      const v = el.querySelector('#f-c').value.trim(); if (!v) return false; c.status = 'comment'; c.comment = v.slice(0, 300); save(); render(); toast(t('toastC'));
+    });
+    return;
+  } else if ('here' in d) {
+    const j = job(d.here); if (!navigator.geolocation) return; busy = true; b.disabled = true; b.textContent = t('locating');
+    const loc = await new Promise(res => navigator.geolocation.getCurrentPosition(p => res(p.coords), () => res(null), { enableHighAccuracy: true, timeout: 12000 }));
+    busy = false; if (loc) { j.lat = loc.latitude; j.lng = loc.longitude; toast(t('jobMoved')); } else toast(t('noGps'));
+  } else return;
+  save(); render();
+});
+
+setInterval(() => { const c = document.getElementById('clock'); const o = S.entries.find(e => e.sub === S.me && !e.out); if (c && o) c.textContent = hm(hrs(o)); }, 30000);
+render();
+})();
+</script>
+</body>
+</html>
