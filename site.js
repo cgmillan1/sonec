@@ -32,7 +32,7 @@
     fName: 'Nombre', fPhone: 'Teléfono', fEmail: 'Correo', fContact: 'Teléfono o correo, para poder contactarte.', fCity: 'Ciudad', fService: 'Servicio', other: 'Otra cosa', fMsg: 'Cuéntanos del proyecto', fSend: 'Enviar solicitud',
     okH: '¡Gracias!', okP: 'Recibimos tu solicitud y te contactaremos pronto.',
     contractorLogin: 'Entrada del contratista', prev: 'Fotos anteriores', next: 'Siguientes fotos', workP2: 'Un deck de composite, una pérgola techada y una cocina exterior con asador empotrado, en un patio de Utah. Míralo tomar forma.', play: 'Reproducir', pause: 'Pausa', stepLabel: 'Paso de la obra', tlEnd: 'Terminado',
-    errName: 'Escribe tu nombre.', errContact: 'Escribe un teléfono o un correo.', errEmail: 'Revisa el correo.', errSend: 'No se pudo enviar. Llámanos al (385) 266-0675.', errMany: 'Hay muchas solicitudes en este momento. Llámanos al (385) 266-0675.', sending: 'Enviando…',
+    errName: 'Escribe tu nombre.', errContact: 'Escribe un teléfono o un correo.', errEmail: 'Revisa el correo.', errSend: 'No se pudo enviar. Llámanos al (385) 454-4029.', errMany: 'Hay muchas solicitudes en este momento. Llámanos al (385) 454-4029.', sending: 'Enviando…',
     workH2: 'Nuestro trabajo, de principio a fin', projLabel: 'Proyectos', pDeck: 'Deck y cocina exterior', pShower: 'Regadera nueva', pTub: 'Baño con tina',
     pShowerD: 'Quitamos la regadera vieja hasta la estructura e hicimos una regadera de entrada con impermeabilización completa, porcelanato tipo mármol y piso de mosaico.',
     pTubD: 'Un baño completo: tina nueva, paredes y piso de porcelanato, nicho de mosaico, regadera de mano y luces empotradas.',
@@ -84,7 +84,7 @@
     pKitchenetteD: 'A full basement kitchenette: gray cabinets, quartz countertop, range hood, black tile backsplash and hookups for the range and sink.',
     g1: 'Walls ready for the kitchenette', g2: 'Cabinets, range and sink', g3: 'Quartz countertop', g4: 'Final countertop adjustments', g5: 'Template for the tile', g6: 'Installing the black tile', g7: 'Finished: kitchenette ready',
     d1: 'Posts, beams and framing', d2: 'Metal railing', d3: 'Finished, with a view of the valley', d4: 'Ready to enjoy',
-    f1: 'Hand sanding the edges', f2: 'Wood sanded, old finish removed', f3: 'Color test', f4: 'Applying the stain', f5: 'Final finish coat', f6: 'Shining like new', f7: 'Finished', pause: 'Pause', errName: 'Please type your name.', errContact: 'Please add a phone or an email.', errEmail: 'Please check the email.', errSend: 'We could not send it. Call us at (385) 266-0675.', errMany: 'We are getting many requests right now. Call us at (385) 266-0675.', sending: 'Sending…' };
+    f1: 'Hand sanding the edges', f2: 'Wood sanded, old finish removed', f3: 'Color test', f4: 'Applying the stain', f5: 'Final finish coat', f6: 'Shining like new', f7: 'Finished', pause: 'Pause', errName: 'Please type your name.', errContact: 'Please add a phone or an email.', errEmail: 'Please check the email.', errSend: 'We could not send it. Call us at (385) 454-4029.', errMany: 'We are getting many requests right now. Call us at (385) 454-4029.', sending: 'Sending…' };
 
   const nodes = [...document.querySelectorAll('[data-i18n]')], EN = {};
   nodes.forEach(n => { EN[n.dataset.i18n] = n.textContent; });
