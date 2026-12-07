@@ -17,8 +17,8 @@ const shareOf = c => { const s = c.sub * pct() / 100, r = c.tot > 0 ? Math.min(1
 const kinds = () => [['mat', t('materials')], ['lab', t('labor')]];
 const kpi = (l, v, cls = '', e = '') => `<div class="kpi ${cls}"><small>${l}</small><b>${money(v)}</b>${e ? `<em>${e}</em>` : ''}</div>`;
 /* ---------- UI v2: compact summaries (no cents), dropdown menus ---------- */
-Object.assign(SONEC.T.es, { qaExpense: 'Anotar gasto o recibo', qaExpenseSub: 'Material, mano de obra u otro', payAll: 'Todo', stageN: 'Etapa {n}', paidOf: 'Pagado {a} de {b}', stillDue: 'Falta {a}', paidFull: 'Pagado completo', logPayBtn: 'Registrar pago', mat: 'Material', lab: 'Mano de obra', noSplit: 'Sin separar', doneEdit: 'Listo', noMs: 'Todavía no hay etapas de pago.', logOtherPay: 'Registrar otro pago', half: 'La mitad', payMethod: '¿Cómo pagó?', whereGoes: '¿A dónde va el dinero?', spEst: 'Según el estimado ({p}% material)', spMat: 'Todo material', spLab: 'Todo mano de obra', spCustom: 'Yo lo divido', savePay: 'Guardar pago', savingPay: 'Guardando y creando el recibo…', willBeFull: 'Con esto la etapa queda pagada completa.', willBePart: 'Pago parcial: faltarán {a} de esta etapa.', payOkRcpt: 'Pago guardado. El recibo quedó guardado en el historial.', saveErr: 'No se pudo guardar. Revisa la conexión e inténtalo otra vez.', tgDash: 'Resumen', tgMoney: 'Dinero', tgWork: 'Obra', tgDocs: 'Docs', tgMsgs: 'Mensajes', tgClient: 'Cliente', ts_estimate: 'Estimado', ts_pays: 'Pagos', ts_money: 'Gastos', ts_changes: 'Cambios', ts_progress: 'Avance', ts_materials: 'Materiales', sharePortal: 'Compartir', copyLink: 'Copiar enlace del portal', sendWa: 'Mandar por WhatsApp', sendSms: 'Mandar por texto', sendMail: 'Mandar por correo', openPortal: 'Ver como el cliente', addContact: 'Agregar teléfono o correo', noEstYet: 'Sin estimado todavía', uiContact: 'Contactar', uiMore: 'Más opciones', uiSummary: 'Resumen', uiNeeds: 'Próximos pasos', uiAddExpense: '+ Registrar gasto', uiAddPay: '+ Registrar pago', uiCompanyData: 'Datos de la empresa y comisión' });
-Object.assign(SONEC.T.en, { qaExpense: 'Log expense or receipt', qaExpenseSub: 'Materials, labor or other', payAll: 'All', stageN: 'Stage {n}', paidOf: 'Paid {a} of {b}', stillDue: '{a} left', paidFull: 'Paid in full', logPayBtn: 'Log payment', mat: 'Materials', lab: 'Labor', noSplit: 'Not split', doneEdit: 'Done', noMs: 'No payment stages yet.', logOtherPay: 'Log another payment', half: 'Half', payMethod: 'How did they pay?', whereGoes: 'Where does the money go?', spEst: 'Like the estimate ({p}% materials)', spMat: 'All materials', spLab: 'All labor', spCustom: 'I will split it', savePay: 'Save payment', savingPay: 'Saving and making the receipt…', willBeFull: 'This pays the stage in full.', willBePart: 'Partial payment: {a} of this stage will still be due.', payOkRcpt: 'Payment saved. The receipt is saved in the history.', saveErr: 'Could not save. Check the connection and try again.', tgDash: 'Overview', tgMoney: 'Money', tgWork: 'Work', tgDocs: 'Docs', tgMsgs: 'Messages', tgClient: 'Client', ts_estimate: 'Estimate', ts_pays: 'Payments', ts_money: 'Expenses', ts_changes: 'Changes', ts_progress: 'Progress', ts_materials: 'Materials', sharePortal: 'Share', copyLink: 'Copy portal link', sendWa: 'Send by WhatsApp', sendSms: 'Send by text', sendMail: 'Send by email', openPortal: 'See it as the client', addContact: 'Add phone or email', noEstYet: 'No estimate yet', uiContact: 'Contact', uiMore: 'More options', uiSummary: 'Summary', uiNeeds: 'Next steps', uiAddExpense: '+ Log expense', uiAddPay: '+ Log payment', uiCompanyData: 'Company details and commission' });
+Object.assign(SONEC.T.es, { tdT: 'Pendientes de hoy', tdOk: 'Todo al día', tdOkSub: 'No hay nada pendiente en tus proyectos.', ckNow: 'Ahora', afStep: '{s}: terminado', afPay: 'Pago de {a} guardado', afPhoto: 'Subir foto de esto', afPhotoSub: 'El cliente la ve en su portal', afPhotoText: 'Terminamos: {s}.', afWa: 'Avisarle a {n} por WhatsApp', afWaSub: 'El mensaje ya va escrito con su link', afNoPhone: 'Agrega el teléfono del cliente para avisarle por WhatsApp.', afDone: 'Listo', waStep: 'Hola {n}, terminamos: {s}. Puedes ver las fotos y el avance aquí: {l}', waPay: 'Hola {n}, recibimos tu pago de {a}. ¡Gracias! Tu recibo y el avance están aquí: {l}', client: 'Cliente', qaExpense: 'Anotar gasto o recibo', qaExpenseSub: 'Material, mano de obra u otro', payAll: 'Todo', stageN: 'Etapa {n}', paidOf: 'Pagado {a} de {b}', stillDue: 'Falta {a}', paidFull: 'Pagado completo', logPayBtn: 'Registrar pago', mat: 'Material', lab: 'Mano de obra', noSplit: 'Sin separar', doneEdit: 'Listo', noMs: 'Todavía no hay etapas de pago.', logOtherPay: 'Registrar otro pago', half: 'La mitad', payMethod: '¿Cómo pagó?', whereGoes: '¿A dónde va el dinero?', spEst: 'Según el estimado ({p}% material)', spMat: 'Todo material', spLab: 'Todo mano de obra', spCustom: 'Yo lo divido', savePay: 'Guardar pago', savingPay: 'Guardando y creando el recibo…', willBeFull: 'Con esto la etapa queda pagada completa.', willBePart: 'Pago parcial: faltarán {a} de esta etapa.', payOkRcpt: 'Pago guardado. El recibo quedó guardado en el historial.', saveErr: 'No se pudo guardar. Revisa la conexión e inténtalo otra vez.', tgDash: 'Resumen', tgMoney: 'Dinero', tgWork: 'Obra', tgDocs: 'Docs', tgMsgs: 'Mensajes', tgClient: 'Cliente', ts_estimate: 'Estimado', ts_pays: 'Pagos', ts_money: 'Gastos', ts_changes: 'Cambios', ts_progress: 'Avance', ts_materials: 'Materiales', sharePortal: 'Compartir', copyLink: 'Copiar enlace del portal', sendWa: 'Mandar por WhatsApp', sendSms: 'Mandar por texto', sendMail: 'Mandar por correo', openPortal: 'Ver como el cliente', addContact: 'Agregar teléfono o correo', noEstYet: 'Sin estimado todavía', uiContact: 'Contactar', uiMore: 'Más opciones', uiSummary: 'Resumen', uiNeeds: 'Próximos pasos', uiAddExpense: '+ Registrar gasto', uiAddPay: '+ Registrar pago', uiCompanyData: 'Datos de la empresa y comisión' });
+Object.assign(SONEC.T.en, { tdT: 'To do today', tdOk: 'All caught up', tdOkSub: 'Nothing pending on your projects.', ckNow: 'Now', afStep: '{s}: done', afPay: 'Payment of {a} saved', afPhoto: 'Post a photo of this', afPhotoSub: 'The client sees it in their portal', afPhotoText: 'Done: {s}.', afWa: 'Let {n} know on WhatsApp', afWaSub: 'The message is ready with their link', afNoPhone: 'Add the client phone to message them on WhatsApp.', afDone: 'Done', waStep: 'Hi {n}, we finished: {s}. See the photos and progress here: {l}', waPay: 'Hi {n}, we received your payment of {a}. Thank you! Your receipt and progress are here: {l}', client: 'Client', qaExpense: 'Log expense or receipt', qaExpenseSub: 'Materials, labor or other', payAll: 'All', stageN: 'Stage {n}', paidOf: 'Paid {a} of {b}', stillDue: '{a} left', paidFull: 'Paid in full', logPayBtn: 'Log payment', mat: 'Materials', lab: 'Labor', noSplit: 'Not split', doneEdit: 'Done', noMs: 'No payment stages yet.', logOtherPay: 'Log another payment', half: 'Half', payMethod: 'How did they pay?', whereGoes: 'Where does the money go?', spEst: 'Like the estimate ({p}% materials)', spMat: 'All materials', spLab: 'All labor', spCustom: 'I will split it', savePay: 'Save payment', savingPay: 'Saving and making the receipt…', willBeFull: 'This pays the stage in full.', willBePart: 'Partial payment: {a} of this stage will still be due.', payOkRcpt: 'Payment saved. The receipt is saved in the history.', saveErr: 'Could not save. Check the connection and try again.', tgDash: 'Overview', tgMoney: 'Money', tgWork: 'Work', tgDocs: 'Docs', tgMsgs: 'Messages', tgClient: 'Client', ts_estimate: 'Estimate', ts_pays: 'Payments', ts_money: 'Expenses', ts_changes: 'Changes', ts_progress: 'Progress', ts_materials: 'Materials', sharePortal: 'Share', copyLink: 'Copy portal link', sendWa: 'Send by WhatsApp', sendSms: 'Send by text', sendMail: 'Send by email', openPortal: 'See it as the client', addContact: 'Add phone or email', noEstYet: 'No estimate yet', uiContact: 'Contact', uiMore: 'More options', uiSummary: 'Summary', uiNeeds: 'Next steps', uiAddExpense: '+ Log expense', uiAddPay: '+ Log payment', uiCompanyData: 'Company details and commission' });
 const m0 = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Math.round(+n || 0));
 const stat = (l, v, cls = '', e = '') => `<div class="st ${cls}"><small>${l}</small><b>${m0(v)}</b>${e ? `<em>${e}</em>` : ''}</div>`;
 const line = (l, v, cls = '', e = '') => `<div class="ln ${cls}"><span>${l}${e ? ` <em>${e}</em>` : ''}</span><b>${m0(v)}</b></div>`;
@@ -75,16 +75,67 @@ function home() {
   return topbar() + `<main class="withnav"><div class="wrap">
   <div class="secthead"><h1>${t('projects')}</h1>${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div>
   ${creating ? newForm() : ''}
+  ${B.length && !creating ? todayCard() : ''}
   ${B.length && !creating && window.SonecQuick ? SonecQuick.home() : ''}
   ${leadBits.length ? `<button class="leadban${nStale ? ' hot' : ''}" data-nav="leads"><span class="lb-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO.leads}</svg></span><span><b>${t('hLeadsT')}</b><small>${leadBits.join(' · ')}</small></span><span aria-hidden="true" class="lb-go">›</span></button>` : ''}
-  <div class="homegrid">${B.length ? `<section class="card sum"><div class="sts">${stat(t('receivable'), sum('bal'))}${stat(t('profit'), sum('profit'), sum('profit') < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contracts'), sum('tot'))}${line(t('collected'), sum('paid'))}${line(t('spent'), sum('spent'))}</div>${(() => { const sh = cs.map(shareOf), tot = k => sh.reduce((x, y) => x + y[k], 0); return shareFold({ s: tot('s'), earned: tot('earned'), pending: tot('pending'), after: tot('after') }); })()}</section>` : ''}
-  ${up.length ? `<div class="card week"><h2>${t('uiNeeds')}</h2><ul>${up.slice(0, 5).map(s => `<li><time style="${s.late ? 'color:#d0503a' : ''}">${new Date(s.due_date + 'T12:00').toLocaleDateString(S.L === 'en' ? 'en-US' : 'es-MX', { month: 'short', day: 'numeric' })}</time><div><b>${esc(s.title)}</b><small>${esc(s.pt)}</small></div></li>`).join('')}</ul></div>` : ''}</div>
+  <div class="homegrid">${B.length ? `<details class="card fold moneyfold"${fo('hm')}><summary><span class="mf"><small>${t('receivable')}</small><b>${m0(sum('bal'))}</b></span><span class="mf"><small>${t('profit')}</small><b class="${sum('profit') < 0 ? 'neg' : 'pos'}">${m0(sum('profit'))}</b></span></summary><div class="lns">${line(t('contracts'), sum('tot'))}${line(t('collected'), sum('paid'))}${line(t('spent'), sum('spent'))}</div>${(() => { const sh = cs.map(shareOf), tot = k => sh.reduce((x, y) => x + y[k], 0); return shareFold({ s: tot('s'), earned: tot('earned'), pending: tot('pending'), after: tot('after') }); })()}</details>` : ''}</div>
   ${B.length ? `<div class="filters" role="group" aria-label="${t('status')}">${['all', ...STATUSES].map(s => `<button data-pf="${s}" class="${pfilter === s ? 'on' : ''}" aria-pressed="${pfilter === s}">${s === 'all' ? t('all') : t('st_' + s)} <span class="cnt">${s === 'all' ? B.length : count(s)}</span></button>`).join('')}</div>` : ''}
   <div class="plist">${shown.length ? '' : (B.length ? `<p class="sub">${t('noneInStatus')}</p>` : '')}${shown.map((b, i) => { const c = cs[i], u = unseen(b); return `<button class="pcard" data-open="${b.project.id}">${u ? `<span class="badge" title="${t('unread')}">${u}</span>` : ''}
     <span class="who2">${esc(b.project.client_name || '·')}${(() => { const n = b.project.client_group ? B.filter(x => x.project.client_group === b.project.client_group).length : 0; return n > 1 ? ` · ${n} ${t('projects').toLowerCase()}` : ''; })()}</span><h3>${esc(b.project.title || t('project'))}</h3><span class="pill st-${stOf(b.project)}">${t('st_' + stOf(b.project))}</span>
     <div class="bar"><i style="width:${c.pct}%"></i></div><small class="pc-line"><span>${c.pct}% ${t('done')}</span>${c.tot ? `<span>${t('receivable')} <b>${m0(c.bal)}</b></span>` : `<span>${t('noEstYet')}</span>`}</small></button>`; }).join('')}</div>
   ${B.length ? '' : `<div class="card empty"><p class="sub">${t('none')}</p><button class="btn2" data-sample>${t('sampleProject')}</button></div>`}
   </div></main>` + appnav();
+}
+
+// ---- Lo que sigue (proyecto) y Pendientes de hoy (inicio): misma logica, S.todo en shared.js ----
+const NXI = { msg: '<path d="M4 5h16v11H8l-4 4z"/>', sign: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', co: '<path d="M12 5v14M5 12h14"/>', pay: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', step: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', est: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>', done: '<path d="m6 12 4 4 8-9"/>' };
+const NXORD = { msg: 0, co: 1, sign: 2, pay: 3, step: 4, est: 5 };
+let TODAY = [];
+function todayCard() {
+  TODAY = B.flatMap(b => S.todo(b, 'owner').filter(x => !x.ok && (x.k !== 'step' || x.late)).map(x => ({ ...x, b }))).sort((a, b) => NXORD[a.k] - NXORD[b.k]);
+  if (!TODAY.length) return `<section class="card todo ok"><span class="nx-ico k-done" aria-hidden="true"><svg viewBox="0 0 24 24">${NXI.done}</svg></span><div><b>${t('tdOk')}</b><small>${t('tdOkSub')}</small></div></section>`;
+  return `<section class="card todo"><h2>${t('tdT')} <span class="cnt">${TODAY.length}</span></h2>${TODAY.slice(0, 6).map((x, i) => `<button class="tdrow" data-td="${i}"><span class="nx-ico k-${x.k}${x.late ? ' late' : ''}" aria-hidden="true"><svg viewBox="0 0 24 24">${NXI[x.k]}</svg></span><span class="td-t"><b>${esc(x.txt)}</b><small>${esc(x.b.project.client_name || x.b.project.title)}${x.sub ? ' · ' + esc(x.sub) : ''}</small></span><span class="td-go" aria-hidden="true">›</span></button>`).join('')}${TODAY.length > 6 ? `<p class="sub">+${TODAY.length - 6}</p>` : ''}</section>`;
+}
+function nextCard() {
+  const L = S.todo(cur, 'owner'), x = L[0];
+  if (x.ok) return `<section class="card nxcard ok"><span class="nx-ico k-done" aria-hidden="true"><svg viewBox="0 0 24 24">${NXI.done}</svg></span><div><b>${esc(x.txt)}</b><small>${esc(x.sub)}</small></div></section>`;
+  return `<section class="card nxcard"><small class="nx-lab">${t('nxT')}</small><div class="nx-main"><span class="nx-ico k-${x.k}${x.late ? ' late' : ''}" aria-hidden="true"><svg viewBox="0 0 24 24">${NXI[x.k]}</svg></span><div><b>${esc(x.txt)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div></div><button class="primary nx-btn" data-nx="0">${esc(x.btn)}</button>
+  ${L.slice(1, 3).map((y, i) => `<button class="nx-more" data-nx="${i + 1}"><span class="nx-ico sm k-${y.k}" aria-hidden="true"><svg viewBox="0 0 24 24">${NXI[y.k]}</svg></span><span>${esc(y.txt)}</span><span aria-hidden="true">›</span></button>`).join('')}</section>`;
+}
+function runTodo(x, b) {
+  if (!x || !x.go) return;
+  if (b && (!cur || cur.project.id !== b.project.id || view !== 'project')) { ctab = x.go.tab || 'dash'; openProject(b.project.id); }
+  else { ctab = x.go.tab || ctab; render(); scrollTo(0, 0); }
+  if (x.go.act === 'pay') return paySheet(x.go.id || null);
+  if (x.go.act === 'step') return stepDone(x.go.id);
+  if (window.SonecQuick) SonecQuick.focus(x.go.sel || '');
+}
+// ---- Terminar un paso, y despues: foto y avisar al cliente ----
+async function stepDone(id, done = true) {
+  const st = cur.steps.find(s => s.id === id); if (!st) return;
+  const prev = !!st.done; st.done = done; render();
+  try { await API.update('steps', id, { done }); } catch (er) { st.done = prev; render(); return fail(er); }
+  if (done) afterSheet('step', st);
+}
+function waLink(p, text) {
+  const d = (p.client_phone || '').replace(/\D/g, ''), ph = d.length === 10 ? '1' + d : d;
+  return ph ? `https://wa.me/${ph}?text=${encodeURIComponent(text)}` : '';
+}
+function afterSheet(kind, data) {
+  const p = cur.project, who = (p.client_name || '').replace(/\s*\(.*\)\s*$/, '').split(' ')[0] || '', link = clientLink(p);
+  const msg = kind === 'step' ? t('waStep').replace('{n}', who).replace('{s}', data.title || '').replace('{l}', link) : t('waPay').replace('{n}', who).replace('{a}', m0(data.amount)).replace('{l}', link);
+  const wa = waLink(p, msg.replace(/\s+,/, ','));
+  const el = document.createElement('div'); el.className = 'insheet aftsheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'af-h');
+  el.innerHTML = `<div class="in-box"><div class="af-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-9"/></svg></div><h2 id="af-h">${esc(kind === 'step' ? t('afStep').replace('{s}', data.title || '') : t('afPay').replace('{a}', m0(data.amount)))}</h2>
+    <div class="af-acts">${kind === 'step' ? `<button class="bigact" data-af="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>${t('afPhoto')}</b><small>${t('afPhotoSub')}</small></span></button>` : ''}
+    ${wa ? `<a class="bigact wa" href="${esc(wa)}" target="_blank" rel="noopener" data-af="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg><span><b>${t('afWa').replace('{n}', esc(who || t('client')))}</b><small>${t('afWaSub')}</small></span></a>` : `<p class="sub">${t('afNoPhone')}</p>`}</div>
+    <div class="in-acts"><button class="btn2" data-af="close">${t('afDone')}</button></div></div>`;
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 180); };
+  el.addEventListener('click', e => { const b = e.target.closest('[data-af]'); if (e.target === el) return close(); if (!b) return;
+    if (b.dataset.af === 'photo') { close(); ctab = 'progress'; render(); setTimeout(() => { const n = $('#nu'); if (n) { n.value = t('afPhotoText').replace('{s}', data.title || ''); n.scrollIntoView({ block: 'center' }); n.focus({ preventScroll: true }); } const f = $('#nuf'); if (f) f.closest('label').classList.add('qhit'); }, 80); }
+    else close(); });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.body.appendChild(el); setTimeout(() => { const f = el.querySelector('.bigact'); f && f.focus(); }, 60);
 }
 function leadsView() {
   const all = openLeads();
@@ -240,7 +291,7 @@ function catBars(c) {
 function cDash() {
   const c = S.calc(cur);
   const banner = stOf(cur.project) === 'estimate_accepted' && !cur.documents.some(x => x.kind === 'contract' && x.status !== 'void') ? `<div class="card" style="border-color:var(--cu);display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="flex:1 1 260px">${t('contractBanner')}</b><button class="primary" data-ctab="docs">${t('goDocs')}</button></div>` : '';
-  return banner + reviewCard(cur.project) + `<div class="bigacts"><button class="bigact pay" data-paysheet="${(c.ms.find(m => m.st === 'next' || m.st === 'partial') || {}).id || ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><b>${t('logPayBtn')}</b><small>${c.bal > 0 ? t('stillDue').replace('{a}', m0(c.bal)) : t('paidFull')}</small></span></button><button class="bigact exp" data-goexp><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span><b>${t('qaExpense')}</b><small>${t('qaExpenseSub')}</small></span></button></div>
+  return nextCard() + banner + reviewCard(cur.project) + `<div class="bigacts"><button class="bigact pay" data-paysheet="${(c.ms.find(m => m.st === 'next' || m.st === 'partial') || {}).id || ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><b>${t('logPayBtn')}</b><small>${c.bal > 0 ? t('stillDue').replace('{a}', m0(c.bal)) : t('paidFull')}</small></span></button><button class="bigact exp" data-goexp><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span><b>${t('qaExpense')}</b><small>${t('qaExpenseSub')}</small></span></button></div>
   <section class="card sum"><div class="sts">${stat(t('receivable'), c.bal)}${stat(t('profit'), c.profit, c.profit < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contract'), c.tot)}${line(t('collected'), c.paid)}${line(t('budget'), c.bud)}${line(t('spent'), c.spent, '', (c.bud ? Math.round(c.spent / c.bud * 100) : 0) + '%')}${line(t('left'), c.left, c.left < 0 ? 'neg' : '')}</div>${shareFold(shareOf(c), 'share-p')}</section>
   <div class="cols"><div class="card"><h2>${t('byCat')}</h2>${catBars(c)}</div><div class="card"><h2>${t('recent')}</h2>${expSorted().slice(0, 6).map(e => `<div class="mat"><div><b>${esc(e.description)}</b><small>${fdate(e.spent_on)} · ${esc(e.vendor)} · ${esc(catName(e.budget_id))}</small></div><span class="n">${money(e.amount)}</span></div>`).join('') || `<p class="sub">${t('none')}</p>`}</div></div>`;
 }
@@ -269,7 +320,7 @@ async function billDoc(type, id) {
   await S.docs.download('invoice', snap); S.toast(t('docMade'));
 }
 // ---- Pagos: calendario con colores, pago completo o parcial, a donde va el dinero y recibo guardado ----
-let msEdit = false;
+let msEdit = false, stepEdit = false;
 const PAYM = ['Zelle', 'Efectivo', 'Cheque', 'Transferencia', 'Tarjeta', 'Otro'];
 const PAYM_EN = { Efectivo: 'Cash', Cheque: 'Check', Transferencia: 'Bank transfer', Tarjeta: 'Card', Otro: 'Other' };
 const payM = m => S.L === 'en' ? (PAYM_EN[m] || m) : m;
@@ -334,7 +385,7 @@ function paySheet(msId) {
     const [mt, lb] = split();
     try {
       const row = await API.insert('payments', { project_id: cur.project.id, milestone_id: m ? m.id : null, amount: a, paid_on: $e('#ps-date').value || S.today(), method: (el.querySelector('[name=ps-m]:checked') || {}).value || '', material_amount: mt, labor_amount: lb, note: $e('#ps-note').value.trim() });
-      cur.payments.push(row); close(); render();
+      cur.payments.push(row); close(); render(); afterSheet('pay', row);
       try { // recibo guardado (completo o parcial)
         const file = await receiptFile(row);
         if (file) { const up = await API.update('payments', row.id, { receipt_file: file }); Object.assign(row, up); render(); }
@@ -365,8 +416,9 @@ function cProgress() {
   return `<div class="card"><h2>${t('updates')}</h2><label>${t('newUpd')}<textarea id="nu" rows="3"></textarea></label>
   <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><label class="btn2 drop" style="margin:0;color:var(--ink)">${t('addPhotos')}<input id="nuf" type="file" accept="image/*" multiple></label><span id="nuc" class="sub" style="margin:0">${pending.length ? pending.length + ' ' + t('photosSel') : ''}</span><button class="primary" data-post>${t('postUpd')}</button></div>
   ${cur.updates.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).map(u => `<div class="upd" style="margin-top:16px"><small>${fdate(u.created_at)}</small><div class="row" style="grid-template-columns:minmax(0,1fr) 44px;border:0;padding:4px 0">${fld('updates', u, 'body')}${del('updates', u.id)}</div>${S.photos(u.photos)}</div>`).join('')}</div>
-  <div class="card"><h2>${t('steps')}</h2><p class="sub">${c.sd} / ${cur.steps.length} · ${c.pct}%</p><div class="bar"><i style="width:${c.pct}%"></i></div>
-  ${sorted('steps').map(s => `<div class="row r-step">${chk('steps', s, 'done', t('f_done') + ': ' + (s.title || ''))}${fld('steps', s, 'title', 'text', 'tt')}${fld('steps', s, 'due_date', 'date', 'd')}${del('steps', s.id)}</div>`).join('')}<button class="add" data-add="steps">${t('addStep')}</button></div>`;
+  <div class="card"><div class="cardhead"><h2>${t('steps')}</h2><button class="btn2 sm" data-stepedit aria-pressed="${stepEdit}">${stepEdit ? t('doneEdit') : t('edit')}</button></div><p class="sub">${c.sd} / ${cur.steps.length} · ${c.pct}%</p><div class="bar"><i style="width:${c.pct}%"></i></div>
+  ${stepEdit ? sorted('steps').map(s => `<div class="row r-step">${chk('steps', s, 'done', t('f_done') + ': ' + (s.title || ''))}${fld('steps', s, 'title', 'text', 'tt')}${fld('steps', s, 'due_date', 'date', 'd')}${del('steps', s.id)}</div>`).join('') + `<button class="add" data-add="steps">${t('addStep')}</button>`
+    : `<ul class="checklist">${(() => { const ss = sorted('steps'), nx = ss.find(s => !s.done); return ss.map(s => `<li><button class="ckrow${s.done ? ' done' : ''}${nx && nx.id === s.id ? ' cur' : ''}" data-stepdone="${s.id}" data-id="${s.id}" aria-pressed="${!!s.done}"><span class="ckbox" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-9"/></svg></span><span class="ck-t"><b>${esc(s.title || '·')}</b>${s.due_date ? `<small class="${!s.done && s.due_date < S.today() ? 'late' : ''}">${fdate(s.due_date)}</small>` : ''}</span>${nx && nx.id === s.id ? `<span class="ck-now">${t('ckNow')}</span>` : ''}</button></li>`).join(''); })()}</ul>${cur.steps.length ? '' : `<button class="add" data-stepedit>${t('addStep')}</button>`}`}</div>`;
 }
 function cMats() {
   const c = S.calc(cur);
@@ -657,6 +709,10 @@ app.addEventListener('submit', async e => {
 app.addEventListener('click', async e => {
   if (window.SonecQuick && SonecQuick.click(e)) return;
   const b = e.target.closest('button'); if (!b || (b.type === 'submit' && b.form) || b.dataset.busy) return; const d = b.dataset;
+  if (d.td) { const x = TODAY[+d.td]; if (x) runTodo(x, x.b); return; }
+  if (d.nx) { const x = S.todo(cur, 'owner')[+d.nx]; if (x) runTodo(x, null); return; }
+  if (d.stepdone) { const st = cur.steps.find(s => s.id === d.stepdone); if (st) stepDone(st.id, !st.done); return; }
+  if ('stepedit' in d) { stepEdit = !stepEdit; render(); return; }
   if ('goexp' in d) { ctab = 'money'; render(); window.scrollTo(0, 0); setTimeout(() => { const f = $('#xe-desc'); if (f) { f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); } }, 80); return; }
   if ('paysheet' in d) { paySheet(d.paysheet || null); return; }
   if ('msedit' in d) { msEdit = !msEdit; render(); return; }

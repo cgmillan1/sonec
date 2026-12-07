@@ -22,7 +22,7 @@
   const A = {
     photo: { tab: 'progress', sel: '#nu', w: ['foto', 'fotos', 'imagen', 'avance', 'avances', 'actualiz', 'photo', 'picture', 'pic', 'update', 'progress'] },
     expense: { tab: 'money', sel: '#xe-desc', w: ['gasto', 'gastos', 'gaste', 'recibo', 'recibos', 'factura', 'compre', 'expense', 'receipt', 'spent', 'bought'] },
-    done: { tab: 'progress', sel: '.r-step', w: ['termin', 'listo', 'lista', 'complet', 'paso', 'pasos', 'etapa', 'acab', 'finish', 'done', 'complete', 'step'] },
+    done: { tab: 'progress', sel: '.ckrow.cur', w: ['termin', 'listo', 'lista', 'complet', 'paso', 'pasos', 'etapa', 'acab', 'finish', 'done', 'complete', 'step'] },
     change: { tab: 'changes', sel: '[data-add=change_orders]', w: ['cambio', 'cambios', 'extra', 'adicional', 'change', 'changes'] },
     pay: { tab: 'pays', sel: '.mscard.st-partial [data-paysheet], .mscard.st-next [data-paysheet]', w: ['pago', 'pagos', 'pago', 'cobr', 'abono', 'anticipo', 'deposit', 'payment', 'paid', 'pay', 'collect'] },
     mats: { tab: 'materials', sel: '.r-mat2', w: ['material', 'materiales', 'materials', 'shopping', 'comprar'] },
