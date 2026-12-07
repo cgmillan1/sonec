@@ -721,3 +721,25 @@ button.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;z-
 .ps-cust{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.ps-cust input{font-size:16px}
 .ps-splitp{margin:10px 0 0;font-size:14px}
 .psheet .grid2{margin-top:14px}.psheet .grid2 input{font-size:16px}
+/* ---- acciones rapidas y voz ---- */
+.qa{padding:16px}
+.qa h2{margin:0 0 12px;font-size:19px}
+.micbtn{display:flex;width:100%;justify-content:center;margin-top:10px;align-items:center;gap:10px;min-height:52px;padding:0 16px;border:0;border-radius:999px;background:var(--cu);color:#fff;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(201,104,46,.35)}
+.micbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa-grid button{display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;line-height:1.2;text-align:start}
+.qa-grid button:active{transform:scale(.98)}
+.qa-grid svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--cu);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qa-sm{margin:4px 0 14px}
+.qpick{display:grid;gap:8px;margin:4px 0 16px;max-height:50vh;overflow:auto}
+.qpick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-align:start}
+.qpick b{font-size:16px}.qpick small{color:var(--mute)}
+.qmic{width:72px;height:72px;margin:4px auto 6px;border-radius:50%;display:grid;place-items:center;background:var(--cu);color:#fff}
+.qmic svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.qmic.on{animation:qpulse 1.4s ease-out infinite}
+@keyframes qpulse{0%{box-shadow:0 0 0 0 rgba(201,104,46,.55)}100%{box-shadow:0 0 0 22px rgba(201,104,46,0)}}
+.qsheet h2{text-align:center}.qsaid{text-align:center;min-height:44px}
+.qtype{display:flex;gap:8px;margin:6px 0 14px}.qtype input{flex:1;min-width:0;font-size:16px;min-height:48px}.qtype .primary{min-height:48px;padding:0 18px}
+.qhit{animation:qhit 1.6s ease-out}
+@keyframes qhit{0%,30%{box-shadow:0 0 0 3px var(--cu)}100%{box-shadow:0 0 0 3px transparent}}
+@media(prefers-reduced-motion:reduce){.qmic.on,.qhit{animation:none}.qhit{box-shadow:0 0 0 3px var(--cu)}}
