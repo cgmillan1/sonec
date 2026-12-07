@@ -75,6 +75,7 @@ function home() {
   return topbar() + `<main class="withnav"><div class="wrap">
   <div class="secthead"><h1>${t('projects')}</h1>${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div>
   ${creating ? newForm() : ''}
+  ${B.length && !creating && window.SonecQuick ? SonecQuick.home() : ''}
   ${leadBits.length ? `<button class="leadban${nStale ? ' hot' : ''}" data-nav="leads"><span class="lb-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO.leads}</svg></span><span><b>${t('hLeadsT')}</b><small>${leadBits.join(' · ')}</small></span><span aria-hidden="true" class="lb-go">›</span></button>` : ''}
   <div class="homegrid">${B.length ? `<section class="card sum"><div class="sts">${stat(t('receivable'), sum('bal'))}${stat(t('profit'), sum('profit'), sum('profit') < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contracts'), sum('tot'))}${line(t('collected'), sum('paid'))}${line(t('spent'), sum('spent'))}</div>${(() => { const sh = cs.map(shareOf), tot = k => sh.reduce((x, y) => x + y[k], 0); return shareFold({ s: tot('s'), earned: tot('earned'), pending: tot('pending'), after: tot('after') }); })()}</section>` : ''}
   ${up.length ? `<div class="card week"><h2>${t('uiNeeds')}</h2><ul>${up.slice(0, 5).map(s => `<li><time style="${s.late ? 'color:#d0503a' : ''}">${new Date(s.due_date + 'T12:00').toLocaleDateString(S.L === 'en' ? 'en-US' : 'es-MX', { month: 'short', day: 'numeric' })}</time><div><b>${esc(s.title)}</b><small>${esc(s.pt)}</small></div></li>`).join('')}</ul></div>` : ''}</div>
@@ -581,6 +582,7 @@ app.addEventListener('submit', async e => {
 });
 
 app.addEventListener('click', async e => {
+  if (window.SonecQuick && SonecQuick.click(e)) return;
   const b = e.target.closest('button'); if (!b || (b.type === 'submit' && b.form) || b.dataset.busy) return; const d = b.dataset;
   if ('inshow' in d) { S.installSheet('admin', true); return; }
   if (d.cgroup) { const k = lastInGroup[d.cgroup] || TABGROUPS[d.cgroup][0]; return S.vt ? S.vt(() => { ctab = k; render(); window.scrollTo(0, 0); }) : (ctab = k, render(), window.scrollTo(0, 0)); }
@@ -745,6 +747,14 @@ async function makeSample() {
   B.unshift(b); return pid;
 }
 
+/* ---------- acciones rapidas y voz (quick.js) ---------- */
+if (window.SonecQuick) {
+  SonecQuick.ctx = () => B;
+  SonecQuick.go = dest => {
+    if (dest.nav) { if (dest.nav === 'settings') loadStripe(); view = dest.nav; cur = null; creating = false; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); return scrollTo(0, 0); }
+    ctab = dest.tab || 'dash'; openProject(dest.project); SonecQuick.focus(dest.sel);
+  };
+}
 /* ---------- start ---------- */
 (async function boot() {
   if (!API.ready) { view = 'setup'; return render(); }
