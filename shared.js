@@ -366,3 +366,39 @@ Object.assign(SONEC.T.en, { inT: 'Put it on your home screen', inS: 'It opens li
   S.installCardOk = who => S.canInstall() && get('sonec-inst-' + who) !== 'never';
   S.installCardHide = who => set('sonec-inst-' + who, 'never');
 })();
+
+/* ---- "Lo que sigue": que falta en un proyecto, para el dueno o para el cliente ----
+   Devuelve una lista ordenada por importancia: { k, txt, sub, btn, go: {tab, sel, act} }.
+   La usan la tarjeta del Resumen, los Pendientes de hoy del inicio y el portal del cliente. */
+Object.assign(SONEC.T.es, { nxSign: 'Falta que {c} firme', nxSignSub: 'El contrato está enviado por DocuSign.', nxSignBtn: 'Ver estado', nxMsg: '{c} te escribió', nxMsgSub: '{n} sin leer', nxMsgBtn: 'Responder', nxCo: 'Cambio esperando aprobación', nxCoSub: '{t} · {a}', nxCoBtn: 'Ver cambio', nxPay: 'Toca cobrar {a}', nxPayBtn: 'Registrar pago', nxStep: 'Paso actual: {s}', nxStepLate: 'Atrasado: {s}', nxStepSub: '{d} de {n} pasos hechos', nxStepBtn: 'Marcar terminado', nxEst: 'Arma el estimado', nxEstSub: 'Todavía no tiene conceptos ni precio.', nxEstBtn: 'Ir al estimado', nxDone: 'Todo al día', nxDoneSub: 'No hay nada pendiente en este proyecto.', ncSign: 'Firma tu contrato', ncSignSub: 'Te llegó un correo de DocuSign. Revísalo y fírmalo desde ahí.', ncSignBtn: 'Ver cómo', ncCo: 'Revisa un cambio', ncCoSub: '{t} · {a}', ncCoBtn: 'Revisar y aprobar', ncPay: 'Paga la siguiente etapa', ncPaySub: '{l} · {a}', ncPayBtn: 'Pagar ahora', ncPayInfo: 'Próximo pago: {a}', ncPayInfoSub: '{l}', ncDone: 'Todo al día', ncDoneSub: 'Tu obra va al {p}%. Te avisamos cuando haya algo que necesitemos de ti.', ncT: 'Lo que necesitamos de ti', nxT: 'Lo que sigue' });
+Object.assign(SONEC.T.en, { nxSign: '{c} still needs to sign', nxSignSub: 'The contract was sent through DocuSign.', nxSignBtn: 'See status', nxMsg: '{c} wrote to you', nxMsgSub: '{n} unread', nxMsgBtn: 'Reply', nxCo: 'Change waiting for approval', nxCoSub: '{t} · {a}', nxCoBtn: 'See change', nxPay: 'Time to collect {a}', nxPayBtn: 'Log payment', nxStep: 'Current step: {s}', nxStepLate: 'Late: {s}', nxStepSub: '{d} of {n} steps done', nxStepBtn: 'Mark done', nxEst: 'Build the estimate', nxEstSub: 'It has no items or price yet.', nxEstBtn: 'Go to estimate', nxDone: 'All caught up', nxDoneSub: 'Nothing pending on this project.', ncSign: 'Sign your contract', ncSignSub: 'You got an email from DocuSign. Review and sign it there.', ncSignBtn: 'See how', ncCo: 'Review a change', ncCoSub: '{t} · {a}', ncCoBtn: 'Review and approve', ncPay: 'Pay the next stage', ncPaySub: '{l} · {a}', ncPayBtn: 'Pay now', ncPayInfo: 'Next payment: {a}', ncPayInfoSub: '{l}', ncDone: 'All caught up', ncDoneSub: 'Your project is {p}% done. We will let you know when we need something from you.', ncT: 'What we need from you', nxT: 'What\'s next' });
+(function () {
+  const S = SONEC, t = k => S.t(k), f = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] != null ? o[k] : '');
+  const usd = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(+n || 0);
+  const first = n => String(n || '').replace(/\s*\(.*\)\s*$/, '').split(' ')[0] || '';
+  S.todo = function (b, who, opt) {
+    opt = opt || {}; const p = b.project, c = S.calc(b), out = [], st = p.status, today = S.today();
+    const docsWaiting = (b.documents || []).filter(d => d.status === 'sent' && d.snapshot && d.snapshot.ds && !['completed', 'voided', 'declined'].includes(d.snapshot.ds.status));
+    const coPend = (b.change_orders || []).filter(x => x.status === 'pending');
+    const msn = c.ms.find(m => m.st === 'next' || m.st === 'partial');
+    const active = st === 'estimate_accepted' || st === 'progress' || st === 'done';
+    if (who === 'client') {
+      if (docsWaiting.length) out.push({ k: 'sign', txt: t('ncSign'), sub: t('ncSignSub'), btn: t('ncSignBtn'), go: { tab: 'docs' } });
+      coPend.forEach(x => out.push({ k: 'co', txt: t('ncCo'), sub: f(t('ncCoSub'), { t: x.title || '', a: usd(x.amount) }), btn: t('ncCoBtn'), go: { tab: 'changes' } }));
+      if (msn && active) out.push(opt.payOn ? { k: 'pay', txt: t('ncPay'), sub: f(t('ncPaySub'), { l: msn.label || '', a: usd(msn.left) }), btn: t('ncPayBtn'), go: { tab: 'pays', act: 'pay', id: msn.id } } : { k: 'payinfo', info: 1, txt: f(t('ncPayInfo'), { a: usd(msn.left) }), sub: f(t('ncPayInfoSub'), { l: msn.label || '' }), btn: '', go: { tab: 'pays' } });
+      if (!out.filter(x => !x.info).length) out.unshift({ k: 'done', ok: 1, txt: t('ncDone'), sub: f(t('ncDoneSub'), { p: c.pct }) });
+      return out;
+    }
+    const cl = first(p.client_name) || '·';
+    const un = (b.comments || []).filter(x => x.author === 'client' && !x.seen).length;
+    if (un) out.push({ k: 'msg', txt: f(t('nxMsg'), { c: cl }), sub: f(t('nxMsgSub'), { n: un }), btn: t('nxMsgBtn'), go: { tab: 'messages', sel: 'textarea' } });
+    if (docsWaiting.length) out.push({ k: 'sign', txt: f(t('nxSign'), { c: cl }), sub: t('nxSignSub'), btn: t('nxSignBtn'), go: { tab: 'docs' } });
+    coPend.forEach(x => out.push({ k: 'co', txt: t('nxCo'), sub: f(t('nxCoSub'), { t: x.title || '', a: usd(x.amount) }), btn: t('nxCoBtn'), go: { tab: 'changes' } }));
+    if (!(b.items || []).length) out.push({ k: 'est', txt: t('nxEst'), sub: t('nxEstSub'), btn: t('nxEstBtn'), go: { tab: 'estimate' } });
+    if (msn && active) out.push({ k: 'pay', txt: f(t('nxPay'), { a: usd(msn.left) }), sub: msn.label || '', btn: t('nxPayBtn'), go: { tab: 'pays', act: 'pay', id: msn.id } });
+    const steps = (b.steps || []).slice().sort((x, y) => (x.sort || 0) - (y.sort || 0)), cs = steps.find(s => !s.done);
+    if (cs && (st === 'progress' || st === 'estimate_accepted')) { const late = cs.due_date && cs.due_date < today; out.push({ k: 'step', late, txt: f(t(late ? 'nxStepLate' : 'nxStep'), { s: cs.title || '' }), sub: f(t('nxStepSub'), { d: steps.filter(s => s.done).length, n: steps.length }), btn: t('nxStepBtn'), go: { tab: 'progress', act: 'step', id: cs.id } }); }
+    if (!out.length) out.push({ k: 'done', ok: 1, txt: t('nxDone'), sub: t('nxDoneSub') });
+    return out;
+  };
+})();
