@@ -848,3 +848,25 @@ details.fold[open]>summary{margin-bottom:10px}
 .sp-bar{height:8px;margin:10px 0 6px;border-radius:99px;background:var(--line);overflow:hidden}.sp-bar i{display:block;height:100%;background:#b5541c}
 .sp-left{color:var(--mute);font-size:13px}.sp-left b{color:var(--ink)}.sp-left b.neg{color:#c23b2b}
 .sp-extra{margin:8px 0 0;font-size:13px;color:var(--mute)}
+
+/* Tus gastos (dic 2026): qué es, tres números, un botón grande, lista simple */
+.xintro{margin:0 4px 12px;color:var(--mute);font-size:15px}
+.xintro .linkbtn{font-size:15px;min-height:0;padding:0;vertical-align:baseline}
+.xnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.xnums small{display:block;color:var(--mute);font-size:13px}
+.xnums b{font:700 22px "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.xfold{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.xfold summary,.xbud summary,.xmore summary{cursor:pointer;font-weight:600;color:var(--cu2);min-height:40px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xbud summary{color:var(--ink)}.xbud summary small{font-weight:400}
+.xadd{width:100%;margin-bottom:18px}
+.xacts{display:flex;gap:10px}.xacts>*{flex:1;min-height:48px}
+.xphoto input[type=file]{min-height:52px;padding:12px;border:2px dashed var(--line);border-radius:12px;width:100%;background:var(--soft,transparent)}
+.xlh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.xrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.xrow:first-of-type{border-top:0}
+.xr-main{flex:1;min-width:0}.xr-main b{display:block}.xr-main small{color:var(--mute);font-size:13px}
+.xr-amt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.xfold summary::-webkit-details-marker,.xbud summary::-webkit-details-marker,.xmore summary::-webkit-details-marker{display:none}
+.xfold summary::after,.xbud summary b::after,.xmore summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:6px;transition:transform .2s}
+.xbud summary b::after{display:inline-block;vertical-align:3px}
+details[open]>summary::after,details[open]>summary b::after{transform:rotate(-135deg)}
