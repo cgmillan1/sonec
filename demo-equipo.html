@@ -202,7 +202,9 @@ const openOf = sid => S.entries.find(e => e.sub === sid && !e.out);
 // The demo's stand-in for the phone's geofence: start when inside a job, stop when outside
 function arrive(j, loc) { if (openOf(S.me)) return; S.entries.push({ id: 'e' + Date.now(), sub: S.me, job: j.id, in: new Date().toISOString(), out: null, how: 'auto', loc, note: '', fixed: false, paid: null }); toast(t('startedT', { j: short(j.name) })); }
 function leave() { const o = openOf(S.me); if (!o) return; o.out = new Date().toISOString();
-  if (hrs(o) < 2 / 60) S.entries = S.entries.filter(e => e !== o); // a stop under 2 minutes is a GPS blip, not work toast(t('stoppedT', { j: short(job(o.job).name) })); }
+  // a stop under 2 minutes is a GPS blip, not work
+  if (hrs(o) < 2 / 60) S.entries = S.entries.filter(e => e !== o);
+  toast(t('stoppedT', { j: short(job(o.job).name) })); }
 
 let watchId = null, outsideCount = 0;
 function startGps() {
