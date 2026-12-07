@@ -656,3 +656,6 @@ grant execute on function public.client_siblings(text) to anon, authenticated;
 -- correo del dueno en private_config.admin_pin_email, 5 intentos malos por direccion cada 15 min y 30 por hora en total.
 -- La Edge Function pin-login (verify_jwt off) llama pin_check y devuelve un enlace de un solo uso que el navegador canjea con verifyOtp.
 -- Cambiar el PIN: update private_config set value = extensions.crypt('NUEVO', extensions.gen_salt('bf',10)) where key='admin_pin_hash';
+
+-- v11 (dic 2026): settings.whatsapp (numero solo de WhatsApp; phone = numero principal para llamar).
+-- client_project devuelve contact.whatsapp. El portal: Llamar usa phone, WhatsApp usa whatsapp (o phone si esta vacio).

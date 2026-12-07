@@ -93,7 +93,7 @@ function leadsView() {
 }
 function settingsView() {
   return topbar() + `<main class="withnav ed"><div class="wrap"><div class="secthead"><h1>${t('navSettings')}</h1></div>
-  <section class="card"><h2>${t('uiCompanyData')}</h2><div class="grid2" style="margin-top:12px"><label>${t('company')}${fld('settings', settings, 'company')}</label><label>${t('cname')}${fld('settings', settings, 'contact_name')}</label><label>${t('phone')}${fld('settings', settings, 'phone', 'tel')}</label><label>${t('email')}${fld('settings', settings, 'email', 'email')}</label><label>${t('sharePct')}${fld('settings', { ...settings, share_pct: pct() }, 'share_pct', 'number')}</label></div><p class="hint">${t('shareHint')}</p></section>
+  <section class="card"><h2>${t('uiCompanyData')}</h2><div class="grid2" style="margin-top:12px"><label>${t('company')}${fld('settings', settings, 'company')}</label><label>${t('cname')}${fld('settings', settings, 'contact_name')}</label><label>${t('phone')}${fld('settings', settings, 'phone', 'tel')}</label><label>WhatsApp${fld('settings', settings, 'whatsapp', 'tel')}</label><label>${t('email')}${fld('settings', settings, 'email', 'email')}</label><label>${t('sharePct')}${fld('settings', { ...settings, share_pct: pct() }, 'share_pct', 'number')}</label></div><p class="hint">${t('shareHint')}</p></section>
   <section class="card"><h2>${t('setPhone')}</h2>
     ${pushSt === 'on' ? `<p class="okline">✓ ${t('pushIsOn')}</p>` : pushSt === 'unsupported' ? `<p class="sub">${t('pushNo')}</p>` : `<p class="sub">${t('pushS')}</p><div class="acts"><button class="primary" data-push>${t('pushOn')}</button></div>`}
     ${S.canInstall && S.canInstall() ? `<div class="inst"><img src="icon-180.png" alt="" width="44" height="44"><div><b>${t('inT')}</b><p class="sub" style="margin:2px 0 6px">${t(/iPhone|iPad/.test(navigator.userAgent) ? 'inSAdmin' : 'inS')}</p><button class="btn2" data-inshow>${t('inHow')}</button></div></div>` : ''}
@@ -327,7 +327,7 @@ function cDocs() {
     ${x.status === 'signed' ? `<div class="grid2" style="margin-top:10px"><label>${t('signedBy')}${fld('documents', x, 'signed_by')}</label><label>${t('signedOn')}${fld('documents', x, 'signed_on', 'date')}</label></div>` : ''}</div>`).join('') || `<p class="sub">${t('none')}</p>`}</div>
   <div class="card"><h2>${t('contractData')}</h2><p class="sub">${t('contractDataSub')}</p><div class="grid2" style="margin-top:12px">
   <label>${t('legalName')}${fld('settings', settings, 'legal_name')}</label><label>${t('licenseNo')}${fld('settings', settings, 'license_no')}</label>
-  <label>${t('bizAddress')}${fld('settings', settings, 'address')}</label><label>${t('phone')}${fld('settings', settings, 'phone', 'tel')}</label></div>
+  <label>${t('bizAddress')}${fld('settings', settings, 'address')}</label><label>${t('phone')}${fld('settings', settings, 'phone', 'tel')}</label><label>WhatsApp${fld('settings', settings, 'whatsapp', 'tel')}</label></div>
   <div class="grid2"><label>${t('revUrl')}${fld('settings', settings, 'review_url', 'url')}</label><label>${t('notifyEmail')}${fld('settings', settings, 'notify_email', 'email')}</label></div><p class="hint">${t('revUrlHint')} ${t('notifyHint')}</p>
   <label>${t('warranty')}${ta('settings', settings, 'warranty')}</label><p class="hint">${t('warrantyHint')}</p>
   <label style="margin-top:12px">${t('extraTerms')}${ta('settings', settings, 'extra_terms', 4)}</label>
