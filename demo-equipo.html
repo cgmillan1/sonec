@@ -139,6 +139,20 @@ details[open].card>summary::after{transform:rotate(-135deg)}
 .btn.arrive{min-height:72px;font-size:21px;display:flex;gap:10px;align-items:center;justify-content:center;border-radius:18px;margin:0 0 12px}
 .btn.arrive svg{width:26px;height:26px}
 .hero .big{font-variant-numeric:tabular-nums}
+
+.bosshero{display:block}.bosshero h2{margin:4px 0 10px}
+.tile.nav.on{border-color:var(--cu);box-shadow:0 0 0 2px var(--cu) inset}.tile.nav.on .ic{background:var(--cu);color:#fff}
+.tile.nav .v{font-size:24px}
+.row3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row3 select{width:auto;max-width:55%;min-height:44px}
+.prow{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;cursor:pointer;padding:12px 0;border-top:1px solid var(--line);min-height:64px}
+.prow:first-child{border-top:0}.prow:focus-visible{outline:3px solid var(--cu2);border-radius:10px}
+.prow .pill{font-size:12px;padding:1px 8px}
+.av.st-on{background:#1f8a4c;box-shadow:0 0 0 3px var(--okbg)}.av.st-left{background:#6b6a66}.av.st-none{background:light-dark(#d8d4ce,#3a3a40);color:var(--ink)}
+.livec{color:var(--ok);font-size:17px}
+.crew{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chipav{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px;font-size:14px}
+.av.sm{width:24px;height:24px;font-size:12px}
 </style>
 </head>
 <body>
@@ -146,9 +160,13 @@ details[open].card>summary::after{transform:rotate(-135deg)}
 <input type="file" id="picker" accept="image/*" multiple hidden>
 <script>
 (() => {
-const KEY = 'sonec-demo-equipo-v6';
+const KEY = 'sonec-demo-equipo-v7';
 const T = {
 es: {
+  toPay: 'Por pagar', nothingToPay: 'No hay nada por pagar.', houseTag: 'Tu casa',
+  teamNow: 'Tu equipo ahora', workingN: '{n} trabajando ahora', workingN1: '1 trabajando ahora', mapL: 'Mapa de las obras con la gente que está en cada una', tTeam: 'Equipo', tTeamS: 'trabajando', tWeek: 'Semana', tWeekS: 'horas esta semana', tPay: 'Pagos', tPayS: 'por pagar', tJobs: 'Obras', tJobsS: 'activas',
+  whoWhere: '¿Dónde está cada uno?', filterJob: 'Filtrar por obra', allJobs: 'Todas las obras', tapPerson: 'Toca a alguien para ver su día: ubicación, fotos y pasos.', leftAt: 'Se fue {t}', notYet: 'No ha llegado hoy', atJob: 'en la obra', awayJob: 'lejos',
+  workingAt: 'trabajando en {j}', seeWeek: 'Ver su semana', showWho: 'Ver a', everyone: 'Todos', payBtn: 'Pagar', payHelp: 'Todo lo enviado que falta pagar, por persona.', nowN: '{n} ahí ahora', nowN1: '1 ahí ahora', lastStep: 'último: {s} ({n})', openMap: 'Abrir en el mapa',
   testMode: 'Modo de prueba', testOnly: 'solo en el demo', modeSim: 'Simular', modeReal: 'Mi GPS real', simHelp2: '', simWhere: 'Simular que estoy en:', myJobs: 'Tus obras', perJob: 'Por obra', realHelp: 'Usa tu ubicación de verdad. Si estás en una de tus 2 obras (tu casa es una), el reloj empieza solo. Al alejarte más de 150 m, para solo.', realNeedHouse: 'Primero párate en tu casa y toca "Poner la casa de prueba donde estoy".', simLeave: 'Simular que me fui',
   arriveQ: '¿Llegaste a la obra?', arriveHelp: 'Toca el botón cuando llegues. La app revisa tu ubicación y empieza a contar.', arriveBtn: 'Llegué a la obra', backBtn: 'Volví a la obra', doneToday: 'Terminaste por hoy', doneTodayHelp: 'Revisa fotos y pasos, y envía tu día.', stopNow: 'Terminar ahora', seeTime: 'Ver mis horas de hoy o agregar material', notThere: 'No estás en ninguna obra. La más cerca, {j}, está a {d}.',
   setHouseFirst: 'Primero pon la casa de prueba donde estás (abajo, en Solo para probar).', houseT: 'Casa de prueba', houseHow: 'Párate en tu casa y toca el botón. La app guarda ese punto solo en este celular. Después elige GPS real y el tiempo empieza solo.', houseSet: 'Ya está guardada en este celular. Elige GPS real abajo y camina 2 cuadras para ver cómo se detiene.', houseBtn: 'Poner la casa de prueba donde estoy', houseAgain: 'Volver a ponerla donde estoy', houseDone: 'Listo. La casa de prueba quedó donde estás.', noSpot: 'sin ubicación todavía',
@@ -179,6 +197,10 @@ es: {
   methods: ['Zelle', 'Efectivo', 'Cheque', 'Transferencia'], sample: 'Foto de ejemplo'
 },
 en: {
+  toPay: 'To pay', nothingToPay: 'Nothing to pay.', houseTag: 'Your house',
+  teamNow: 'Your team now', workingN: '{n} working now', workingN1: '1 working now', mapL: 'Map of the jobs with the people at each one', tTeam: 'Team', tTeamS: 'working', tWeek: 'Week', tWeekS: 'hours this week', tPay: 'Payments', tPayS: 'to pay', tJobs: 'Jobs', tJobsS: 'active',
+  whoWhere: 'Where is everyone?', filterJob: 'Filter by job', allJobs: 'All jobs', tapPerson: 'Tap someone to see their day: location, photos and steps.', leftAt: 'Left {t}', notYet: "Hasn't arrived today", atJob: 'at the job', awayJob: 'away',
+  workingAt: 'working at {j}', seeWeek: 'See their week', showWho: 'Show', everyone: 'Everyone', payBtn: 'Pay', payHelp: 'Everything sent and not paid yet, by person.', nowN: '{n} there now', nowN1: '1 there now', lastStep: 'last: {s} ({n})', openMap: 'Open in maps',
   testMode: 'Test mode', testOnly: 'demo only', modeSim: 'Simulate', modeReal: 'My real GPS', simHelp2: '', simWhere: 'Simulate that I am at:', myJobs: 'Your jobs', perJob: 'By job', realHelp: 'Uses your real location. At one of your 2 jobs (your house is one), the clock starts by itself. More than 150 m away, it stops by itself.', realNeedHouse: 'First stand at your house and tap "Put the test house where I am".', simLeave: 'Simulate that I left',
   arriveQ: 'Did you get to the job?', arriveHelp: 'Tap the button when you arrive. The app checks your location and starts counting.', arriveBtn: 'I arrived at the job', backBtn: 'I went back to the job', doneToday: "You're done for today", doneTodayHelp: 'Check photos and steps, then send your day.', stopNow: 'Finish now', seeTime: "See today's hours or add materials", notThere: "You're not at any job. The closest, {j}, is {d} away.",
   setHouseFirst: 'First set the test house where you are (below, in For testing only).', houseT: 'Test house', houseHow: 'Stand at your house and tap the button. The app saves that spot only on this phone. Then pick Real GPS and time starts by itself.', houseSet: 'Saved on this phone. Pick Real GPS below and walk 2 blocks to see it stop.', houseBtn: 'Put the test house where I am', houseAgain: 'Set it again where I am', houseDone: 'Done. The test house is where you are.', noSpot: 'no location yet',
@@ -222,14 +244,14 @@ function seed() {
   const now = new Date(), mon = monday(now), prev = new Date(mon.getTime() - 7 * DAY);
   const st = (arr, n) => arr.map((name, i) => ({ id: 'p' + i + Math.random().toString(36).slice(2, 6), name, done: null }));
   const jobs = [
-    { id: 'j1', name: 'Remodelación Lehi (ejemplo)', addr: '2100 N Center St, Lehi, UT', lat: 40.4167, lng: -111.8507, r: R, steps: st(['Demolición', 'Plomería y eléctrico', 'Colgar drywall', 'Tape y textura', 'Pintura', 'Limpieza final']) },
-    { id: 'j2', name: 'Baño Draper (ejemplo)', addr: '12300 S Fort St, Draper, UT', lat: 40.5247, lng: -111.8638, r: R, steps: st(['Quitar tina vieja', 'Plomería nueva', 'Drywall de baño', 'Azulejo', 'Instalar regadera y vanity']) },
-    { id: 'j3', name: 'Cocina Salt Lake (ejemplo)', addr: '1300 E 2100 S, Salt Lake City, UT', lat: 40.7253, lng: -111.8535, r: R, steps: st(['Quitar gabinetes', 'Pintura de paredes', 'Gabinetes nuevos', 'Cubierta', 'Backsplash']) },
-    { id: 'j4', name: 'Sótano West Valley (ejemplo)', addr: '3600 S Constitution Blvd, West Valley City, UT', lat: 40.6956, lng: -112.0001, r: R, steps: st(['Marcos de paredes', 'Eléctrico', 'Aislamiento', 'Drywall', 'Tape y textura', 'Piso', 'Pintura']) },
-    { id: 'j5', name: 'Terraza Provo (ejemplo)', addr: '500 N University Ave, Provo, UT', lat: 40.2400, lng: -111.6585, r: R, steps: st(['Quitar terraza vieja', 'Bases de concreto', 'Estructura', 'Piso de composite', 'Barandal']) },
+    { id: 'j1', tag: 'Lehi', name: 'Remodelación Lehi (ejemplo)', addr: '2100 N Center St, Lehi, UT', lat: 40.4167, lng: -111.8507, r: R, steps: st(['Demolición', 'Plomería y eléctrico', 'Colgar drywall', 'Tape y textura', 'Pintura', 'Limpieza final']) },
+    { id: 'j2', tag: 'Draper', name: 'Baño Draper (ejemplo)', addr: '12300 S Fort St, Draper, UT', lat: 40.5247, lng: -111.8638, r: R, steps: st(['Quitar tina vieja', 'Plomería nueva', 'Drywall de baño', 'Azulejo', 'Instalar regadera y vanity']) },
+    { id: 'j3', tag: 'SLC', name: 'Cocina Salt Lake (ejemplo)', addr: '1300 E 2100 S, Salt Lake City, UT', lat: 40.7253, lng: -111.8535, r: R, steps: st(['Quitar gabinetes', 'Pintura de paredes', 'Gabinetes nuevos', 'Cubierta', 'Backsplash']) },
+    { id: 'j4', tag: 'W. Valley', name: 'Sótano West Valley (ejemplo)', addr: '3600 S Constitution Blvd, West Valley City, UT', lat: 40.6956, lng: -112.0001, r: R, steps: st(['Marcos de paredes', 'Eléctrico', 'Aislamiento', 'Drywall', 'Tape y textura', 'Piso', 'Pintura']) },
+    { id: 'j5', tag: 'Provo', name: 'Terraza Provo (ejemplo)', addr: '500 N University Ave, Provo, UT', lat: 40.2400, lng: -111.6585, r: R, steps: st(['Quitar terraza vieja', 'Bases de concreto', 'Estructura', 'Piso de composite', 'Barandal']) },
     // Test job with no address stored: the phone sets it on the spot, so no home address goes into this public page
     // Cristian's house, added at his request so he can test with his real location
-    { id: 'j0', name: 'Casa de Cristian (prueba)', addr: '7164 W Hikers Pass Dr, West Jordan, UT', lat: 40.596115, lng: -112.040054, r: R, test: true, steps: st(['Llegar y comprobar ubicación', 'Foto del frente de la casa', 'Foto del garaje', 'Marcar este paso desde la casa', 'Salir caminando 2 cuadras']) }
+    { id: 'j0', tag: 'Tu casa', name: 'Casa de Cristian (prueba)', addr: '7164 W Hikers Pass Dr, West Jordan, UT', lat: 40.596115, lng: -112.040054, r: R, test: true, steps: st(['Llegar y comprobar ubicación', 'Foto del frente de la casa', 'Foto del garaje', 'Marcar este paso desde la casa', 'Salir caminando 2 cuadras']) }
   ];
   const done = (jid, i, by, iso) => { jobs.find(j => j.id === jid).steps[i].done = { by, at: iso }; };
   const subs = [
@@ -263,7 +285,7 @@ function seed() {
   add('s1', 'j0', at(prev, 5, 8, 0), at(prev, 5, 12, 30)); sent['s1|' + dkey(at(prev, 5, 12))] = at(prev, 5, 12, 40);
   done('j0', 0, 's1', at(prev, 3, 9)); pic('s1', 'j0', at(prev, 3, 10), 160);
   done('j5', 0, 's4', at(prev, 0, 14)); done('j5', 1, 's4', at(prev, 2, 15)); done('j4', 0, 's2', at(prev, 1, 12)); pic('s4', 'j5', at(prev, 2, 14), 90);
-  return { v: 3, as: 'sub', lang: 'es', me: 's1', simJob: 'j1', simLoc: 'in', checks: [], wk: 'prev', jobs, subs, entries: E, photos: P, sent, pays: [], expenses: [] };
+  return { v: 3, as: 'sub', lang: 'es', me: 's1', simJob: 'j1', simLoc: 'in', checks: [], wk: 'prev', bt: 'now', fjob: 'all', who: 'all', jobs, subs, entries: E, photos: P, sent, pays: [], expenses: [] };
 }
 
 let S;
@@ -413,31 +435,90 @@ function stepsSheetHTML(jid) {
     <button class="btn" style="margin-top:14px" data-x>${t('ready')}</button>`;
 }
 
-function bossView() {
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const todays = S.entries.filter(e => new Date(e.in) >= today && e.how !== 'material');
-  const wk = S.wk === 'cur' ? curWeek() : prevWeek();
-  const wkH = S.entries.filter(e => weekOf(e.in) === curWeek()).reduce((a, e) => a + hrs(e), 0);
-  const owedTot = S.subs.reduce((a, s) => a + owedOf(s.id).reduce((b, e) => b + hrs(e), 0) * s.rate, 0);
-  const byJob = {}; S.expenses.forEach(x => byJob[x.job] = (byJob[x.job] || 0) + x.amount);
-  const cards = S.subs.map(s => {
+const ICB = {
+  team: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg>',
+  week: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  pay: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 9.5v.01M18 15.5v.01"/></svg>',
+  jobs: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>'
+};
+// Status of each person today: working now, left already, or not arrived
+function teamToday() {
+  const k = todayK();
+  return S.subs.map(s => {
+    const es = dayEntries(s.id, k).filter(e => e.how !== 'material'), o = openOf(s.id), last = es[es.length - 1];
+    const st = o ? 'on' : last ? 'left' : 'none';
+    const j = o ? job(o.job) : last ? job(last.job) : null;
+    const loc = o ? o.loc : last ? last.loc : null, ok = j && loc ? inside(j, loc) : null;
+    return { s, st, j, o, last, ok, h: es.reduce((a, e) => a + hrs(e), 0), first: es[0] };
+  }).sort((a, b) => ({ on: 0, left: 1, none: 2 }[a.st] - { on: 0, left: 1, none: 2 }[b.st]));
+}
+// A small map drawn from the jobs' own coordinates: no map service, no tracking between jobs
+function teamMap(team) {
+  const js = S.jobs.filter(j => j.lat != null), W = 340, H = 230, P = 34;
+  const la = js.map(j => j.lat), lo = js.map(j => j.lng), mnA = Math.min(...la), mxA = Math.max(...la), mnO = Math.min(...lo), mxO = Math.max(...lo);
+  const X = v => P + (v - mnO) / ((mxO - mnO) || 1) * (W - 2 * P), Y = v => P - 8 + (mxA - v) / ((mxA - mnA) || 1) * (H - 2 * P - 6);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${t('mapL')}" style="display:block">
+    <rect x="0" y="0" width="${W}" height="${H}" rx="14" fill="#16161a"/>
+    ${[0.25, 0.5, 0.75].map(f => `<line x1="0" x2="${W}" y1="${H * f}" y2="${H * f}" stroke="#222228"/><line y1="0" y2="${H}" x1="${W * f}" x2="${W * f}" stroke="#222228"/>`).join('')}
+    ${js.map(j => { const here = team.filter(x => x.st === 'on' && x.j && x.j.id === j.id), x = X(j.lng), y = Y(j.lat), on = here.length > 0;
+      return `<g>${on ? `<circle class="ping" cx="${x}" cy="${y}" r="11" fill="none" stroke="#62c48a" stroke-width="2"/>` : ''}<circle cx="${x}" cy="${y}" r="11" fill="${on ? '#62c48a' : '#3a3a40'}" stroke="#0d0d0f" stroke-width="2"/>
+        <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${on ? '#0d0d0f' : '#cfcdc8'}">${on ? here.length : ''}</text>
+        <text x="${x}" y="${y + 27}" text-anchor="middle" font-size="12" font-weight="600" fill="${on ? '#e6e4df' : '#a4a29d'}">${esc(j.test ? t('houseTag') : (j.tag || short(j.name)))}</text></g>`; }).join('')}
+  </svg>`;
+}
+function personRow(x) {
+  const stTxt = x.st === 'on' ? `${esc(short(x.j.name))} · ${t('since', { t: tm(x.o.in) })}` : x.st === 'left' ? `${t('leftAt', { t: tm(x.last.out) })} · ${esc(short(x.j.name))}` : t('notYet');
+  const locTxt = x.st === 'none' ? '' : x.ok === true ? `<span class="pill ok">${t('atJob')}</span>` : x.ok === false ? `<span class="pill wa">${t('awayJob')}</span>` : '';
+  return `<button class="prow" data-person="${x.s.id}"><span class="av st-${x.st}">${esc(x.s.name[0])}</span><span class="grow"><b>${esc(x.s.name.replace(/ \(.*\)$/, ''))}</b> <span class="mute">· ${esc(x.s.trade)}</span><br><span class="mute">${stTxt}</span> ${locTxt}</span>
+    <span class="num ${x.st === 'on' ? 'livec' : ''}" ${x.st === 'on' ? `data-tick="${x.o.id}"` : ''}>${x.st === 'on' ? hms(hrs(x.o)) : x.st === 'left' ? hm(x.h) + ' h' : ''}</span></button>`;
+}
+function weekCards(wk, who) {
+  return S.subs.filter(s => who === 'all' || s.id === who).map(s => {
     const ks = daysOf(s.id).filter(k => weekOf(k + 'T12:00:00') === wk), sentK = ks.filter(k => isSent(s.id, k)), unsent = ks.filter(k => !isSent(s.id, k) && k !== todayK()).length;
     if (!sentK.length && !unsent) return '';
     const es = sentK.flatMap(k => dayEntries(s.id, k)), h = es.reduce((a, e) => a + hrs(e), 0), owe = es.filter(e => !e.paid && e.out), oweAmt = owe.reduce((a, e) => a + hrs(e), 0) * s.rate;
-    return `<div style="border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:10px"><div class="who"><span class="av">${esc(s.name[0])}</span><div><b>${esc(s.name)}</b><br><span class="mute">${esc(s.trade)} · ${t('rate', { r: money(s.rate) })}</span></div></div>
+    return `<section class="card"><div class="who"><span class="av">${esc(s.name[0])}</span><div><b>${esc(s.name)}</b><br><span class="mute">${esc(s.trade)} · ${t('rate', { r: money(s.rate) })}</span></div></div>
       <div style="margin-top:6px">${sentK.map(k => { const de = dayEntries(s.id, k), dh = de.reduce((a, e) => a + hrs(e), 0), flag = de.some(e => e.how === 'material' || e.fixed) || dayChecks(s.id, k).some(c => !c.ok) || dayPhotos(s.id, k).some(p => p.ok === false);
         return `<button class="daybtn" data-day="${s.id}|${k}"><span class="dot ${flag ? 'wa' : 'ok'}"></span><span class="grow"><b>${dnameK(k)}</b> · ${esc(short(job(de[de.length - 1].job).name))}<br><span class="mute">${pl('stepsN', daySteps(s.id, k).length)} · ${pl('photosN', dayPhotos(s.id, k).length)}</span></span><span class="num">${hm(dh)} h</span></button>`; }).join('')}</div>
       ${unsent ? `<p class="note wa">${pl('unsent', unsent)}</p>` : ''}
       ${(() => { const by = {}; es.forEach(e => by[e.job] = (by[e.job] || 0) + hrs(e)); const ks2 = Object.keys(by); return ks2.length > 1 ? `<p class="sub2">${t('perJob')}</p><ul class="list">${ks2.map(id => `<li><span class="grow">${esc(short(job(id).name))}</span><span class="num">${hm(by[id])} h · ${money(by[id] * s.rate)}</span></li>`).join('')}</ul>` : ''; })()}
       <div class="tot"><span>${hm(h)} h × ${money(s.rate)}</span><span>${money(h * s.rate)}</span></div>
-      ${owe.length ? `<button class="btn ok" style="margin-top:10px" data-pay="${s.id}|${wk}">${t('markPaid')} · ${money(oweAmt)}</button>` : es.length ? `<p class="note ok" style="text-align:center">✓ ${t('paidAll')}</p>` : ''}</div>`; }).join('');
-  return `<div class="kpis"><div class="kpi"><span class="mute">${t('kHours')}</span><b>${hm(wkH)}</b></div><div class="kpi"><span class="mute">${t('kOwed')}</span><b>${money(owedTot)}</b></div></div>
-  <section class="card"><h2>${t('summary')}</h2><div class="wkseg" role="group"><button data-wk="prev" aria-pressed="${S.wk === 'prev'}">${t('lastWeek')}</button><button data-wk="cur" aria-pressed="${S.wk === 'cur'}">${t('thisWeek')}</button></div>
-    <p class="mute" style="margin:0">${t('tapDay')}</p>${cards || `<p class="mute">${t('noDays')}</p>`}</section>
-  <section class="card"><h2>${t('today')}</h2>${S.jobs.map(j => { const es = todays.filter(e => e.job === j.id); if (!es.length) return ''; return `<h3 style="margin-top:8px">${esc(j.name)}</h3><ul class="list">${es.map(e => `<li><span class="dot ${e.out ? 'mu' : 'ok'}"></span><span class="grow"><b>${esc(sub(e.sub).name)}</b><br><span class="mute">${t('at', { t: tm(e.in) })}${e.out ? ' · ' + t('left', { t: tm(e.out) }) : ' · <span class="live">' + t('now') + '</span>'} · ${hm(hrs(e))} h</span></span>${e.loc ? `<a href="https://maps.google.com/?q=${e.loc.lat.toFixed(5)},${e.loc.lng.toFixed(5)}" target="_blank" rel="noopener">${t('seeLoc')}</a>` : ''}</li>`).join('')}</ul>`; }).join('') || `<p class="mute">${t('nobody')}</p>`}</section>
-  ${S.pays.length ? `<section class="card"><h2>${t('history')}</h2><ul class="list">${S.pays.slice().reverse().map(p => `<li><span class="dot ok"></span><span class="grow"><b>${esc(sub(p.sub).name)}</b><br><span class="mute">${dname(p.at)} · ${esc(p.method)}</span></span><span class="num">${money(p.amount)}</span></li>`).join('')}</ul></section>` : ''}
-  <section class="card"><h2>${t('jobsT')}</h2><ul class="list">${S.jobs.map(j => { const d = j.steps.filter(s => s.done).length; return `<li><span class="grow"><b>${esc(j.name)}</b><br><span class="mute">${t('stepsOf', { a: d, b: j.steps.length })} · ${j.lat != null ? t('radius', { m: j.r }) : t('noSpot')}</span><div class="prog"><i style="width:${Math.round(d / j.steps.length * 100)}%"></i></div><button class="btn sec" style="min-height:40px;font-size:14px;margin-top:4px" data-here="${j.id}">${t('useHere')}</button></span></li>`; }).join('')}</ul></section>
-  <section class="card"><h2>${t('labor')}</h2><p class="mute">${t('laborSub')}</p>${Object.keys(byJob).length ? `<ul class="list">${Object.entries(byJob).map(([id, a]) => `<li><span class="grow">${esc(job(id).name)}</span><span class="num">${money(a)}</span></li>`).join('')}</ul>` : `<p class="mute">${t('nothingYet')}</p>`}</section>`;
+      ${owe.length ? `<button class="btn ok" style="margin-top:10px" data-pay="${s.id}|${wk}">${t('markPaid')} · ${money(oweAmt)}</button>` : es.length ? `<p class="note ok" style="text-align:center">✓ ${t('paidAll')}</p>` : ''}</section>`; }).join('');
+}
+
+function bossView() {
+  const tab = S.bt || 'now', team = teamToday(), on = team.filter(x => x.st === 'on').length;
+  const owedTot = S.subs.reduce((a, s) => a + owedOf(s.id).reduce((b, e) => b + hrs(e), 0) * s.rate, 0);
+  const toReview = S.subs.reduce((a, s) => a + daysOf(s.id).filter(k => weekOf(k + 'T12:00:00') === curWeek() && isSent(s.id, k)).length, 0);
+  const activeJobs = S.jobs.filter(j => j.steps.some(s => !s.done)).length;
+  const tile = (id, ic, label, v, sub) => `<button class="tile nav ${tab === id ? 'on' : ''}" data-bt="${id}" aria-pressed="${tab === id}"><span class="ic">${ic}</span><b>${label}</b><span class="v">${v}</span><span class="mute">${sub}</span></button>`;
+  const tiles = `<div class="tiles">${tile('now', ICB.team, t('tTeam'), `${on}/${S.subs.length}`, t('tTeamS'))}${tile('week', ICB.week, t('tWeek'), hm(S.entries.filter(e => weekOf(e.in) === curWeek()).reduce((a, e) => a + hrs(e), 0)) + ' h', t('tWeekS'))}${tile('pay', ICB.pay, t('tPay'), money(owedTot), t('tPayS'))}${tile('jobs', ICB.jobs, t('tJobs'), activeJobs, t('tJobsS'))}</div>`;
+  let body = '';
+  if (tab === 'now') {
+    const fj = S.fjob || 'all', list = team.filter(x => fj === 'all' || (x.j && x.j.id === fj) || (x.st === 'none' && x.s.jobs.includes(fj)));
+    body = `<section class="card"><div class="row3"><h2>${t('whoWhere')}</h2><select id="fjob" aria-label="${t('filterJob')}"><option value="all">${t('allJobs')}</option>${S.jobs.map(j => `<option value="${j.id}"${fj === j.id ? ' selected' : ''}>${esc(short(j.name))}</option>`).join('')}</select></div>
+      <div>${list.map(personRow).join('') || `<p class="mute">${t('nobody')}</p>`}</div><p class="mute" style="margin:8px 0 0">${t('tapPerson')}</p></section>`;
+  } else if (tab === 'week') {
+    const who = S.who || 'all';
+    body = `<section class="card"><div class="wkseg" role="group"><button data-wk="prev" aria-pressed="${S.wk === 'prev'}">${t('lastWeek')}</button><button data-wk="cur" aria-pressed="${S.wk === 'cur'}">${t('thisWeek')}</button></div>
+      <label class="mute" for="fwho">${t('showWho')}</label><select id="fwho"><option value="all">${t('everyone')}</option>${S.subs.map(s => `<option value="${s.id}"${who === s.id ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
+      <p class="mute" style="margin:8px 0 0">${t('tapDay')}</p></section>${weekCards(S.wk === 'cur' ? curWeek() : prevWeek(), who) || `<p class="mute">${t('noDays')}</p>`}`;
+  } else if (tab === 'pay') {
+    const byJob = {}; S.expenses.forEach(x => byJob[x.job] = (byJob[x.job] || 0) + x.amount);
+    const rows = S.subs.map(s => { const es = owedOf(s.id); if (!es.length) return ''; const h = es.reduce((a, e) => a + hrs(e), 0);
+      return `<li><span class="av">${esc(s.name[0])}</span><span class="grow"><b>${esc(s.name.replace(/ \(.*\)$/, ''))}</b><br><span class="mute">${hm(h)} h × ${money(s.rate)}</span></span><button class="btn ok" style="width:auto;min-height:44px;font-size:15px" data-pay="${s.id}|all">${t('payBtn')} ${money(h * s.rate)}</button></li>`; }).join('');
+    body = `<section class="card"><h2>${t('toPay')}</h2><p class="mute" style="margin:0">${t('payHelp')}</p>${rows ? `<ul class="list">${rows}</ul>` : `<p class="mute">${t('nothingToPay')}</p>`}</section>
+      ${S.pays.length ? `<section class="card"><h2>${t('history')}</h2><ul class="list">${S.pays.slice().reverse().map(p => `<li><span class="dot ok"></span><span class="grow"><b>${esc(sub(p.sub).name)}</b><br><span class="mute">${dname(p.at)} · ${esc(p.method)}</span></span><span class="num">${money(p.amount)}</span></li>`).join('')}</ul></section>` : ''}
+      <section class="card"><h2>${t('labor')}</h2><p class="mute">${t('laborSub')}</p>${Object.keys(byJob).length ? `<ul class="list">${Object.entries(byJob).map(([id, a]) => `<li><span class="grow">${esc(job(id).name)}</span><span class="num">${money(a)}</span></li>`).join('')}</ul>` : `<p class="mute">${t('nothingYet')}</p>`}</section>`;
+  } else {
+    body = S.jobs.map(j => { const d = j.steps.filter(s => s.done).length, crew = S.subs.filter(s => s.jobs.includes(j.id)), now = team.filter(x => x.st === 'on' && x.j && x.j.id === j.id);
+      const recent = j.steps.filter(s => s.done).sort((a, b) => b.done.at.localeCompare(a.done.at)).slice(0, 2);
+      return `<section class="card"><div class="row3"><h3>${esc(short(j.name))}</h3>${now.length ? `<span class="pill ok">${pl('nowN', now.length)}</span>` : ''}</div><p class="mute" style="margin:2px 0 0">${esc(j.addr)}</p>
+        <div class="prog"><i style="width:${Math.round(d / j.steps.length * 100)}%"></i></div><p class="mute" style="margin:0">${t('stepsOf', { a: d, b: j.steps.length })}${recent.length ? ' · ' + t('lastStep', { s: esc(recent[0].name), n: esc(sub(recent[0].done.by).name.split(' ')[0]) }) : ''}</p>
+        <div class="crew">${crew.map(s => `<span class="chipav"><span class="av sm">${esc(s.name[0])}</span>${esc(s.name.split(' ')[0])}</span>`).join('')}</div>
+        <a class="btn sec" style="display:flex;align-items:center;justify-content:center;min-height:44px;font-size:15px;margin-top:10px;text-decoration:none" href="https://maps.google.com/?q=${encodeURIComponent(j.addr)}" target="_blank" rel="noopener">${t('openMap')}</a></section>`; }).join('');
+  }
+  return `<section class="hero bosshero"><div class="grow"><span class="${on ? 'live' : 'hm'}">${on ? '<i></i>' : ''}${t('teamNow')}</span><h2>${pl('workingN', on)}</h2>${teamMap(team)}</div></section>${tiles}${body}`;
 }
 
 function render() {
@@ -476,13 +557,27 @@ document.getElementById('picker').addEventListener('change', async e => {
 });
 
 document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.keep; if (k) { (S.open = S.open || {})[k] = e.target.open; save(); } }, true);
-document.addEventListener('change', e => { if (e.target.id === 'simjob') { S.simJob = e.target.value; save(); render(); } });
+document.addEventListener('change', e => { if (e.target.id === 'fjob') { S.fjob = e.target.value; save(); render(); return; } if (e.target.id === 'fwho') { S.who = e.target.value; save(); render(); return; } if (e.target.id === 'simjob') { S.simJob = e.target.value; save(); render(); } });
 document.addEventListener('click', async ev => {
   const b = ev.target.closest('button'); if (!b || (b.closest('.sheet') && ('x' in b.dataset || 'ok' in b.dataset))) return; const d = b.dataset;
   if ('as' in d) S.as = d.as;
   else if ('lang' in d) S.lang = S.lang === 'es' ? 'en' : 'es';
   else if ('reset' in d) { stopGps(); S = seed(); }
   else if ('wk' in d) S.wk = d.wk;
+  else if ('bt' in d) { S.bt = d.bt; render(); save(); document.querySelector('.tiles').nextElementSibling?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
+  else if ('goweek' in d) { document.querySelector('.sheet')?.remove(); S.bt = 'week'; S.who = d.goweek; S.wk = 'cur'; }
+  else if ('person' in d) {
+    const x = teamToday().find(y => y.s.id === d.person), k = todayK(), es = dayEntries(x.s.id, k), cs = dayChecks(x.s.id, k), st = daySteps(x.s.id, k), ph = dayPhotos(x.s.id, k);
+    const first = es.find(e => e.loc), rows = [...(first ? [{ at: first.in, loc: first.loc, ok: inside(job(first.job), first.loc), job: first.job, arr: 1 }] : []), ...cs];
+    sheet(`<div class="who"><span class="av st-${x.st}">${esc(x.s.name[0])}</span><div><h2 style="margin:0">${esc(x.s.name)}</h2><span class="mute">${esc(x.s.trade)} · ${x.st === 'on' ? t('workingAt', { j: esc(short(x.j.name)) }) : x.st === 'left' ? t('leftAt', { t: tm(x.last.out) }) : t('notYet')}</span></div></div>
+      ${x.st === 'on' ? `<div class="big" style="margin-top:10px" data-tick="${x.o.id}">${hms(hrs(x.o))}</div>` : ''}
+      <p class="sub2">${t('time')} · ${hm(es.reduce((a, e) => a + hrs(e), 0))} h</p>${es.length ? `<ul class="list">${es.map(e => segRow(e)).join('')}</ul>` : `<p class="mute" style="margin:0">${t('noTime')}</p>`}
+      <p class="sub2">${t('qLoc')}</p>${rows.length ? `<ul class="list">${rows.map(c => `<li><span class="dot ${c.ok ? 'ok' : 'wa'}"></span><span class="grow">${c.arr ? t('arrivedAt') : t('checkedAt')} ${tm(c.at)}<br><span class="mute">${c.ok ? t('locOkV', { d: fmtD(dist(job(c.job), c.loc)) }) : t('locFar', { d: fmtD(dist(job(c.job), c.loc)) })}</span></span><a href="https://maps.google.com/?q=${c.loc.lat.toFixed(5)},${c.loc.lng.toFixed(5)}" target="_blank" rel="noopener">${t('seeLoc')}</a></li>`).join('')}</ul>` : `<p class="mute" style="margin:0">${t('noChecks')}</p>`}
+      <p class="sub2">${t('steps')}</p>${st.length ? `<div class="chips">${st.map(y => `<span class="pill ok">✓ ${esc(y.s.name)}</span>`).join('')}</div>` : `<p class="mute" style="margin:0">${t('noSteps')}</p>`}
+      <p class="sub2">${t('photosB')}</p>${ph.length ? photoGrid(ph, false) : `<p class="mute" style="margin:0">${t('noPhotos')}</p>`}
+      <div class="row2" style="margin-top:14px"><button class="btn sec" data-x>${t('close')}</button><button class="btn" data-goweek="${x.s.id}">${t('seeWeek')}</button></div>`, () => {});
+    return;
+  }
   else if ('simin' in d) { const j = job(S.simJob); arrive(j, near(j, 40, -30)); }
   else if ('simout' in d) leave();
   else if ('gps' in d) { watchId != null ? stopGps() : startGps(); return; }
@@ -562,7 +657,7 @@ document.addEventListener('click', async ev => {
     });
     return;
   } else if ('pay' in d) {
-    const [sid, wk] = d.pay.split('|'), s = sub(sid), es = owedOf(sid).filter(e => weekOf(e.in) === wk), amt = es.reduce((a, e) => a + hrs(e), 0) * s.rate;
+    const [sid, wk] = d.pay.split('|'), s = sub(sid), es = owedOf(sid).filter(e => wk === 'all' || weekOf(e.in) === wk), amt = es.reduce((a, e) => a + hrs(e), 0) * s.rate;
     sheet(`<h2>${t('payT')}</h2><p style="margin:6px 0 0">${t('payQ', { a: money(amt), n: esc(s.name.split(' ')[0]) })}</p>
       <label for="p-m">${t('how')}</label><select id="p-m">${t('methods').map(m => `<option>${esc(m)}</option>`).join('')}</select>${btns(t('yesPaid'))}`, el => {
       const p = { id: 'y' + Date.now(), sub: s.id, amount: Math.round(amt * 100) / 100, method: el.querySelector('#p-m').value, at: new Date().toISOString() }; S.pays.push(p);
@@ -580,7 +675,7 @@ document.addEventListener('click', async ev => {
 });
 
 if (S.simLoc === 'real') startGps();
-setInterval(() => { const c = document.getElementById('clock'), o = openOf(S.me); if (c && o) c.textContent = hms(hrs(o)); }, 1000);
+setInterval(() => { const c = document.getElementById('clock'), o = openOf(S.me); if (c && o) c.textContent = hms(hrs(o)); document.querySelectorAll('[data-tick]').forEach(el => { const e = S.entries.find(x => x.id === el.dataset.tick); if (e && !e.out) el.textContent = hms(hrs(e)); }); }, 1000);
 render();
 })();
 </script>
