@@ -167,6 +167,12 @@ details[open].card>summary::after{transform:rotate(-135deg)}
 .leaflet-popup-content{font-family:Barlow,system-ui,sans-serif;font-size:15px;line-height:1.5;margin:10px 14px}
 .pp{display:flex;align-items:center;gap:6px}.ppd{width:9px;height:9px;border-radius:50%;background:#1f8a4c}
 .leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font-size:22px}
+
+.seg2.wrap{flex-wrap:wrap}.seg2.wrap button{flex:1 1 30%}
+.ping-n{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;cursor:pointer;background:light-dark(#fff,#232327);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px;box-shadow:0 6px 20px rgba(0,0,0,.15);font-size:15px}
+.ping-n:focus-visible{outline:3px solid var(--cu2)}
+.pn-ic{width:36px;height:36px;border-radius:10px;background:var(--cu);color:#fff;display:grid;place-items:center;flex:none}
+@media (prefers-reduced-motion:no-preference){.ping-n{animation:drop .35s ease-out}@keyframes drop{from{transform:translateY(-12px);opacity:0}}}
 </style>
 </head>
 <body>
@@ -175,9 +181,12 @@ details[open].card>summary::after{transform:rotate(-135deg)}
 <input type="file" id="picker" accept="image/*" multiple hidden>
 <script>
 (() => {
-const KEY = 'sonec-demo-equipo-v7';
+const KEY = 'sonec-demo-equipo-v8';
 const T = {
 es: {
+  cutT: 'Te fuiste con la app en segundo plano. El tiempo terminó a las {t}, la última vez que se confirmó que estabas en la obra.', cutTag: 'última confirmación', lastOkL: 'confirmado {t}', remindInfo: 'Cada {n} h te llega un aviso para confirmar que sigues aquí. Si te vas, el tiempo termina en la última confirmación.',
+  simPing: 'Simular aviso', simBg: 'Simular: la dejé de fondo 3 h y me fui', pingQ: '¿Sigues en {j}? Toca para confirmar.', confirmedT: 'Confirmado. Sigues en la obra.',
+  remindT: 'Aviso para confirmar ubicación', remindHelp: 'Si el subcontratista cierra la app o la deja de fondo, el tiempo termina en la última vez que confirmó que estaba en la obra. El aviso le pide confirmar.', remindN: 'Cada {n} h', remindOff: 'Sin avisos',
   toPay: 'Por pagar', nothingToPay: 'No hay nada por pagar.', houseTag: 'Casa Cristian', legendOn: 'persona trabajando', legendOff: 'obra sin gente', nobodyThere: 'Nadie ahí ahora',
   teamNow: 'Tu equipo ahora', workingN: '{n} trabajando ahora', workingN1: '1 trabajando ahora', mapL: 'Mapa de las obras con la gente que está en cada una', tTeam: 'Equipo', tTeamS: 'trabajando', tWeek: 'Semana', tWeekS: 'horas esta semana', tPay: 'Pagos', tPayS: 'por pagar', tJobs: 'Obras', tJobsS: 'activas',
   whoWhere: '¿Dónde está cada uno?', filterJob: 'Filtrar por obra', allJobs: 'Todas las obras', tapPerson: 'Toca a alguien para ver su día: ubicación, fotos y pasos.', leftAt: 'Se fue {t}', notYet: 'No ha llegado hoy', atJob: 'en la obra', awayJob: 'lejos',
@@ -212,6 +221,9 @@ es: {
   methods: ['Zelle', 'Efectivo', 'Cheque', 'Transferencia'], sample: 'Foto de ejemplo'
 },
 en: {
+  cutT: 'You left with the app in the background. Time ended at {t}, the last time you were confirmed at the job.', cutTag: 'last confirmation', lastOkL: 'confirmed {t}', remindInfo: "Every {n} h you get a reminder to confirm you're still here. If you leave, time ends at the last confirmation.",
+  simPing: 'Simulate reminder', simBg: 'Simulate: left it in the background 3 h and left', pingQ: 'Still at {j}? Tap to confirm.', confirmedT: "Confirmed. You're still at the job.",
+  remindT: 'Reminder to confirm location', remindHelp: 'If the subcontractor closes the app or leaves it in the background, time ends at the last moment they were confirmed at the job. The reminder asks them to confirm.', remindN: 'Every {n} h', remindOff: 'No reminders',
   toPay: 'To pay', nothingToPay: 'Nothing to pay.', houseTag: "Cristian's house", legendOn: 'person working', legendOff: 'job with nobody', nobodyThere: 'Nobody there now',
   teamNow: 'Your team now', workingN: '{n} working now', workingN1: '1 working now', mapL: 'Map of the jobs with the people at each one', tTeam: 'Team', tTeamS: 'working', tWeek: 'Week', tWeekS: 'hours this week', tPay: 'Payments', tPayS: 'to pay', tJobs: 'Jobs', tJobsS: 'active',
   whoWhere: 'Where is everyone?', filterJob: 'Filter by job', allJobs: 'All jobs', tapPerson: 'Tap someone to see their day: location, photos and steps.', leftAt: 'Left {t}', notYet: "Hasn't arrived today", atJob: 'at the job', awayJob: 'away',
@@ -300,7 +312,7 @@ function seed() {
   add('s1', 'j0', at(prev, 5, 8, 0), at(prev, 5, 12, 30)); sent['s1|' + dkey(at(prev, 5, 12))] = at(prev, 5, 12, 40);
   done('j0', 0, 's1', at(prev, 3, 9)); pic('s1', 'j0', at(prev, 3, 10), 160);
   done('j5', 0, 's4', at(prev, 0, 14)); done('j5', 1, 's4', at(prev, 2, 15)); done('j4', 0, 's2', at(prev, 1, 12)); pic('s4', 'j5', at(prev, 2, 14), 90);
-  return { v: 3, as: 'sub', lang: 'es', me: 's1', simJob: 'j1', simLoc: 'in', checks: [], wk: 'prev', bt: 'now', fjob: 'all', who: 'all', jobs, subs, entries: E, photos: P, sent, pays: [], expenses: [] };
+  return { v: 3, as: 'sub', lang: 'es', me: 's1', simJob: 'j1', simLoc: 'in', checks: [], wk: 'prev', bt: 'now', fjob: 'all', who: 'all', remind: '3', ping: false, jobs, subs, entries: E, photos: P, sent, pays: [], expenses: [] };
 }
 
 let S;
@@ -329,13 +341,14 @@ const daysOf = sid => [...new Set(S.entries.filter(e => e.sub === sid).map(e => 
 const todayK = () => dkey(new Date().toISOString());
 const owedOf = sid => S.entries.filter(e => e.sub === sid && e.out && !e.paid && isSent(sid, dkey(e.in)));
 
-function arrive(j, loc) { if (openOf(S.me)) return; S.entries.push({ id: 'e' + Date.now(), sub: S.me, job: j.id, in: new Date().toISOString(), out: null, how: 'auto', loc, note: '', fixed: false, paid: null }); toast(t('startedT', { j: short(j.name) })); }
-function leave(fromGps) { const o = openOf(S.me); if (!o) return; o.out = new Date().toISOString();
+function arrive(j, loc) { if (openOf(S.me)) return; S.entries.push({ id: 'e' + Date.now(), sub: S.me, job: j.id, in: new Date().toISOString(), out: null, how: 'auto', loc, lastOk: new Date().toISOString(), note: '', fixed: false, paid: null }); lastRead = Date.now(); toast(t('startedT', { j: short(j.name) })); }
+function leave(fromGps, atIso) { const o = openOf(S.me); if (!o) return; o.out = atIso || new Date().toISOString(); if (atIso) o.cut = true;
   // a stop under 2 minutes is a GPS blip, not work
   if (fromGps && hrs(o) < 2 / 60) S.entries = S.entries.filter(e => e !== o);
-  toast(t('stoppedT', { j: short(job(o.job).name) })); }
+  toast(atIso ? t('cutT', { t: tm(atIso) }) : t('stoppedT', { j: short(job(o.job).name) })); }
 
-let watchId = null, outsideCount = 0, lastPos = null;
+let watchId = null, outsideCount = 0, lastPos = null, lastRead = 0;
+const GAP = 3 * 60000; // more than 3 minutes without a reading means the page was in the background
 // A fresh reading from the watcher is used first; asking the phone again while it is watching can hang
 const fresh = () => lastPos && Date.now() - lastPos.t < 30000 ? { ...lastPos } : null;
 const oneFix = () => fresh() ? Promise.resolve(fresh()) : new Promise(res => navigator.geolocation.getCurrentPosition(p => res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) }), () => res(null), { enableHighAccuracy: true, timeout: 12000, maximumAge: 5000 }));
@@ -343,9 +356,16 @@ const oneFix = () => fresh() ? Promise.resolve(fresh()) : new Promise(res => nav
 function evalLoc(loc) {
   const o = openOf(S.me), mine = sub(S.me).jobs.map(job).filter(x => x.lat != null);
   if (!o) { const j = mine.find(x => inside(x, loc)); if (j) { S.simJob = j.id; arrive(j, loc); save(); render(); } }
-  else if (!inside(job(o.job), loc)) { if (++outsideCount >= 2) { outsideCount = 0; leave(true); save(); render(); } } // two readings in a row, so one bad reading does not stop the clock
-  else outsideCount = 0;
+  else if (!inside(job(o.job), loc)) {
+    // Back from the background and away: end at the last moment the phone confirmed they were at the job
+    if (lastRead && Date.now() - lastRead > GAP) { outsideCount = 0; leave(false, o.lastOk || o.in); save(); render(); }
+    else if (++outsideCount >= 2) { outsideCount = 0; leave(true); save(); render(); } // two readings in a row, so one bad reading does not stop the clock
+  }
+  else { outsideCount = 0; o.lastOk = new Date().toISOString(); save(); }
+  lastRead = Date.now();
 }
+// When the page comes back to the screen, read the location right away
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && watchId != null && navigator.geolocation) navigator.geolocation.getCurrentPosition(p => evalLoc({ lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) }), () => {}, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }); });
 function startGps() {
   if (!navigator.geolocation) { toast(t('noGps')); return; }
   watchId = navigator.geolocation.watchPosition(p => { const first = !lastPos; lastPos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy), t: Date.now() }; evalLoc(lastPos); if (first) render(); },
@@ -357,7 +377,7 @@ function stopGps() { if (watchId != null) navigator.geolocation.clearWatch(watch
 let toastT;
 function toast(msg) { document.querySelector('.toast')?.remove(); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg; document.body.append(el); clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 2800); }
 
-const segRow = (e, fix) => `<li>${fix ? `<button class="li" data-fix="${e.id}">` : ''}<span class="dot ${e.how === 'material' || e.fixed ? 'wa' : 'ok'}"></span><span class="grow">${esc(short(job(e.job).name))}<br><span class="mute">${tm(e.in)} ${t('to')} ${e.out ? tm(e.out) : t('open')}${e.note ? ' · ' + esc(e.note) : ''}</span></span>${e.how === 'material' ? `<span class="pill wa">${t('mat')}</span>` : e.fixed ? `<span class="pill wa">${t('fixed')}</span>` : ''}<span class="num">${hm(hrs(e))}</span>${fix ? '</button>' : ''}</li>`;
+const segRow = (e, fix) => `<li>${fix ? `<button class="li" data-fix="${e.id}">` : ''}<span class="dot ${e.how === 'material' || e.fixed || e.cut ? 'wa' : 'ok'}"></span><span class="grow">${esc(short(job(e.job).name))}<br><span class="mute">${tm(e.in)} ${t('to')} ${e.out ? tm(e.out) : t('open')}${e.note ? ' · ' + esc(e.note) : ''}</span></span>${e.how === 'material' ? `<span class="pill wa">${t('mat')}</span>` : e.fixed ? `<span class="pill wa">${t('fixed')}</span>` : e.cut ? `<span class="pill wa">${t('cutTag')}</span>` : ''}<span class="num">${hm(hrs(e))}</span>${fix ? '</button>' : ''}</li>`;
 const photoGrid = (list, add) => `<div class="ph">${list.map(p => `<button class="pic" data-view="${p.id}" aria-label="${esc(dname(p.at))} ${tm(p.at)}"><img src="${p.data}" alt="">${p.ok != null ? `<span class="pdot ${p.ok ? 'ok' : 'wa'}"></span>` : ''}</button>`).join('')}${add ? `<button class="add" data-addph>${t('addPhoto')}</button>` : ''}</div>`;
 
 const IC = {
@@ -401,10 +421,11 @@ function subView() {
   const demoBar = `<section class="demobar"><div class="dbh"><b>${t('testMode')}</b><span class="mute">${t('testOnly')}</span></div>
     <div class="seg2" role="group"><button data-simloc="in" aria-pressed="${!real}">${t('modeSim')}</button><button data-simloc="real" aria-pressed="${real}">${t('modeReal')}</button></div>
     ${real ? `<p class="mute" style="margin:6px 0 0">${t('realHelp')}</p>` : `<p class="mute" style="margin:8px 0 4px">${t('simWhere')}</p><div class="seg2" role="group">${me.jobs.map(id => `<button data-simjob="${id}" aria-pressed="${S.simJob === id}" ${o ? 'disabled' : ''}>${esc(short(job(id).name))}</button>`).join('')}</div>`}
-    ${!real && o ? `<button class="btn sec" style="margin-top:8px;min-height:44px;font-size:15px" data-simout>${t('simLeave')}</button>` : ''}</section>`;
+    ${o ? `<div class="row2" style="margin-top:8px">${!real ? `<button class="btn sec" style="min-height:44px;font-size:14px" data-simout>${t('simLeave')}</button>` : ''}<button class="btn sec" style="min-height:44px;font-size:14px" data-simping>${t('simPing')}</button></div>
+      ${!real ? `<button class="btn sec" style="margin-top:8px;min-height:44px;font-size:14px" data-simbg>${t('simBg')}</button>` : ''}` : ''}</section>`;
   const hero = o
     ? `<section class="hero" aria-live="polite"><div class="grow"><span class="live"><i></i>${t('counting')}</span><h2>${esc(short(j.name))}</h2>
-        <div class="big" id="clock">${hms(hrs(o))}</div><p class="hm">${t('since', { t: tm(o.in) })}</p>
+        <div class="big" id="clock">${hms(hrs(o))}</div><p class="hm">${t('since', { t: tm(o.in) })} · ${t('lastOkL', { t: tm(o.lastOk || o.in) })}</p>
         <p class="locline ${c ? (c.ok ? 'ok' : 'wa') : ''}">${IC.pin}<span>${c ? (c.ok ? t('locOk', { d: fmtD(dist(job(c.job), c.loc)) }) : t('locFar', { d: fmtD(dist(job(c.job), c.loc)) })) : ''}</span></p></div>
         <div class="radar">${radar(c ? job(c.job) : j, c)}</div></section>`
     : `<section class="hero" aria-live="polite"><div class="grow"><span class="hm">${t('hi', { n: esc(me.name.split(' ')[0]) })}</span><h2>${es.length ? t('doneToday') : t('arriveQ')}</h2>
@@ -412,11 +433,11 @@ function subView() {
   const actions = `<div class="tiles">
       <button class="tile ${ph.length ? 'ok' : ''}" data-addph="${tk}" ${ph.length >= MAXPH ? 'disabled' : ''}><span class="ic">${IC.cam}</span><b>${t('qPh')}</b><span class="v">${ph.length}</span><span class="mute">${t('qPhDo')}</span></button>
       <button class="tile ${stToday.length ? 'ok' : ''}" data-steps="${j.id}"><span class="ic">${IC.list}</span><b>${t('qSteps')}</b><span class="v">${doneAll}/${j.steps.length}</span><span class="mute">${stToday.length ? t('qStepsToday', { n: stToday.length }) : t('qStepsDo')}</span></button></div>`;
-  return `${demoBar}${hero}
+  return `${demoBar}${o ? remindBanner(o) : ''}${hero}
   ${!o ? (es.length ? `<button class="btn sec" style="min-height:48px;margin-bottom:12px;display:flex;gap:8px;align-items:center;justify-content:center" data-arrive>${IC.pin}<span>${t('backBtn')}</span></button>` : `<button class="btn arrive" data-arrive>${IC.pin}<span>${t('arriveBtn')}</span></button>`) : ''}
   ${!o ? `<section class="card"><h3>${t('myJobs')}</h3><ul class="list">${me.jobs.map(id => { const jj = job(id), d = lastPos ? dist(jj, lastPos) : null; return `<li><span class="dot ${d != null && inside(jj, lastPos) ? 'ok' : 'mu'}"></span><span class="grow"><b>${esc(short(jj.name))}</b><br><span class="mute">${esc(jj.addr)}</span></span>${d != null ? `<span class="num">${fmtD(d)}</span>` : ''}</li>`; }).join('')}</ul></section>` : ''}
   ${o || es.length ? actions : ''}
-  ${o ? `<p class="mute" style="text-align:center;margin:0 0 6px">${t('stopsAlone')}</p><button class="btn sec" style="min-height:44px" data-stop>${t('stopNow')}</button>` : ''}
+  ${o ? `<p class="mute" style="text-align:center;margin:0 0 6px">${+S.remind ? t('remindInfo', { n: S.remind }) : t('stopsAlone')}</p><button class="btn sec" style="min-height:44px" data-stop>${t('stopNow')}</button>` : ''}
   ${ph.length || stToday.length ? `<section class="card" style="margin-top:12px"><h3>${t('todaySoFar')}</h3>${stToday.length ? `<div class="chips">${stToday.map(x => `<span class="pill ok">✓ ${esc(x.s.name)}</span>`).join('')}</div>` : ''}${ph.length ? `<div class="thumbs">${ph.map(p => `<button class="pic" data-view="${p.id}" aria-label="${t('qPh')} ${tm(p.at)}"><img src="${p.data}" alt="">${p.ok != null ? `<span class="pdot ${p.ok ? 'ok' : 'wa'}"></span>` : ''}</button>`).join('')}</div>` : ''}</section>` : ''}
   ${es.length && !o ? `<button class="btn sec" style="min-height:44px;margin-top:12px" data-time>${t('seeTime')}</button>` : ''}
   ${pend.length ? `<section class="card" style="margin-top:12px"><h3>${t('pendingDays')}</h3><ul class="list">${pend.map(k => `<li><span class="grow"><b>${dnameK(k)}</b> · ${hm(dayEntries(me.id, k).reduce((a, e) => a + hrs(e), 0))} h<br><span class="mute">${pl('photosN', dayPhotos(me.id, k).length)} · ${pl('stepsN', daySteps(me.id, k).length)}</span></span><button class="btn" style="width:auto;min-height:42px;font-size:15px" data-send="${k}">${t('sendShort')}</button></li>`).join('')}</ul></section>` : ''}
@@ -424,6 +445,12 @@ function subView() {
     ${weeks.map(w => { const ks = daysOf(me.id).filter(k => weekOf(k + 'T12:00:00') === w); const tot = ks.reduce((a, k) => a + dayEntries(me.id, k).reduce((b, e) => b + hrs(e), 0), 0);
       return `<p class="sub2">${w === curWeek() ? t('thisWeek') : t('weekOf', { d: dnameK(w) })}</p><ul class="list">${ks.map(k => `<li><span class="grow"><b>${dnameK(k)}</b>${isSent(me.id, k) ? ` · <span class="mute">✓ ${t('sent')}</span>` : k === tk ? '' : ` · <span class="mute">${t('notSent')}</span>`}</span><span class="num">${hm(dayEntries(me.id, k).reduce((b, e) => b + hrs(e), 0))} h</span></li>`).join('')}</ul><div class="tot"><span>${t('totalH')}</span><span>${hm(tot)} h</span></div>`; }).join('')}</details>
   ${sendDock(me, tk, o, es)}`;
+}
+
+// The reminder as the phone would show it; in the real app it is a push notification
+function remindBanner(o) {
+  if (!S.ping) return '';
+  return `<button class="ping-n" data-confirm><span class="pn-ic">${IC.pin}</span><span class="grow"><b>Sonec</b><span class="mute"> · ${t('now')}</span><br>${t('pingQ', { j: esc(short(job(o.job).name)) })}</span></button>`;
 }
 function sendDock(me, k, o, es) {
   const sentAt = isSent(me.id, k);
@@ -494,7 +521,7 @@ function weekCards(wk, who) {
     if (!sentK.length && !unsent) return '';
     const es = sentK.flatMap(k => dayEntries(s.id, k)), h = es.reduce((a, e) => a + hrs(e), 0), owe = es.filter(e => !e.paid && e.out), oweAmt = owe.reduce((a, e) => a + hrs(e), 0) * s.rate;
     return `<section class="card"><div class="who"><span class="av">${esc(s.name[0])}</span><div><b>${esc(s.name)}</b><br><span class="mute">${esc(s.trade)} · ${t('rate', { r: money(s.rate) })}</span></div></div>
-      <div style="margin-top:6px">${sentK.map(k => { const de = dayEntries(s.id, k), dh = de.reduce((a, e) => a + hrs(e), 0), flag = de.some(e => e.how === 'material' || e.fixed) || dayChecks(s.id, k).some(c => !c.ok) || dayPhotos(s.id, k).some(p => p.ok === false);
+      <div style="margin-top:6px">${sentK.map(k => { const de = dayEntries(s.id, k), dh = de.reduce((a, e) => a + hrs(e), 0), flag = de.some(e => e.how === 'material' || e.fixed || e.cut) || dayChecks(s.id, k).some(c => !c.ok) || dayPhotos(s.id, k).some(p => p.ok === false);
         return `<button class="daybtn" data-day="${s.id}|${k}"><span class="dot ${flag ? 'wa' : 'ok'}"></span><span class="grow"><b>${dnameK(k)}</b> · ${esc(short(job(de[de.length - 1].job).name))}<br><span class="mute">${pl('stepsN', daySteps(s.id, k).length)} · ${pl('photosN', dayPhotos(s.id, k).length)}</span></span><span class="num">${hm(dh)} h</span></button>`; }).join('')}</div>
       ${unsent ? `<p class="note wa">${pl('unsent', unsent)}</p>` : ''}
       ${(() => { const by = {}; es.forEach(e => by[e.job] = (by[e.job] || 0) + hrs(e)); const ks2 = Object.keys(by); return ks2.length > 1 ? `<p class="sub2">${t('perJob')}</p><ul class="list">${ks2.map(id => `<li><span class="grow">${esc(short(job(id).name))}</span><span class="num">${hm(by[id])} h · ${money(by[id] * s.rate)}</span></li>`).join('')}</ul>` : ''; })()}
@@ -513,7 +540,8 @@ function bossView() {
   if (tab === 'now') {
     const fj = S.fjob || 'all', list = team.filter(x => fj === 'all' || (x.j && x.j.id === fj) || (x.st === 'none' && x.s.jobs.includes(fj)));
     body = `<section class="card"><div class="row3"><h2>${t('whoWhere')}</h2><select id="fjob" aria-label="${t('filterJob')}"><option value="all">${t('allJobs')}</option>${S.jobs.map(j => `<option value="${j.id}"${fj === j.id ? ' selected' : ''}>${esc(short(j.name))}</option>`).join('')}</select></div>
-      <div>${list.map(personRow).join('') || `<p class="mute">${t('nobody')}</p>`}</div><p class="mute" style="margin:8px 0 0">${t('tapPerson')}</p></section>`;
+      <div>${list.map(personRow).join('') || `<p class="mute">${t('nobody')}</p>`}</div><p class="mute" style="margin:8px 0 0">${t('tapPerson')}</p></section>
+      <section class="card"><h3>${t('remindT')}</h3><p class="mute" style="margin:2px 0 8px">${t('remindHelp')}</p><div class="seg2 wrap" role="group">${['1', '2', '3', '4', '0'].map(v => `<button data-remind="${v}" aria-pressed="${String(S.remind) === v}">${v === '0' ? t('remindOff') : t('remindN', { n: v })}</button>`).join('')}</div></section>`;
   } else if (tab === 'week') {
     const who = S.who || 'all';
     body = `<section class="card"><div class="wkseg" role="group"><button data-wk="prev" aria-pressed="${S.wk === 'prev'}">${t('lastWeek')}</button><button data-wk="cur" aria-pressed="${S.wk === 'cur'}">${t('thisWeek')}</button></div>
@@ -631,6 +659,22 @@ document.addEventListener('click', async ev => {
     if (jin) { S.simJob = jin.id; arrive(jin, loc); } else toast(t('notThere', { d: fmtD(dist(jnear, loc)), j: short(jnear.name) }));
   }
   else if ('stop' in d) leave();
+  else if ('simping' in d) { S.ping = true; }
+  else if ('confirm' in d) {
+    const o = openOf(S.me); S.ping = false; if (!o) return render();
+    b.disabled = true; const loc = S.simLoc === 'real' ? await readLoc(null) : near(job(o.job), 30, 20);
+    if (loc && inside(job(o.job), loc)) { o.lastOk = new Date().toISOString(); lastRead = Date.now(); (S.checks = S.checks || []).push({ sub: S.me, job: o.job, date: todayK(), at: o.lastOk, loc, ok: true }); toast(t('confirmedT')); }
+    else if (loc) { leave(false, o.lastOk || o.in); }
+    else toast(t('noGps'));
+  }
+  else if ('simbg' in d) {
+    // Demo: as if the page sat in the background for 3 hours after the last confirmation, then reopened away from the job
+    const o = openOf(S.me); if (!o) return;
+    const back = Date.now() - 3 * 36e5; if (new Date(o.in).getTime() > back - 2 * 36e5) o.in = new Date(back - 2 * 36e5).toISOString();
+    o.lastOk = new Date(back).toISOString(); lastRead = back;
+    evalLoc(near(job(o.job), 2500, 1500));
+  }
+  else if ('remind' in d) S.remind = d.remind;
   else if ('simjob' in d) S.simJob = d.simjob;
   else if ('simloc' in d) { S.simLoc = d.simloc; if (d.simloc === 'real') { if (watchId == null) startGps(); } else stopGps(); }
   else if ('steps' in d) { const el = sheet(stepsSheetHTML(d.steps), () => {}); el.dataset.kind = 'steps'; el.dataset.job = d.steps; return; }
