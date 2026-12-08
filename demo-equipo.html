@@ -8,6 +8,7 @@
 <title>Sonec · Demo subcontratistas</title>
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#0d0d0f);--card:light-dark(#fff,#18181b);--ink:light-dark(#17171a,#ecebe8);--mute:light-dark(#62605c,#a4a29d);--line:light-dark(#e2ded8,#2a2a2e);--cu:#a24c1c;--cu2:light-dark(#a8501d,#ec9259);--ok:light-dark(#1f7a45,#62c48a);--okbg:light-dark(#e3f4ea,#10291b);--wa:light-dark(#8a5a0e,#e8b04f);--wabg:light-dark(#fdf1dc,#2b2111);--no:light-dark(#b23a26,#ec7a5a);--nobg:light-dark(#fbe4df,#2c1511)}
 *{box-sizing:border-box}
@@ -153,17 +154,31 @@ details[open].card>summary::after{transform:rotate(-135deg)}
 .crew{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chipav{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px;font-size:14px}
 .av.sm{width:24px;height:24px;font-size:12px}
+
+.tmap{height:260px;border-radius:14px;overflow:hidden;background:#16161a;z-index:0}
+.maplegend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#a4a29d;font-size:13px;margin:8px 0 0}
+.lg{width:18px;height:18px;border-radius:50%;background:#8a877f;display:inline-grid;place-items:center;font-size:10px;font-weight:800;color:#fff;margin-left:6px}.lg.on{background:#1f8a4c;margin-left:0}
+.mkwrap{background:none;border:0}
+.mk{transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:max-content;font-family:Barlow,system-ui,sans-serif}
+.mkd{width:14px;height:14px;border-radius:50%;background:#8a877f;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.mkp{display:flex}.mkp i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#1f8a4c;color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);margin-left:-8px}.mkp i:first-child{margin-left:0}
+.mkl{background:rgba(13,13,15,.82);color:#fff;font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.mk.on .mkl{background:#1f8a4c}
+.leaflet-popup-content{font-family:Barlow,system-ui,sans-serif;font-size:15px;line-height:1.5;margin:10px 14px}
+.pp{display:flex;align-items:center;gap:6px}.ppd{width:9px;height:9px;border-radius:50%;background:#1f8a4c}
+.leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font-size:22px}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<script src="vendor/leaflet/leaflet.js"></script>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 <script>
 (() => {
 const KEY = 'sonec-demo-equipo-v7';
 const T = {
 es: {
-  toPay: 'Por pagar', nothingToPay: 'No hay nada por pagar.', houseTag: 'Tu casa',
+  toPay: 'Por pagar', nothingToPay: 'No hay nada por pagar.', houseTag: 'Casa Cristian', legendOn: 'persona trabajando', legendOff: 'obra sin gente', nobodyThere: 'Nadie ahí ahora',
   teamNow: 'Tu equipo ahora', workingN: '{n} trabajando ahora', workingN1: '1 trabajando ahora', mapL: 'Mapa de las obras con la gente que está en cada una', tTeam: 'Equipo', tTeamS: 'trabajando', tWeek: 'Semana', tWeekS: 'horas esta semana', tPay: 'Pagos', tPayS: 'por pagar', tJobs: 'Obras', tJobsS: 'activas',
   whoWhere: '¿Dónde está cada uno?', filterJob: 'Filtrar por obra', allJobs: 'Todas las obras', tapPerson: 'Toca a alguien para ver su día: ubicación, fotos y pasos.', leftAt: 'Se fue {t}', notYet: 'No ha llegado hoy', atJob: 'en la obra', awayJob: 'lejos',
   workingAt: 'trabajando en {j}', seeWeek: 'Ver su semana', showWho: 'Ver a', everyone: 'Todos', payBtn: 'Pagar', payHelp: 'Todo lo enviado que falta pagar, por persona.', nowN: '{n} ahí ahora', nowN1: '1 ahí ahora', lastStep: 'último: {s} ({n})', openMap: 'Abrir en el mapa',
@@ -197,7 +212,7 @@ es: {
   methods: ['Zelle', 'Efectivo', 'Cheque', 'Transferencia'], sample: 'Foto de ejemplo'
 },
 en: {
-  toPay: 'To pay', nothingToPay: 'Nothing to pay.', houseTag: 'Your house',
+  toPay: 'To pay', nothingToPay: 'Nothing to pay.', houseTag: "Cristian's house", legendOn: 'person working', legendOff: 'job with nobody', nobodyThere: 'Nobody there now',
   teamNow: 'Your team now', workingN: '{n} working now', workingN1: '1 working now', mapL: 'Map of the jobs with the people at each one', tTeam: 'Team', tTeamS: 'working', tWeek: 'Week', tWeekS: 'hours this week', tPay: 'Payments', tPayS: 'to pay', tJobs: 'Jobs', tJobsS: 'active',
   whoWhere: 'Where is everyone?', filterJob: 'Filter by job', allJobs: 'All jobs', tapPerson: 'Tap someone to see their day: location, photos and steps.', leftAt: 'Left {t}', notYet: "Hasn't arrived today", atJob: 'at the job', awayJob: 'away',
   workingAt: 'working at {j}', seeWeek: 'See their week', showWho: 'Show', everyone: 'Everyone', payBtn: 'Pay', payHelp: 'Everything sent and not paid yet, by person.', nowN: '{n} there now', nowN1: '1 there now', lastStep: 'last: {s} ({n})', openMap: 'Open in maps',
@@ -454,6 +469,7 @@ function teamToday() {
 }
 // A small map drawn from the jobs' own coordinates: no map service, no tracking between jobs
 function teamMap(team) {
+  if (window.L) return `<div id="tmap" class="tmap" role="region" aria-label="${t('mapL')}"></div><p class="maplegend"><span class="lg on">J</span>${t('legendOn')} <span class="lg"></span>${t('legendOff')}</p>`;
   const js = S.jobs.filter(j => j.lat != null), W = 340, H = 230, P = 34;
   const la = js.map(j => j.lat), lo = js.map(j => j.lng), mnA = Math.min(...la), mxA = Math.max(...la), mnO = Math.min(...lo), mxO = Math.max(...lo);
   const X = v => P + (v - mnO) / ((mxO - mnO) || 1) * (W - 2 * P), Y = v => P - 8 + (mxA - v) / ((mxA - mnA) || 1) * (H - 2 * P - 6);
@@ -521,11 +537,34 @@ function bossView() {
   return `<section class="hero bosshero"><div class="grow"><span class="${on ? 'live' : 'hm'}">${on ? '<i></i>' : ''}${t('teamNow')}</span><h2>${pl('workingN', on)}</h2>${teamMap(team)}</div></section>${tiles}${body}`;
 }
 
+
+// Street map of the jobs: one green circle per person working there now; tap a job to see who is there
+let lmap = null;
+function initMap() {
+  const el = document.getElementById('tmap');
+  if (lmap) { lmap.remove(); lmap = null; }
+  if (!el || !window.L) return;
+  const team = teamToday(), js = S.jobs.filter(j => j.lat != null), pts = [];
+  lmap = L.map(el, { scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.5 });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(lmap);
+  js.forEach(j => {
+    const here = team.filter(x => x.st === 'on' && x.j && x.j.id === j.id), tag = j.test ? t('houseTag') : (j.tag || short(j.name));
+    pts.push([j.lat, j.lng]);
+    L.circle([j.lat, j.lng], { radius: j.r, color: here.length ? '#1f8a4c' : '#8a877f', weight: 1.5, fillOpacity: here.length ? 0.15 : 0.06 }).addTo(lmap);
+    const html = `<div class="mk ${here.length ? 'on' : ''}">${here.length ? `<span class="mkp">${here.map(x => `<i>${esc(x.s.name[0])}</i>`).join('')}</span>` : '<span class="mkd"></span>'}<span class="mkl">${esc(tag)}</span></div>`;
+    L.marker([j.lat, j.lng], { icon: L.divIcon({ className: 'mkwrap', html, iconSize: null }), keyboard: true, title: short(j.name), zIndexOffset: here.length ? 1000 : 0 })
+      .addTo(lmap)
+      .bindPopup(`<b>${esc(short(j.name))}</b><br>${here.length ? here.map(x => `<span class="pp"><span class="ppd"></span>${esc(x.s.name.replace(/ \(.*\)$/, ''))} · ${t('since', { t: tm(x.o.in) })}</span>`).join('') : `<span class="mute">${t('nobodyThere')}</span>`}`);
+  });
+  if (pts.length) lmap.fitBounds(pts, { padding: [36, 36] });
+}
+
 function render() {
   document.documentElement.lang = S.lang;
   document.getElementById('app').innerHTML = `<header class="top"><div class="row"><b>Sonec</b><span class="demo">${t('demo')}</span><span class="sp"></span><button class="lnk" data-lang>${t('lang')}</button><button class="lnk" data-reset>${t('reset')}</button></div>
     <div class="seg" role="group" aria-label="${t('title')}"><button data-as="sub" aria-pressed="${S.as === 'sub'}">${t('asSub')}</button><button data-as="boss" aria-pressed="${S.as === 'boss'}">${t('asBoss')}</button></div></header>
     <main>${S.as === 'sub' ? subView() : bossView()}<p class="mute" style="text-align:center;margin-top:18px">${t('about')}</p></main>`;
+  initMap();
 }
 
 let lastFocus = null;
