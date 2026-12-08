@@ -131,6 +131,14 @@ details[open].card>summary::after{transform:rotate(-135deg)}
 @media (prefers-reduced-motion:no-preference){.step.pop .ck{animation:draw .35s ease-out}@keyframes draw{from{stroke-dashoffset:24}}.step.pop .bx{animation:bump .3s ease-out}@keyframes bump{50%{transform:scale(1.18)}}}
 .step{font-size:17px;min-height:58px}
 .step .bx{width:30px;height:30px}
+
+.demobar{border:1.5px dashed light-dark(#d9b38f,#5a3b22);background:light-dark(#fff8f1,#1d140d);border-radius:16px;padding:12px;margin-bottom:12px}
+.dbh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.seg2{display:flex;gap:6px}.seg2 button{flex:1;min-height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.seg2 button[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#fff}
+.btn.arrive{min-height:72px;font-size:21px;display:flex;gap:10px;align-items:center;justify-content:center;border-radius:18px;margin:0 0 12px}
+.btn.arrive svg{width:26px;height:26px}
+.hero .big{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -141,6 +149,8 @@ details[open].card>summary::after{transform:rotate(-135deg)}
 const KEY = 'sonec-demo-equipo-v5';
 const T = {
 es: {
+  testMode: 'Modo de prueba', testOnly: 'solo en el demo', modeSim: 'Simular', modeReal: 'Mi GPS real', simHelp2: 'Hace como si estuvieras en Remodelación Lehi. Toca "Llegué a la obra".', realHelp: 'Usa tu ubicación de verdad. Si estás en una obra o en tu casa de prueba, el reloj empieza solo. Al alejarte más de 150 m, para solo.', realNeedHouse: 'Primero párate en tu casa y toca "Poner la casa de prueba donde estoy".', simLeave: 'Simular que me fui',
+  arriveQ: '¿Llegaste a la obra?', arriveHelp: 'Toca el botón cuando llegues. La app revisa tu ubicación y empieza a contar.', arriveBtn: 'Llegué a la obra', backBtn: 'Volví a la obra', doneToday: 'Terminaste por hoy', doneTodayHelp: 'Revisa fotos y pasos, y envía tu día.', stopNow: 'Terminar ahora', seeTime: 'Ver mis horas de hoy o agregar material', notThere: 'No estás en ninguna obra. La más cerca, {j}, está a {d}.',
   setHouseFirst: 'Primero pon la casa de prueba donde estás (abajo, en Solo para probar).', houseT: 'Casa de prueba', houseHow: 'Párate en tu casa y toca el botón. La app guarda ese punto solo en este celular. Después elige GPS real y el tiempo empieza solo.', houseSet: 'Ya está guardada en este celular. Elige GPS real abajo y camina 2 cuadras para ver cómo se detiene.', houseBtn: 'Poner la casa de prueba donde estoy', houseAgain: 'Volver a ponerla donde estoy', houseDone: 'Listo. La casa de prueba quedó donde estás.', noSpot: 'sin ubicación todavía',
   qTime: 'Tiempo', qTimeOn: 'Contando ahora', qTimeSee: 'Ver mi día', qLoc: 'Ubicación', qLocOk: 'En la obra', qLocFar: 'Lejos', qLocDo: 'Comprobar ahora', qPh: 'Fotos', qPhDo: 'Tomar foto', qSteps: 'Pasos', qStepsDo: 'Marcar terminados', qStepsToday: '{n} hoy',
   locOk: 'Estás en la obra · {d}', locOkV: 'En la obra · {d}', locFar: 'Lejos de la obra · {d}', locFarT: 'Estás a {d} de la obra. Victor lo verá en amarillo.', locNone: 'Ubicación sin comprobar', checking: 'Buscando...', todayL: 'hoy', todaySoFar: 'Lo de hoy', sendShort: 'Enviar',
@@ -169,6 +179,8 @@ es: {
   methods: ['Zelle', 'Efectivo', 'Cheque', 'Transferencia'], sample: 'Foto de ejemplo'
 },
 en: {
+  testMode: 'Test mode', testOnly: 'demo only', modeSim: 'Simulate', modeReal: 'My real GPS', simHelp2: 'Acts as if you were at Remodelación Lehi. Tap "I arrived at the job".', realHelp: 'Uses your real location. At a job or your test house, the clock starts by itself. More than 150 m away, it stops by itself.', realNeedHouse: 'First stand at your house and tap "Put the test house where I am".', simLeave: 'Simulate that I left',
+  arriveQ: 'Did you get to the job?', arriveHelp: 'Tap the button when you arrive. The app checks your location and starts counting.', arriveBtn: 'I arrived at the job', backBtn: 'I went back to the job', doneToday: "You're done for today", doneTodayHelp: 'Check photos and steps, then send your day.', stopNow: 'Finish now', seeTime: "See today's hours or add materials", notThere: "You're not at any job. The closest, {j}, is {d} away.",
   setHouseFirst: 'First set the test house where you are (below, in For testing only).', houseT: 'Test house', houseHow: 'Stand at your house and tap the button. The app saves that spot only on this phone. Then pick Real GPS and time starts by itself.', houseSet: 'Saved on this phone. Pick Real GPS below and walk 2 blocks to see it stop.', houseBtn: 'Put the test house where I am', houseAgain: 'Set it again where I am', houseDone: 'Done. The test house is where you are.', noSpot: 'no location yet',
   qTime: 'Time', qTimeOn: 'Counting now', qTimeSee: 'See my day', qLoc: 'Location', qLocOk: 'At the job', qLocFar: 'Far', qLocDo: 'Check now', qPh: 'Photos', qPhDo: 'Take photo', qSteps: 'Steps', qStepsDo: 'Check off done', qStepsToday: '{n} today',
   locOk: "You're at the job · {d}", locOkV: 'At the job · {d}', locFar: 'Away from the job · {d}', locFarT: "You're {d} from the job. Victor will see it in yellow.", locNone: 'Location not checked', checking: 'Finding...', todayL: 'today', todaySoFar: 'Today so far', sendShort: 'Send',
@@ -284,16 +296,21 @@ function leave(fromGps) { const o = openOf(S.me); if (!o) return; o.out = new Da
   if (fromGps && hrs(o) < 2 / 60) S.entries = S.entries.filter(e => e !== o);
   toast(t('stoppedT', { j: short(job(o.job).name) })); }
 
-let watchId = null, outsideCount = 0;
+let watchId = null, outsideCount = 0, lastPos = null;
+// A fresh reading from the watcher is used first; asking the phone again while it is watching can hang
+const fresh = () => lastPos && Date.now() - lastPos.t < 30000 ? { ...lastPos } : null;
+const oneFix = () => fresh() ? Promise.resolve(fresh()) : new Promise(res => navigator.geolocation.getCurrentPosition(p => res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) }), () => res(null), { enableHighAccuracy: true, timeout: 12000, maximumAge: 5000 }));
+// One place decides start and stop from a location reading, used by the watcher and right after setting the test house
+function evalLoc(loc) {
+  const o = openOf(S.me), mine = sub(S.me).jobs.map(job).filter(x => x.lat != null);
+  if (!o) { const j = mine.find(x => inside(x, loc)); if (j) { S.simJob = j.id; arrive(j, loc); save(); render(); } }
+  else if (!inside(job(o.job), loc)) { if (++outsideCount >= 2) { outsideCount = 0; leave(true); save(); render(); } } // two readings in a row, so one bad reading does not stop the clock
+  else outsideCount = 0;
+}
 function startGps() {
   if (!navigator.geolocation) { toast(t('noGps')); return; }
-  watchId = navigator.geolocation.watchPosition(p => {
-    const loc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) };
-    const o = openOf(S.me), mine = sub(S.me).jobs.map(job).filter(x => x.lat != null);
-    if (!o) { const j = mine.find(x => inside(x, loc)); if (j) { arrive(j, loc); save(); render(); } }
-    else if (!inside(job(o.job), loc)) { if (++outsideCount >= 2) { outsideCount = 0; leave(true); save(); render(); } } // two readings in a row, so one bad reading does not stop the clock
-    else outsideCount = 0;
-  }, () => toast(t('noGps')), { enableHighAccuracy: true, maximumAge: 15000, timeout: 20000 });
+  watchId = navigator.geolocation.watchPosition(p => { lastPos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy), t: Date.now() }; evalLoc(lastPos); },
+    err => { if (err.code === 1) toast(t('noGps')); }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
   render();
 }
 function stopGps() { if (watchId != null) navigator.geolocation.clearWatch(watchId); watchId = null; render(); }
@@ -335,42 +352,46 @@ function lastCheck(sid, k) {
 }
 function curJob(me, k) { const o = openOf(me.id); if (o) return job(o.job); const es = dayEntries(me.id, k); return es.length ? job(es[es.length - 1].job) : job(S.simJob) || job(me.jobs[0]); }
 
+const hms = h => { const s = Math.max(0, Math.floor(h * 3600)); return Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
 function subView() {
   const me = sub(S.me), o = openOf(me.id), tk = todayK(), es = dayEntries(me.id, tk), h = es.reduce((a, e) => a + hrs(e), 0);
   const j = curJob(me, tk), c = lastCheck(me.id, tk), ph = dayPhotos(me.id, tk), stToday = daySteps(me.id, tk), doneAll = j.steps.filter(s => s.done).length;
   const pend = daysOf(me.id).filter(k => k !== tk && !isSent(me.id, k));
   const weeks = [...new Set(S.entries.filter(e => e.sub === me.id).map(e => weekOf(e.in)))].sort().reverse();
-  const locTxt = c ? (c.ok ? t('locOk', { d: fmtD(dist(job(c.job), c.loc)) }) : t('locFar', { d: fmtD(dist(job(c.job), c.loc)) })) : t('locNone');
-  return `<section class="hero" aria-live="polite"><div class="grow">
-      ${o ? `<span class="live"><i></i>${t('counting')}</span><h2>${esc(short(j.name))}</h2><div class="big" id="clock">${hm(hrs(o))}</div><p class="hm">${t('since', { t: tm(o.in) })} · ${t('stopsAlone')}</p>`
-          : `<span class="hm">${t('hi', { n: esc(me.name.split(' ')[0]) })}</span><h2>${t('notCounting')}</h2><div class="big">${hm(h)} <small>h ${t('todayL')}</small></div><p class="hm">${t('startsAlone')}</p>`}
-      <p class="locline ${c ? (c.ok ? 'ok' : 'wa') : ''}">${IC.pin}<span>${locTxt}${c ? ' · ' + tm(c.at) : ''}</span></p></div>
-    <div class="radar">${radar(c ? job(c.job) : j, c)}</div></section>
-  <div class="tiles">
-    <button class="tile" data-time><span class="ic">${IC.clock}</span><b>${t('qTime')}</b><span class="v">${hm(h)} h</span><span class="mute">${o ? t('qTimeOn') : t('qTimeSee')}</span></button>
-    <button class="tile ${c && c.ok ? 'ok' : ''}" data-check><span class="ic">${IC.pin}</span><b>${t('qLoc')}</b><span class="v">${c ? (c.ok ? t('qLocOk') : t('qLocFar')) : '...'}</span><span class="mute">${t('qLocDo')}</span></button>
-    <button class="tile ${ph.length ? 'ok' : ''}" data-addph="${tk}" ${ph.length >= MAXPH ? 'disabled' : ''}><span class="ic">${IC.cam}</span><b>${t('qPh')}</b><span class="v">${ph.length}</span><span class="mute">${t('qPhDo')}</span></button>
-    <button class="tile ${stToday.length ? 'ok' : ''}" data-steps="${j.id}"><span class="ic">${IC.list}</span><b>${t('qSteps')}</b><span class="v">${doneAll}/${j.steps.length}</span><span class="mute">${stToday.length ? t('qStepsToday', { n: stToday.length }) : t('qStepsDo')}</span></button>
-  </div>
-  ${ph.length || stToday.length ? `<section class="card"><h3>${t('todaySoFar')}</h3>${stToday.length ? `<div class="chips">${stToday.map(x => `<span class="pill ok">✓ ${esc(x.s.name)}</span>`).join('')}</div>` : ''}${ph.length ? `<div class="thumbs">${ph.map(p => `<button class="pic" data-view="${p.id}" aria-label="${t('qPh')} ${tm(p.at)}"><img src="${p.data}" alt="">${p.ok != null ? `<span class="pdot ${p.ok ? 'ok' : 'wa'}"></span>` : ''}</button>`).join('')}</div>` : ''}</section>` : ''}
-  ${pend.length ? `<section class="card"><h3>${t('pendingDays')}</h3><ul class="list">${pend.map(k => `<li><span class="grow"><b>${dnameK(k)}</b> · ${hm(dayEntries(me.id, k).reduce((a, e) => a + hrs(e), 0))} h<br><span class="mute">${pl('photosN', dayPhotos(me.id, k).length)} · ${pl('stepsN', daySteps(me.id, k).length)}</span></span><button class="btn" style="width:auto;min-height:42px;font-size:15px" data-send="${k}">${t('sendShort')}</button></li>`).join('')}</ul></section>` : ''}
-  <details class="card" data-keep="hours" ${(S.open || {}).hours ? 'open' : ''}><summary><h3>${t('myHours')}</h3></summary>
+  const real = S.simLoc === 'real', house = job('j0');
+  const demoBar = `<section class="demobar"><div class="dbh"><b>${t('testMode')}</b><span class="mute">${t('testOnly')}</span></div>
+    <div class="seg2" role="group"><button data-simloc="in" aria-pressed="${!real}">${t('modeSim')}</button><button data-simloc="real" aria-pressed="${real}">${t('modeReal')}</button></div>
+    <p class="mute" style="margin:6px 0 0">${real ? (house.lat == null ? t('realNeedHouse') : t('realHelp')) : t('simHelp2')}</p>
+    ${real ? `<button class="btn sec" style="margin-top:8px;min-height:44px;font-size:15px" data-here="j0">${house.lat == null ? t('houseBtn') : t('houseAgain')}</button>` : ''}
+    ${!real && o ? `<button class="btn sec" style="margin-top:8px;min-height:44px;font-size:15px" data-simout>${t('simLeave')}</button>` : ''}</section>`;
+  const hero = o
+    ? `<section class="hero" aria-live="polite"><div class="grow"><span class="live"><i></i>${t('counting')}</span><h2>${esc(short(j.name))}</h2>
+        <div class="big" id="clock">${hms(hrs(o))}</div><p class="hm">${t('since', { t: tm(o.in) })}</p>
+        <p class="locline ${c ? (c.ok ? 'ok' : 'wa') : ''}">${IC.pin}<span>${c ? (c.ok ? t('locOk', { d: fmtD(dist(job(c.job), c.loc)) }) : t('locFar', { d: fmtD(dist(job(c.job), c.loc)) })) : ''}</span></p></div>
+        <div class="radar">${radar(c ? job(c.job) : j, c)}</div></section>`
+    : `<section class="hero" aria-live="polite"><div class="grow"><span class="hm">${t('hi', { n: esc(me.name.split(' ')[0]) })}</span><h2>${es.length ? t('doneToday') : t('arriveQ')}</h2>
+        <div class="big">${hm(h)} <small>h ${t('todayL')}</small></div><p class="hm">${es.length ? t('doneTodayHelp') : t('arriveHelp')}</p></div></section>`;
+  const actions = `<div class="tiles">
+      <button class="tile ${ph.length ? 'ok' : ''}" data-addph="${tk}" ${ph.length >= MAXPH ? 'disabled' : ''}><span class="ic">${IC.cam}</span><b>${t('qPh')}</b><span class="v">${ph.length}</span><span class="mute">${t('qPhDo')}</span></button>
+      <button class="tile ${stToday.length ? 'ok' : ''}" data-steps="${j.id}"><span class="ic">${IC.list}</span><b>${t('qSteps')}</b><span class="v">${doneAll}/${j.steps.length}</span><span class="mute">${stToday.length ? t('qStepsToday', { n: stToday.length }) : t('qStepsDo')}</span></button></div>`;
+  return `${demoBar}${hero}
+  ${!o ? (es.length ? `<button class="btn sec" style="min-height:48px;margin-bottom:12px;display:flex;gap:8px;align-items:center;justify-content:center" data-arrive>${IC.pin}<span>${t('backBtn')}</span></button>` : `<button class="btn arrive" data-arrive>${IC.pin}<span>${t('arriveBtn')}</span></button>`) : ''}
+  ${o || es.length ? actions : ''}
+  ${o ? `<p class="mute" style="text-align:center;margin:0 0 6px">${t('stopsAlone')}</p><button class="btn sec" style="min-height:44px" data-stop>${t('stopNow')}</button>` : ''}
+  ${ph.length || stToday.length ? `<section class="card" style="margin-top:12px"><h3>${t('todaySoFar')}</h3>${stToday.length ? `<div class="chips">${stToday.map(x => `<span class="pill ok">✓ ${esc(x.s.name)}</span>`).join('')}</div>` : ''}${ph.length ? `<div class="thumbs">${ph.map(p => `<button class="pic" data-view="${p.id}" aria-label="${t('qPh')} ${tm(p.at)}"><img src="${p.data}" alt="">${p.ok != null ? `<span class="pdot ${p.ok ? 'ok' : 'wa'}"></span>` : ''}</button>`).join('')}</div>` : ''}</section>` : ''}
+  ${es.length && !o ? `<button class="btn sec" style="min-height:44px;margin-top:12px" data-time>${t('seeTime')}</button>` : ''}
+  ${pend.length ? `<section class="card" style="margin-top:12px"><h3>${t('pendingDays')}</h3><ul class="list">${pend.map(k => `<li><span class="grow"><b>${dnameK(k)}</b> · ${hm(dayEntries(me.id, k).reduce((a, e) => a + hrs(e), 0))} h<br><span class="mute">${pl('photosN', dayPhotos(me.id, k).length)} · ${pl('stepsN', daySteps(me.id, k).length)}</span></span><button class="btn" style="width:auto;min-height:42px;font-size:15px" data-send="${k}">${t('sendShort')}</button></li>`).join('')}</ul></section>` : ''}
+  <details class="card" style="margin-top:12px" data-keep="hours" ${(S.open || {}).hours ? 'open' : ''}><summary><h3>${t('myHours')}</h3></summary>
     ${weeks.map(w => { const ks = daysOf(me.id).filter(k => weekOf(k + 'T12:00:00') === w); const tot = ks.reduce((a, k) => a + dayEntries(me.id, k).reduce((b, e) => b + hrs(e), 0), 0);
       return `<p class="sub2">${w === curWeek() ? t('thisWeek') : t('weekOf', { d: dnameK(w) })}</p><ul class="list">${ks.map(k => `<li><span class="grow"><b>${dnameK(k)}</b>${isSent(me.id, k) ? ` · <span class="mute">✓ ${t('sent')}</span>` : k === tk ? '' : ` · <span class="mute">${t('notSent')}</span>`}</span><span class="num">${hm(dayEntries(me.id, k).reduce((b, e) => b + hrs(e), 0))} h</span></li>`).join('')}</ul><div class="tot"><span>${t('totalH')}</span><span>${hm(tot)} h</span></div>`; }).join('')}</details>
-  <details class="card" style="border-style:dashed" data-keep="sim" ${(S.open || {}).sim ? 'open' : ''}><summary><h3>${t('simT')}</h3></summary><p class="mute" style="margin:4px 0 8px">${t('simHelp')}</p>
-    ${(() => { const hj = job('j0'); return `<div class="note cu"><b>${t('houseT')}</b><br>${hj.lat != null ? t('houseSet') : t('houseHow')}<button class="btn" style="margin-top:8px;min-height:44px;font-size:15px" data-here="j0">${hj.lat != null ? t('houseAgain') : t('houseBtn')}</button></div>`; })()}
-    <label class="mute" for="simjob">${t('pickSim')}</label><select id="simjob">${me.jobs.map(id => `<option value="${id}"${S.simJob === id ? ' selected' : ''}>${esc(job(id).name)}</option>`).join('')}</select>
-    <div class="row2" style="margin-top:10px"><button class="btn" data-simin ${o ? 'disabled' : ''}>${t('simIn')}</button><button class="btn stop" data-simout ${o ? '' : 'disabled'}>${t('simOut')}</button></div>
-    <p class="mute" style="margin:12px 0 4px">${t('simLocL')}</p><div class="sim">${['in', 'far', 'real'].map(m => `<button data-simloc="${m}" aria-pressed="${(S.simLoc || 'in') === m}">${t('simLoc_' + m)}</button>`).join('')}</div>
-    ${watchId != null ? `<p class="note ok">${t('realOn')}</p>` : ''}</details>
   ${sendDock(me, tk, o, es)}`;
 }
 function sendDock(me, k, o, es) {
   const sentAt = isSent(me.id, k);
   const changed = sentAt && (dayPhotos(me.id, k).some(p => p.at > sentAt) || daySteps(me.id, k).some(x => x.s.done.at > sentAt) || es.some(e => (e.out || '') > sentAt));
   let inner;
-  if (o) inner = `<p class="dockmsg">${t('sendWait')}</p>`;
-  else if (!es.length) inner = `<p class="dockmsg">${t('startsAlone')}</p>`;
+  if (o) return '';
+  else if (!es.length) return '';
   else if (sentAt && !changed) inner = `<p class="dockmsg ok">✓ ${t('sent')} · ${tm(sentAt)}</p>`;
   else inner = `<button class="btn glow" data-send="${k}">${IC.send}<span>${sentAt ? t('resend') : t('send')}</span></button>`;
   return `<div class="dock"><div>${inner}</div></div>`;
@@ -381,7 +402,7 @@ function readLoc(j) {
   if (m === 'in') return Promise.resolve({ ...near(j, 35, -25) });
   if (m === 'far') return Promise.resolve({ ...near(j, 1900, 1200) });
   if (!navigator.geolocation) return Promise.resolve(null);
-  return new Promise(res => navigator.geolocation.getCurrentPosition(p => res({ lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) }), () => res(null), { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }));
+  return oneFix();
 }
 function stepsSheetHTML(jid) {
   const j = job(jid), me = S.me, done = j.steps.filter(s => s.done).length;
@@ -463,6 +484,17 @@ document.addEventListener('click', async ev => {
   else if ('simout' in d) leave();
   else if ('gps' in d) { watchId != null ? stopGps() : startGps(); return; }
   else if ('addph' in d) { photoDay = d.addph || todayK(); document.getElementById('picker').click(); return; }
+  else if ('arrive' in d) {
+    const me = sub(S.me), mine = me.jobs.map(job).filter(x => x.lat != null), real = S.simLoc === 'real';
+    if (real && job('j0').lat == null && !mine.length) { toast(t('realNeedHouse')); return; }
+    b.disabled = true; b.querySelector('span').textContent = t('checking');
+    const loc = real ? await readLoc(null) : near(job(S.simJob).lat != null ? job(S.simJob) : job('j1'), 35, -25);
+    if (!loc) { toast(t('noGps')); render(); return; }
+    const jin = mine.find(x => inside(x, loc)), jnear = mine.slice().sort((a, c) => dist(a, loc) - dist(c, loc))[0];
+    (S.checks = S.checks || []).push({ sub: me.id, job: (jin || jnear).id, date: todayK(), at: new Date().toISOString(), loc, ok: !!jin });
+    if (jin) { S.simJob = jin.id; arrive(jin, loc); } else toast(t('notThere', { d: fmtD(dist(jnear, loc)), j: short(jnear.name) }));
+  }
+  else if ('stop' in d) leave();
   else if ('simloc' in d) { S.simLoc = d.simloc; if (d.simloc === 'real') { if (watchId == null) startGps(); } else stopGps(); }
   else if ('steps' in d) { const el = sheet(stepsSheetHTML(d.steps), () => {}); el.dataset.kind = 'steps'; el.dataset.job = d.steps; return; }
   else if ('check' in d) {
@@ -538,14 +570,14 @@ document.addEventListener('click', async ev => {
     return;
   } else if ('here' in d) {
     const j = job(d.here); if (!navigator.geolocation) return toast(t('noGps')); b.disabled = true;
-    const loc = await new Promise(res => navigator.geolocation.getCurrentPosition(p => res(p.coords), () => res(null), { enableHighAccuracy: true, timeout: 12000 }));
-    if (loc) { j.lat = loc.latitude; j.lng = loc.longitude; toast(j.test ? t('houseDone') : t('jobMoved')); if (j.test && (S.simLoc || 'in') === 'real') S.simJob = j.id; } else toast(t('noGps'));
+    const loc = await oneFix();
+    if (loc) { j.lat = loc.lat; j.lng = loc.lng; toast(j.test ? t('houseDone') : t('jobMoved')); if (j.test && S.simLoc === 'real') { S.simJob = j.id; evalLoc(loc); } } else toast(t('noGps'));
   } else return;
   save(); render();
 });
 
 if (S.simLoc === 'real') startGps();
-setInterval(() => { const c = document.getElementById('clock'), o = openOf(S.me); if (c && o) c.textContent = hm(hrs(o)); }, 30000);
+setInterval(() => { const c = document.getElementById('clock'), o = openOf(S.me); if (c && o) c.textContent = hms(hrs(o)); }, 1000);
 render();
 })();
 </script>
