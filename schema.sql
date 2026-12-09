@@ -667,3 +667,7 @@ grant execute on function public.client_siblings(text) to anon, authenticated;
 
 -- v13 (dic 2026): client_project devuelve method y receipt_file de cada pago; client-files firma esos recibos
 -- para que el cliente los vea en su portal (Dinero > Pagos > Ver recibo). proyecto.html?p=TOKEN&tab=pays abre en Pagos.
+
+-- v14_client_general_view (applied 2026-12-09): client_project() sends only general data to the client portal.
+--   materials: only { purchased } per material (no name, quantity, unit or date); the list stays in the admin.
+--   updates: only id, body, created_at for updates with text; photos are not sent, so client-files no longer signs them.
