@@ -19,7 +19,10 @@
   }
   const inR = (d, r) => d && d >= r[0] && d <= r[1];
 
+  // Test projects are for practice: they never count in Mi negocio or taxes
+  const realOnly = B => B.filter(b => !b.project.is_test);
   function view(B, leads, h) {
+    B = realOnly(B);
     const r = range(BIZ.per);
     const pays = B.flatMap(b => b.payments.map(x => ({ ...x, b })));
     const exps = B.flatMap(b => (b.expenses || []).map(x => ({ ...x, b })));
@@ -94,6 +97,7 @@
   }
 
   function taxRows(B, per) {
+    B = realOnly(B);
     const inP = d => String(d || '').startsWith(per);
     const exp = B.flatMap(b => (b.expenses || []).filter(e => inP(e.spent_on)).map(e => ({ e, b, cat: ((b.budget || []).find(x => x.id === e.budget_id) || {}).category || t('noCat') }))).sort((a, b) => String(a.e.spent_on).localeCompare(String(b.e.spent_on)));
     const pay = B.flatMap(b => b.payments.filter(p => inP(p.paid_on)).map(p => ({ p, b }))).sort((a, b) => String(a.p.paid_on).localeCompare(String(b.p.paid_on)));
