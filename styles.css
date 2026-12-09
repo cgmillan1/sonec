@@ -870,3 +870,7 @@ details.fold[open]>summary{margin-bottom:10px}
 .xfold summary::after,.xbud summary b::after,.xmore summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:6px;transition:transform .2s}
 .xbud summary b::after{display:inline-block;vertical-align:3px}
 details[open]>summary::after,details[open]>summary b::after{transform:rotate(-135deg)}
+/* client portal: materials as a single progress number */
+.matg{display:flex;align-items:baseline;gap:10px;margin:6px 0 8px}
+.matg b{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-size:40px;line-height:1}
+.matg span{color:var(--mute)}
