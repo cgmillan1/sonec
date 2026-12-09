@@ -671,3 +671,7 @@ grant execute on function public.client_siblings(text) to anon, authenticated;
 -- v14_client_general_view (applied 2026-12-09): client_project() sends only general data to the client portal.
 --   materials: only { purchased } per material (no name, quantity, unit or date); the list stays in the admin.
 --   updates: only id, body, created_at for updates with text; photos are not sent, so client-files no longer signs them.
+
+-- v15_test_projects (applied 2026-12-09): projects.is_test boolean not null default false.
+--   Test projects are left out of the admin money summary, commission, Mi negocio and the tax export.
+--   Created Victor's practice project: client TESTEAR, "PROYECTO DE PRUEBA" (estimate, 3 payment stages, steps, materials).
