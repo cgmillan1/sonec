@@ -675,3 +675,10 @@ grant execute on function public.client_siblings(text) to anon, authenticated;
 -- v15_test_projects (applied 2026-12-09): projects.is_test boolean not null default false.
 --   Test projects are left out of the admin money summary, commission, Mi negocio and the tax export.
 --   Created Victor's practice project: client TESTEAR, "PROYECTO DE PRUEBA" (estimate, 3 payment stages, steps, materials).
+
+-- v16_service_role_grants_stripe_portal (applied 2026-12-10): service_role only has column-level grants, and three were missing.
+--   settings: select (legal_name, email) for stripe-connect (it answered 403 not_owner, so Victor could not connect Stripe).
+--   payments: insert (project_id, paid_on, note, amount, stripe_session, milestone_id, method) for stripe-webhook
+--             (paid checkouts could not be recorded as payments).
+--   execute on client_project(text) for client-files (portal links to documents and receipts failed since v14).
+--   Rule: when an Edge Function reads or writes a new column, add its grant for service_role here in the same change.
