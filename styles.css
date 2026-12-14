@@ -955,3 +955,10 @@ details[open]>summary::after,details[open]>summary b::after{transform:rotate(-13
 .edbar .primary{min-width:96px}
 @media (max-width:480px){.edbar-t small{display:none}.edbar .btn2,.edbar .primary{padding:8px 12px}}
 .iconbtn.on{background:var(--cu);border-color:var(--cu);color:#fff}
+/* Equipo en esta obra (Resumen del proyecto) */
+.tmwarn{background:light-dark(#fdf1dc,#2b2111);color:light-dark(#8a5a0e,#e8b04f);border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 10px}
+.tmpc{flex-wrap:wrap}.tmpc .tmrow{flex:1 1 220px}
+.tmpa{display:flex;gap:6px;flex-wrap:wrap}
+.tmpa .wa{background:#1f7a45;border-color:#1f7a45;color:#fff}
+.tmpa .iconx{width:40px;padding:0;color:var(--mute)}
+.tmassign select{width:100%;min-height:48px;margin-top:10px;border:1.5px dashed var(--cu2);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600}

@@ -20,6 +20,7 @@ es: {
   send: 'Enviar mi día a Victor', resend: 'Enviar cambios', sendWait: 'Podrás enviar tu día cuando salgas de la obra.', sent: 'Enviado a Victor', sentT: 'Tu día se envió a Victor',
   pending: 'Días sin enviar', sendDay: 'Enviar', myHours: 'Mis horas', thisWeek: 'Esta semana', lastWeek: 'Semana pasada', total: 'Total', notSent: 'sin enviar',
   invalid: 'Este link ya no funciona. Pídele a Victor uno nuevo.', offline: 'Sin conexión. Se volverá a intentar solo.', err: 'Algo falló. Inténtalo otra vez.', tooMany: 'Demasiados intentos. Espera unos minutos.', badTime: 'Esa hora no es válida.', notAllowed: 'Eso ya no se puede cambiar.',
+  help: 'Ayuda', gT: 'Así funciona tu link', gSub: 'Es el mismo link todos los días. Son 4 pasos:', g1: 'Llega a la obra y abre este link. Déjalo abierto mientras trabajas.', g2: 'El tiempo empieza solo cuando estás en la obra y para solo cuando te vas. Si tarda, toca "Llegué a la obra".', g3: 'Toma fotos de tu trabajo y marca los pasos que termines.', g4: 'Al terminar el día toca "Enviar mi día". Victor ve tus horas.', gLoc: 'Cuando el celular pregunte, toca "Permitir" la ubicación. Sin eso no se cuenta tu tiempo.', gSave: 'Guarda este link en tu pantalla de inicio para abrirlo rápido.', gGo: 'Empezar', gOk: 'Entendido',
   dayNames: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], privacy: 'Privacidad', terms: 'Términos', locNote: 'Tu ubicación solo se usa mientras esta página está abierta, para contar tus horas en la obra. Victor la ve.'
 },
 en: {
@@ -39,6 +40,7 @@ en: {
   send: 'Send my day to Victor', resend: 'Send changes', sendWait: 'You can send your day after you leave the job.', sent: 'Sent to Victor', sentT: 'Your day was sent to Victor',
   pending: 'Days not sent', sendDay: 'Send', myHours: 'My hours', thisWeek: 'This week', lastWeek: 'Last week', total: 'Total', notSent: 'not sent',
   invalid: "This link doesn't work anymore. Ask Victor for a new one.", offline: "You're offline. It will try again by itself.", err: 'Something went wrong. Try again.', tooMany: 'Too many tries. Wait a few minutes.', badTime: "That time isn't valid.", notAllowed: "That can't be changed anymore.",
+  help: 'Help', gT: 'How your link works', gSub: "It's the same link every day. Just 4 steps:", g1: 'Get to the job and open this link. Keep it open while you work.', g2: 'Time starts by itself when you are at the job and stops when you leave. If it takes long, tap "I arrived at the job".', g3: 'Take photos of your work and check off the steps you finish.', g4: 'At the end of the day tap "Send my day". Victor sees your hours.', gLoc: 'When the phone asks, tap "Allow" for location. Without it your time is not counted.', gSave: 'Save this link to your Home Screen to open it fast.', gGo: 'Start', gOk: 'Got it',
   dayNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], privacy: 'Privacy', terms: 'Terms', locNote: 'Your location is only used while this page is open, to count your hours at the job. Victor sees it.'
 }};
 
@@ -136,8 +138,11 @@ async function ping(manual) {
     return r;
   } catch (e) { fail(e); return null; } finally { pingBusy = false; }
 }
+let watching = false;
+const GKEY = 'sonec-crew-guide-' + tok.slice(0, 8);
 function startWatch() {
   if (!navigator.geolocation) { gps = 'denied'; return; }
+  watching = true;
   navigator.geolocation.watchPosition(p => {
     const first = !lastPos;
     lastPos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy), t: Date.now() };
@@ -189,7 +194,7 @@ function render() {
     return ks.length ? `<ul class="list">${ks.map(k => `<li><span class="grow">${dname(k)}${sentAt(k) ? '' : ` <span class="pill wa">${t('notSent')}</span>`}</span><span class="num">${hm(dayE(k).reduce((b, e) => b + hrs(e), 0))}</span></li>`).join('')}</ul><div class="tot"><span>${t('total')}</span><span>${hm(tot)}</span></div>` : `<p class="mute">${t('noTime')}</p>`; };
 
   $app.innerHTML = `
-  <header class="top"><div class="row"><b>Sonec · ${esc(t('title'))}</b><button class="lnk" data-act="lang" aria-label="${lang === 'es' ? 'English' : 'Español'}">${t('lang')}</button></div></header>
+  <header class="top"><div class="row"><b>Sonec · ${esc(t('title'))}</b><button class="lnk" data-act="guide">${t('help')}</button><button class="lnk" data-act="lang" aria-label="${lang === 'es' ? 'English' : 'Español'}">${t('lang')}</button></div></header>
   <main>
     <p class="mute" style="margin:0 0 8px">${esc(t('hi', { n: firstName(D.me.name) }))}</p>
     ${!D.jobs.length ? `<div class="note wa">${t('noJobs')}</div>` : ''}
@@ -238,13 +243,17 @@ function openSheet(kind, keep) {
     body = `<h2>${t('matT')}</h2><p class="mute">${t('matHelp')}</p><form id="matf"><label for="mj">${t('job')}</label><select id="mj" name="j">${D.jobs.map(x => `<option value="${x.id}" ${x.id === j.id ? 'selected' : ''}>${esc(short(x.title))}</option>`).join('')}</select>
       <div class="row2"><div><label for="ma">${t('from')}</label><input id="ma" name="a" type="time" required value="${hh(new Date(now - 36e5))}"></div><div><label for="mb">${t('until')}</label><input id="mb" name="b" type="time" required value="${hh(now)}"></div></div>
       <label for="mn">${t('noteL')}</label><input id="mn" name="n" maxlength="200"><div class="row2" style="margin-top:14px"><button type="button" class="btn sec" data-act="close">${t('cancel')}</button><button class="btn">${t('save')}</button></div></form>`;
+  } else if (kind === 'guide') {
+    const row = (ic, n, txt) => `<li class="gstep"><span class="gnum">${n}</span><span class="gic">${ic}</span><span>${esc(txt)}</span></li>`;
+    body = `<h2>${t('gT')}</h2><p class="mute">${t('gSub')}</p><ol class="guide">${row(IC.pin, 1, t('g1'))}${row(IC.clock, 2, t('g2'))}${row(IC.cam, 3, t('g3'))}${row(IC.send, 4, t('g4'))}</ol>
+      ${watching ? '' : `<p class="note wa">${t('gLoc')}</p>`}<p class="mute">${t('gSave')}</p><button class="btn glow" data-act="gogo">${watching ? t('gOk') : t('gGo')}</button>`;
   } else if (kind.startsWith('claim:')) {
     const e = D.entries.find(x => x.id === kind.slice(6)); if (!e) return closeSheet();
     const hh = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     body = `<h2>${t('claimT')}</h2><p class="mute">${esc(t('cutT', { t: tm(e.out_at) }))} ${t('claimHelp')}</p><form id="claimf" data-id="${e.id}"><label for="ct">${t('claimT')}</label><input id="ct" name="t" type="time" required value="${hh(new Date())}"><div class="row2" style="margin-top:14px"><button type="button" class="btn sec" data-act="close">${t('cancel')}</button><button class="btn">${t('save')}</button></div></form>`;
   }
   const el = document.createElement('div'); el.className = 'sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-  el.innerHTML = `<div>${body}<button class="btn sec" style="margin-top:10px" data-act="close">${t('close')}</button></div>`;
+  el.innerHTML = `<div>${body}${kind === 'guide' ? '' : `<button class="btn sec" style="margin-top:10px" data-act="close">${t('close')}</button>`}</div>`;
   document.body.append(el);
   if (!keep) el.querySelector('button,select,input')?.focus();
 }
@@ -288,6 +297,8 @@ document.addEventListener('click', e => {
   const a = b.dataset.act;
   if (a === 'lang') { lang = lang === 'es' ? 'en' : 'es'; try { localStorage.setItem('sonec-crew-lang', lang); } catch (_) {} document.documentElement.lang = lang; render(); return; }
   if (a === 'close') return closeSheet();
+  if (a === 'guide') return openSheet('guide');
+  if (a === 'gogo') { try { localStorage.setItem(GKEY, '1'); } catch (_) {} closeSheet(); if (!watching) startWatch(); return; }
   if (a === 'day' || a === 'mat') return openSheet(a);
   if (a === 'steps') { sheetJob = null; return openSheet('steps'); }
   if (a === 'claim') return openSheet('claim:' + b.dataset.id);
@@ -323,6 +334,6 @@ document.addEventListener('submit', e => {
 
 document.documentElement.lang = lang;
 if (!sb || tok.length < 20) showInvalid();
-else { $app.innerHTML = '<main><div class="skel"></div></main>'; load().then(() => { if (D) startWatch(); }); }
+else { $app.innerHTML = '<main><div class="skel"></div></main>'; load().then(() => { if (!D) return; let seen = null; try { seen = localStorage.getItem(GKEY); } catch (_) {} if (seen) startWatch(); else openSheet('guide'); }); }
 window.addEventListener('online', () => D && load());
 })();

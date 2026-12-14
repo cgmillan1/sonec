@@ -140,6 +140,7 @@
       ok(await sb.from('crew_jobs').delete().eq('crew_id', crewId));
       if (projectIds.length) ok(await sb.from('crew_jobs').insert(projectIds.map(project_id => ({ crew_id: crewId, project_id }))));
     },
+    async crewUnassign(crewId, projectId) { ok(await sb.from('crew_jobs').delete().eq('crew_id', crewId).eq('project_id', projectId)); },
     async crewPay(cid, through, m) { return ok(await sb.rpc('crew_pay', { cid, through, m })); },
     async clientSiblings(tok) { const r = ok(await sb.rpc('client_siblings', { tok })); return Array.isArray(r) ? r : null; },
     async clientProject(tok) { clientTok = tok; const r = ok(await sb.rpc('client_project', { tok })); if (r) { lastClientSign = Date.now(); await clientFiles(); } return r; },
