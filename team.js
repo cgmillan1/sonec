@@ -15,7 +15,8 @@
       add: 'Agregar subcontratista', edit: 'Editar', name: 'Nombre', phone: 'Celular', trade: 'Oficio', rate: 'Pago por hora (USD)', lang: 'Idioma de su app', jobs: 'Obras asignadas', save: 'Guardar', cancel: 'Cancelar', close: 'Cerrar', saved: 'Guardado',
       nameReq: 'Escribe el nombre.', rateHint: 'Solo tú ves esto. La persona nunca ve precios ni pagos.',
       link: 'Su link personal', share: 'Mandar por WhatsApp', copy: 'Copiar link', copied: 'Copiado', rotate: 'Cambiar link', rotateQ: 'El link viejo dejará de funcionar. ¿Cambiarlo?', rotated: 'Link nuevo listo. Mándaselo otra vez.', off: 'Apagar link', on: 'Encender link', offQ: '¿Apagar el link? La persona ya no podrá entrar ni contar tiempo.',
-      waMsg: 'Hola {n}, este es tu link de Sonec para contar tus horas, subir fotos y marcar los pasos de la obra. Ábrelo cuando llegues y déjalo abierto mientras trabajas: {l}',
+      waMsg: 'Hola {n}, este es tu link de Sonec{j}:\n{l}\n\nCómo funciona:\n1. Ábrelo cuando llegues a la obra y déjalo abierto.\n2. El tiempo empieza y para solo con tu ubicación.\n3. Sube fotos y marca los pasos que termines.\n4. Al terminar el día toca "Enviar mi día".\n\nGuárdalo, es el mismo link todos los días.', waFor: ' para la obra {j}',
+      pTitle: 'Equipo en esta obra', pSub: 'Asigna a quien va a trabajar aquí y mándale su link. Solo ve esta obra y sus pasos, nunca precios.', pNone: 'Nadie asignado todavía.', pAssign: 'Asignar a alguien...', pNew: '+ Nuevo subcontratista', pAssigned: '{n} asignado a esta obra. Mándale su link.', pRemove: 'Quitar de esta obra', pRemoveQ: '¿Quitar a {n} de esta obra? Ya no la verá en su link.', pRemoved: 'Quitado de esta obra', pSend: 'WhatsApp', pNoSite: 'Falta la ubicación de la obra: sin ella no se cuenta el tiempo.', pSetSite: 'Ponerla ahora', pNoPhone: 'Sin celular: copia el link y mándaselo.',
       today: 'Hoy', day: 'Día', noTime: 'Sin tiempo este día.', noWeek: 'Nadie tiene horas esta semana.', checks: 'Ubicación', noChecks: 'Sin comprobaciones.', okAt: 'en la obra', farAt: 'lejos', photos: 'Fotos', noPhotos: 'Sin fotos.', steps: 'Pasos terminados', noSteps: 'Sin pasos.', open: 'contando', mat: 'material', cut: 'última confirmación', claimed: 'hora puesta por la persona', fixed: 'corregido', paidTag: 'pagado',
       fix: 'Corregir', fixT: 'Corregir horas', inT: 'Llegada', outT: 'Salida', fixedT: 'Horas corregidas', delEntry: 'Borrar este tiempo', delQ: '¿Borrar este tiempo?',
       sent: 'enviado', unsent: 'sin enviar', days: 'Días', site: 'Ubicación de la obra', siteHelp: 'El tiempo del equipo cuenta solo dentro de este radio.', siteSet: 'Puesta', siteMissing: 'Falta poner la ubicación', siteFind: 'Buscar por la dirección', siteHere: 'Usar mi ubicación', siteRadius: 'Radio', siteOk: 'Ubicación de la obra guardada', siteNoAddr: 'Primero escribe la dirección del proyecto.', siteNotFound: 'No encontré esa dirección. Usa "Usar mi ubicación" estando en la obra.', siteMap: 'Ver en el mapa', noGps: 'No se pudo leer tu ubicación.',
@@ -32,7 +33,8 @@
       add: 'Add subcontractor', edit: 'Edit', name: 'Name', phone: 'Cell phone', trade: 'Trade', rate: 'Pay per hour (USD)', lang: 'Language of their app', jobs: 'Assigned jobs', save: 'Save', cancel: 'Cancel', close: 'Close', saved: 'Saved',
       nameReq: 'Write the name.', rateHint: 'Only you see this. The person never sees prices or payments.',
       link: 'Their personal link', share: 'Send by WhatsApp', copy: 'Copy link', copied: 'Copied', rotate: 'Change link', rotateQ: 'The old link will stop working. Change it?', rotated: 'New link ready. Send it again.', off: 'Turn link off', on: 'Turn link on', offQ: 'Turn the link off? The person will not be able to get in or count time.',
-      waMsg: 'Hi {n}, this is your Sonec link to count your hours, upload photos and check off the job steps. Open it when you arrive and keep it open while you work: {l}',
+      waMsg: 'Hi {n}, this is your Sonec link{j}:\n{l}\n\nHow it works:\n1. Open it when you get to the job and keep it open.\n2. Time starts and stops by itself with your location.\n3. Upload photos and check off the steps you finish.\n4. At the end of the day tap "Send my day".\n\nSave it, it is the same link every day.', waFor: ' for the job {j}',
+      pTitle: 'Team on this job', pSub: 'Assign who will work here and send them their link. They only see this job and its steps, never prices.', pNone: 'Nobody assigned yet.', pAssign: 'Assign someone...', pNew: '+ New subcontractor', pAssigned: '{n} assigned to this job. Send them their link.', pRemove: 'Remove from this job', pRemoveQ: 'Remove {n} from this job? They will no longer see it in their link.', pRemoved: 'Removed from this job', pSend: 'WhatsApp', pNoSite: "The job location is missing: without it time isn't counted.", pSetSite: 'Set it now', pNoPhone: 'No cell phone: copy the link and send it.',
       today: 'Today', day: 'Day', noTime: 'No time this day.', noWeek: 'Nobody has hours this week.', checks: 'Location', noChecks: 'No checks.', okAt: 'at the job', farAt: 'away', photos: 'Photos', noPhotos: 'No photos.', steps: 'Steps finished', noSteps: 'No steps.', open: 'counting', mat: 'materials', cut: 'last confirmation', claimed: 'time set by the person', fixed: 'fixed', paidTag: 'paid',
       fix: 'Fix', fixT: 'Fix hours', inT: 'Arrival', outT: 'Leave', fixedT: 'Hours fixed', delEntry: 'Delete this time', delQ: 'Delete this time?',
       sent: 'sent', unsent: 'not sent', days: 'Days', site: 'Job location', siteHelp: "The team's time only counts inside this radius.", siteSet: 'Set', siteMissing: 'Location not set yet', siteFind: 'Find by the address', siteHere: 'Use my location', siteRadius: 'Radius', siteOk: 'Job location saved', siteNoAddr: "Write the project's address first.", siteNotFound: 'Could not find that address. Use "Use my location" while at the job.', siteMap: 'See on the map', noGps: "Couldn't read your location.",
@@ -54,6 +56,8 @@
   const monday = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
   const hhmm = d => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   const linkOf = c => new URL('equipo.html?t=' + c.token, location.href).href;
+  const waLink = (c, p) => { const L = TX[c.lang === 'en' ? 'en' : 'es']; const j = p ? L.waFor.replace('{j}', short(p.title || '')) : '';
+    return 'https://wa.me/' + S.intl(c.phone) + '?text=' + encodeURIComponent(L.waMsg.replace('{n}', short(c.name).split(' ')[0]).replace('{j}', j).replace('{l}', linkOf(c))); };
   const newTok = () => [...crypto.getRandomValues(new Uint8Array(18))].map(b => b.toString(16).padStart(2, '0')).join('');
 
   const st = { D: null, loading: false, wk: 'now', person: null, dayK: null, B: [], rerender: () => {}, reload: async () => {} };
@@ -166,9 +170,9 @@
       <h3>${t('photos')}</h3>${ph.length ? `<div class="tmph">${ph.map(x => `<a href="${esc(API.photoUrl(x.path))}" target="_blank" rel="noopener"><img src="${esc(API.photoUrl(x.path))}" alt="${esc(tm(x.taken_at))}" loading="lazy">${x.ok != null ? `<span class="pdot ${x.ok ? 'ok' : 'wa'}"></span>` : ''}</a>`).join('')}</div>` : `<p class="hint">${t('noPhotos')}</p>`}
       <h3>${t('steps')}</h3>${steps.length ? `<ul class="tmlist">${steps.map(x => `<li><span class="tmdot ok"></span><span class="grow">${esc(x.s.title)}<br><small class="mute">${esc(short(x.p.title || ''))} · ${tm(x.s.done_at)}</small></span></li>`).join('')}</ul>` : `<p class="hint">${t('noSteps')}</p>`}`);
   }
-  function editDlg(id) {
+  function editDlg(id, preJob) {
     const c = id ? crew(id) : { name: '', phone: '', trade: '', rate: '', lang: 'es', active: true };
-    const assigned = id ? st.D.jobs.filter(j => j.crew_id === id).map(j => j.project_id) : [];
+    const assigned = id ? st.D.jobs.filter(j => j.crew_id === id).map(j => j.project_id) : preJob ? [preJob] : [];
     const active = st.B.filter(b => b.project.status !== 'done' || assigned.includes(b.project.id));
     dlg(`<h2>${id ? t('edit') : t('add')}</h2><form id="tmform" data-id="${id || ''}" novalidate>
       <label>${t('name')}<input name="name" required maxlength="80" value="${esc(c.name)}" autocomplete="off"></label>
@@ -178,7 +182,7 @@
       <fieldset class="tmjobs"><legend>${t('jobs')}</legend>${active.map(b => `<label class="tmck"><input type="checkbox" name="job" value="${b.project.id}" ${assigned.includes(b.project.id) ? 'checked' : ''}> <span>${esc(b.project.title || '·')}${b.project.is_test ? ' · PRUEBA' : ''}<small class="mute">${b.project.site_lat == null ? ' · ' + t('siteMissing') : ''}</small></span></label>`).join('')}</fieldset>
       <div class="tmact"><button class="primary" type="submit">${t('save')}</button></div></form>
       ${id ? `<h3>${t('link')}</h3><div class="linkbox"><code class="tmlink">${esc(linkOf(c))}</code></div>
-      <div class="tmact">${c.phone ? `<a class="primary" target="_blank" rel="noopener" href="https://wa.me/${esc(S.intl(c.phone))}?text=${encodeURIComponent(TX[c.lang === 'en' ? 'en' : 'es'].waMsg.replace('{n}', short(c.name).split(' ')[0]).replace('{l}', linkOf(c)))}">${t('share')}</a>` : ''}<button class="btn2" data-tm="copy" data-id="${c.id}">${t('copy')}</button><button class="btn2" data-tm="rotate" data-id="${c.id}">${t('rotate')}</button><button class="btn2 ${c.active ? 'danger' : ''}" data-tm="active" data-id="${c.id}">${c.active ? t('off') : t('on')}</button></div>` : ''}`,
+      <div class="tmact">${c.phone ? `<a class="primary" target="_blank" rel="noopener" href="${esc(waLink(c))}">${t('share')}</a>` : ''}<button class="btn2" data-tm="copy" data-id="${c.id}">${t('copy')}</button><button class="btn2" data-tm="rotate" data-id="${c.id}">${t('rotate')}</button><button class="btn2 ${c.active ? 'danger' : ''}" data-tm="active" data-id="${c.id}">${c.active ? t('off') : t('on')}</button></div>` : ''}`,
       d => d.querySelector('input[name=name]').focus());
   }
   function payDlg(id) {
@@ -189,6 +193,19 @@
     const e = st.D.entries.find(x => x.id === eid); if (!e) return;
     const a = new Date(e.in_at), b = e.out_at ? new Date(e.out_at) : new Date();
     dlg(`<h2>${t('fixT')}</h2><p class="sub">${esc((crew(e.crew_id) || {}).name || '')} · ${dname(dkey(a))} · ${esc(short((proj(e.project_id) || {}).title || ''))}</p><form id="tmfix" data-id="${eid}"><div class="grid2"><label>${t('inT')}<input name="a" type="time" required value="${hhmm(a)}"></label><label>${t('outT')}<input name="b" type="time" required value="${hhmm(b)}"></label></div><div class="tmact"><button class="primary" type="submit">${t('save')}</button><button class="btn2 danger" type="button" data-tm="delentry" data-id="${eid}">${t('delEntry')}</button></div></form>`);
+  }
+
+  /* ---------- team on one project (project summary) ---------- */
+  function projectCard(p) {
+    if (!st.D) { load(); return ''; }
+    const ids = st.D.jobs.filter(j => j.project_id === p.id).map(j => j.crew_id), mine = ids.map(crew).filter(Boolean);
+    const others = st.D.crew.filter(c => c.active && !ids.includes(c.id));
+    return `<section class="card tmproj" id="tm-proj"><h2>${t('pTitle')}</h2><p class="sub">${t('pSub')}</p>
+      ${p.site_lat == null ? `<p class="tmwarn">${t('pNoSite')} <button class="linkish" data-tm="gosite">${t('pSetSite')}</button></p>` : ''}
+      ${mine.length ? `<ul class="tmlist">${mine.map(c => { const s = statusOf(c); return `<li class="tmpc"><button class="tmrow" data-tm="person" data-id="${c.id}"><span class="tmav st-${s.cls}" aria-hidden="true">${esc(ini(c.name))}</span><span class="grow"><b>${esc(c.name)}</b>${c.trade ? ` <small class="mute">· ${esc(c.trade)}</small>` : ''}<br><small class="tm-${s.cls}">${esc(s.txt)}</small></span></button>
+        <span class="tmpa">${c.phone ? `<a class="btn2 sm wa" href="${esc(waLink(c, p))}" target="_blank" rel="noopener">${t('pSend')}</a>` : ''}<button class="btn2 sm" data-tm="copy" data-id="${c.id}">${t('copy')}</button><button class="btn2 sm iconx" data-tm="unassign" data-id="${c.id}" data-p="${p.id}" aria-label="${esc(t('pRemove'))}: ${esc(c.name)}" title="${esc(t('pRemove'))}">✕</button></span></li>`; }).join('')}</ul>` : `<p class="hint">${t('pNone')}</p>`}
+      <label class="tmassign"><span class="sr">${t('pAssign')}</span><select data-tm="assign" data-p="${p.id}"><option value="">${t('pAssign')}</option>${others.map(c => `<option value="${c.id}">${esc(c.name)}${c.trade ? ' · ' + esc(c.trade) : ''}</option>`).join('')}<option value="__new">${t('pNew')}</option></select></label>
+    </section>`;
   }
 
   /* ---------- job site location (project, Client tab) ---------- */
@@ -220,6 +237,8 @@
     if (a === 'edit') return editDlg(id);
     if (a === 'pay') return payDlg(id);
     if (a === 'fix') return fixDlg(id);
+    if (a === 'gosite') { const pencil = document.querySelector('[data-ctab="project"][data-focus]'); if (pencil) { pencil.click(); setTimeout(() => document.getElementById('tm-site')?.scrollIntoView({ block: 'center' }), 120); } return; }
+    if (a === 'unassign') { const c = crew(id); if (!confirm(t('pRemoveQ', { n: c.name }))) return; return run(b, async () => { await API.crewUnassign(id, b.dataset.p); await load(true); toast(t('pRemoved')); }); }
     if (a === 'copy') return run(b, async () => { await navigator.clipboard.writeText(linkOf(crew(id))); b.textContent = t('copied'); });
     if (a === 'rotate') { if (!confirm(t('rotateQ'))) return; return run(b, async () => { await API.update('crew', id, { token: newTok() }); await load(true); toast(t('rotated')); editDlg(id); }); }
     if (a === 'active') { const c = crew(id); if (c.active && !confirm(t('offQ'))) return; return run(b, async () => { await API.update('crew', id, { active: !c.active }); await load(true); editDlg(id); }); }
@@ -241,6 +260,10 @@
   document.addEventListener('change', e => {
     const s = e.target.closest('select[data-tm]'); if (!s) return; e.stopPropagation();
     if (s.dataset.tm === 'dayk') return personDlg(s.dataset.id, s.value);
+    if (s.dataset.tm === 'assign') { const v = s.value, pid = s.dataset.p; s.value = ''; if (!v) return;
+      if (v === '__new') return editDlg(null, pid);
+      return run(s, async () => { await API.crewJobs(v, st.D.jobs.filter(j => j.crew_id === v).map(j => j.project_id).concat(pid)); await load(true); toast(t('pAssigned', { n: short(crew(v).name) })); });
+    }
     if (s.dataset.tm === 'siterad') return run(s, () => saveSite(s.dataset.id, { site_radius: +s.value }));
   }, true);
   document.addEventListener('submit', e => {
@@ -270,5 +293,5 @@
     });
   }, true);
 
-  S.team = { view, mount, load, siteCard, doneBy, navLabel: () => t('nav'), state: st };
+  S.team = { view, mount, load, siteCard, projectCard, doneBy, navLabel: () => t('nav'), state: st };
 })();
