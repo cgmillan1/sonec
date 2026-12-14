@@ -417,3 +417,6 @@ Object.assign(SONEC.T.en, { nxSign: '{c} still needs to sign', nxSignSub: 'The c
     return out;
   };
 })();
+
+Object.assign(SONEC.T.es, { edBarT: 'Editando datos', edBarS: 'Cada cambio se guarda solo.', edCancel: 'Cancelar cambios', edDone: 'Listo', edUndone: 'Cambios deshechos' });
+Object.assign(SONEC.T.en, { edBarT: 'Editing details', edBarS: 'Each change saves by itself.', edCancel: 'Cancel changes', edDone: 'Done', edUndone: 'Changes undone' });

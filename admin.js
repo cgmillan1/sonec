@@ -295,7 +295,7 @@ function actionRow(p) {
   const msg = encodeURIComponent(t('shareMsg').replace('{n}', (p.client_name || '').replace(/\s*\(.*\)\s*$/, '').replace(/^familia\s+/i, '').split(' ')[0] || '').replace(/\s+,/, ',') + link);
   const contact = (p.client_phone ? `<a href="tel:+${tel}">${t('call')} · ${esc(p.client_phone)}</a><a href="https://wa.me/${tel}" target="_blank" rel="noopener">WhatsApp</a><a href="sms:+${tel}">${t('sms')}</a>` : '') + (p.client_email ? `<a href="mailto:${esc(p.client_email)}">${t('mail')} · ${esc(p.client_email)}</a>` : '') || `<button data-ctab="project" data-focus="client_phone">${t('addContact')}</button>`;
   const share = `<button data-copylink="${esc(link)}">${t('copyLink')}</button>${phone ? `<a href="https://wa.me/${phone}?text=${msg}" target="_blank" rel="noopener">${t('sendWa')}</a><a href="sms:+${phone}?&body=${msg}">${t('sendSms')}</a>` : ''}${p.client_email ? `<a href="mailto:${esc(p.client_email)}?subject=${encodeURIComponent((S.L === 'es' ? 'Tu proyecto con Sonec: ' : 'Your project with Sonec: ') + (p.title || ''))}&body=${msg}">${t('sendMail')}</a>` : ''}<a href="${esc(link)}" target="_blank" rel="noopener">${t('openPortal')}</a>${phone ? '' : `<small class="pophint">${t('noPhone')}</small>`}`;
-  return `<div class="prow">${menu(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>${t('uiContact')}`, contact)}${menu(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>${t('sharePortal')}`, share)}<button class="btn2 iconbtn" data-ctab="project" data-focus="client_name" aria-label="${t('editClient')}" title="${t('editClient')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button></div>`;
+  return `<div class="prow">${menu(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>${t('uiContact')}`, contact)}${menu(`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14"/></svg>${t('sharePortal')}`, share)}<button class="btn2 iconbtn${ctab === 'project' ? ' on' : ''}" ${ctab === 'project' ? 'data-eddone' : 'data-ctab="project" data-focus="client_name"'} aria-pressed="${ctab === 'project'}" aria-label="${ctab === 'project' ? t('edDone') : t('editClient')}" title="${ctab === 'project' ? t('edDone') : t('editClient')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button></div>`;
 }
 function buyForm() {
   return `<div class="card xform" id="xform"><h2>${t('xNewT')}</h2><form class="form" id="buyf" style="margin-top:12px">
@@ -385,6 +385,24 @@ async function billDoc(type, id) {
 }
 // ---- Pagos: calendario con colores, pago completo o parcial, a donde va el dinero y recibo guardado ----
 let msEdit = false, stepEdit = false;
+/* Editar datos (pestaña Cliente y proyecto): copia de cómo estaba al entrar, para poder deshacer con Cancelar */
+const EDF = ['client_name', 'client_phone', 'client_phone2', 'client_email', 'title', 'status', 'service', 'address', 'start_date', 'end_date', 'details', 'is_test', 'site_lat', 'site_lng', 'site_radius'];
+let editSnap = null, editFrom = 'dash', lastSave = Promise.resolve();
+const snapOf = p => { const o = { id: p.id }; EDF.forEach(k => o[k] = p[k] ?? null); return o; };
+const editDiff = () => !editSnap || !cur ? {} : EDF.reduce((o, k) => { if ((cur.project[k] ?? null) !== editSnap[k]) o[k] = editSnap[k]; return o; }, {});
+async function leaveEdit(undo) {
+  // Cancel: put back whatever is half typed, so leaving the screen never saves it
+  const fa = document.activeElement; if (undo && fa && fa.dataset && fa.dataset.f && 'defaultValue' in fa) { if (fa.type === 'checkbox') fa.checked = fa.defaultChecked; else fa.value = fa.defaultValue; }
+  if (!undo) { document.activeElement && document.activeElement.blur && document.activeElement.blur(); await new Promise(r => setTimeout(r, 30)); }
+  await lastSave.catch(() => {});
+  const patch = undo ? editDiff() : {};
+  if (undo && Object.keys(patch).length) {
+    try { const row = await API.update('projects', cur.project.id, patch); Object.assign(cur.project, row || patch); S.toast(t('edUndone')); }
+    catch (x) { fail(x); return; }
+  } else if (!undo) S.toast(t('saved') + ' ✓');
+  editSnap = null; const to = editFrom && editFrom !== 'project' ? editFrom : 'dash';
+  S.vt(() => { ctab = to; render(); scrollTo(0, 0); });
+}
 const PAYM = ['Zelle', 'Efectivo', 'Cheque', 'Transferencia', 'Tarjeta', 'Otro'];
 const PAYM_EN = { Efectivo: 'Cash', Cheque: 'Check', Transferencia: 'Bank transfer', Tarjeta: 'Card', Otro: 'Other' };
 const payM = m => S.L === 'en' ? (PAYM_EN[m] || m) : m;
@@ -623,6 +641,8 @@ function contactBtns(p) {
 }
 function cProj() {
   const p = cur.project, link = clientLink(p);
+  if (!editSnap || editSnap.id !== p.id) editSnap = snapOf(p);
+  const bar = `<div class="edbar" role="region" aria-label="${t('edBarT')}"><div class="edbar-in"><span class="edbar-t"><b>${t('edBarT')}</b><small>${t('edBarS')}</small></span><button class="btn2" data-edcancel>${t('edCancel')}</button><button class="primary" data-eddone>${t('edDone')}</button></div></div>`;
   return `<div class="card"><h2>${t('clientCard')}</h2><p class="sub">${t('clientCardSub')}</p>
   <label>${t('fullName')}${fld('projects', p, 'client_name')}</label>
   <div class="grid2"><label>${t('phone1')}${fld('projects', p, 'client_phone', 'tel')}</label><label>${t('email')}${fld('projects', p, 'client_email', 'email')}</label>
@@ -637,7 +657,7 @@ function cProj() {
   ${S.team ? S.team.siteCard(p) : ''}
   <div class="card"><h2>${t('clientLink')}</h2><p class="sub">${t('linkHint')}</p><div class="linkbox"><code id="clink">${esc(link)}</code></div><p class="hint">${t('rotateHint')}</p><button class="btn2" data-rotate>${t('rotate')}</button></div>
   <div class="card"><div class="linkbox"><button class="btn2" data-dup>${t('duplicate')}</button></div></div>
-  <div class="card"><h2>${t('deleteP')}</h2><p class="sub">${t('deleteConfirm')}</p><div class="linkbox"><input id="delc" style="flex:1 1 200px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;font-size:16px" aria-label="${t('deleteP')}"><button class="btn2 danger" data-delp>${t('deleteP')}</button></div></div>`;
+  <div class="card"><h2>${t('deleteP')}</h2><p class="sub">${t('deleteConfirm')}</p><div class="linkbox"><input id="delc" style="flex:1 1 200px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;font-size:16px" aria-label="${t('deleteP')}"><button class="btn2 danger" data-delp>${t('deleteP')}</button></div></div>${bar}`;
 }
 
 /* ---------- render keeps focus where the user was typing ---------- */
@@ -753,7 +773,7 @@ app.addEventListener('change', async e => {
   if (d.t === 'settings' && d.f === 'notify_email' && v) { if (!S.emailOk(v)) { S.toast(t('errEmail')); n.setAttribute('aria-invalid', 'true'); S.shake(n); return n.focus(); } v = v.trim().toLowerCase(); n.value = v; n.removeAttribute('aria-invalid'); }
   if (d.f === 'share_pct') { v = Math.min(100, Math.max(0, +v || 0)); n.value = v; }
   if (d.t === 'projects' && d.f === 'title' && !String(v).trim()) { n.value = rowOf('projects', d.id).title || ''; return n.focus(); }
-  const okSaved = await save(d.t, d.id, d.f, v);
+  const sp = save(d.t, d.id, d.f, v); lastSave = sp; const okSaved = await sp;
   if (okSaved && d.t === 'settings' && setOpen) return; // en una página de Ajustes: no repintar, así el toque en Regresar no se pierde
   if (okSaved && (n.type !== 'text' || d.t === 'projects' || /category|title/.test(d.f) && ctab !== 'progress') && n.tagName !== 'TEXTAREA') render();
 });
@@ -840,12 +860,16 @@ app.addEventListener('input', e => {
   if (tel ? S.phoneOk(v) : em ? S.emailOk(v) : v.trim()) { n.removeAttribute('aria-invalid'); const er = n.id && document.getElementById('err-' + n.id.replace(/^np-/, '')); if (er) er.textContent = ''; }
 });
 
+['pointerdown', 'mousedown'].forEach(ev => app.addEventListener(ev, e => { if (e.target.closest('[data-edcancel]')) e.preventDefault(); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && view === 'project' && ctab === 'project' && !document.querySelector('dialog[open], .sheet, [role=dialog]')) { e.preventDefault(); leaveEdit(false); } });
 app.addEventListener('click', async e => {
   if (window.SonecQuick && SonecQuick.click(e)) return;
   const b = e.target.closest('button'); if (!b || (b.type === 'submit' && b.form) || b.dataset.busy) return; const d = b.dataset;
   if (d.sendrcpt) { sendRcpt(d.sendrcpt); return; }
   if (d.td) { const x = TODAY[+d.td]; if (x) runTodo(x, x.b); return; }
   if (d.nx) { const x = S.todo(cur, 'owner')[+d.nx]; if (x) runTodo(x, null); return; }
+  if ('edcancel' in d) { leaveEdit(true); return; }
+  if ('eddone' in d) { leaveEdit(false); return; }
   if (d.stepdone) { const st = cur.steps.find(s => s.id === d.stepdone); if (st) stepDone(st.id, !st.done); return; }
   if ('stepedit' in d) { stepEdit = !stepEdit; render(); return; }
   if ('xopen' in d) { expOpen = true; render(); $('#xform')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); $('#xe-file')?.focus({ preventScroll: true }); return; }
@@ -857,7 +881,7 @@ app.addEventListener('click', async e => {
   if ('setback' in d) { const k = setOpen; setOpen = null; render(); document.querySelector(`[data-setopen="${k}"]`)?.focus(); return; }
   if ('msedit' in d) { msEdit = !msEdit; render(); return; }
   if ('inshow' in d) { S.installSheet('admin', true); return; }
-  if (d.cgroup) { const k = lastInGroup[d.cgroup] || TABGROUPS[d.cgroup][0]; return S.vt ? S.vt(() => { ctab = k; render(); window.scrollTo(0, 0); }) : (ctab = k, render(), window.scrollTo(0, 0)); }
+  if (d.cgroup) { const k = lastInGroup[d.cgroup] || TABGROUPS[d.cgroup][0]; if (k === 'project' && ctab !== 'project') { editFrom = ctab; editSnap = null; } return S.vt ? S.vt(() => { ctab = k; render(); window.scrollTo(0, 0); }) : (ctab = k, render(), window.scrollTo(0, 0)); }
   if (d.loginmode) { loginMode = d.loginmode; err = ''; render(); const f = $(loginMode === 'pin' ? '#pin' : '#em'); if (f) f.focus(); return; }
   const guard = !(d.lang || d.ctab || d.photo || d.rc || d.nav || 'home' in d || 'print' in d);
   if (guard) { b.dataset.busy = '1'; b.disabled = true; }
@@ -900,7 +924,7 @@ app.addEventListener('click', async e => {
     else if (d.tax) { const b = e.target.closest('button'); b.disabled = true; try { await S.biz.exportTax(d.tax, B, settings); } catch (x) { fail(x); } finally { b.disabled = false; } }
     else if (d.open) { const id = d.open; S.vt(() => { ctab = 'dash'; openProject(id); }, '.phead .titleinp', b.querySelector('h3')); }
     else if ('home' in d) { const back = cur && cur.project.id; S.vt(() => { view = 'home'; cur = null; try { history.replaceState(null, '', location.pathname); } catch (_) {} render(); scrollTo(0, 0); }, back ? `[data-open="${back}"] h3` : null, document.querySelector('.phead .titleinp')); }
-    else if (d.ctab) { ctab = d.ctab; if (d.focus) setTimeout(() => { const f = document.querySelector(`[data-t="projects"][data-f="${d.focus}"]`); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } }, 30); if (ctab === 'messages' && unseen(cur)) { await API.markSeen(cur.project.id); cur.comments.forEach(c => c.seen = true); } S.vt(() => { render(); scrollTo(0, 0); }); }
+    else if (d.ctab) { if (d.ctab === 'project' && ctab !== 'project') { editFrom = ctab; editSnap = null; } ctab = d.ctab; if (d.focus) setTimeout(() => { const f = document.querySelector(`[data-t="projects"][data-f="${d.focus}"]`); if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } }, 30); if (ctab === 'messages' && unseen(cur)) { await API.markSeen(cur.project.id); cur.comments.forEach(c => c.seen = true); } S.vt(() => { render(); scrollTo(0, 0); }); }
     else if ('newp' in d) { creating = true; render(); $('#newpf')?.scrollIntoView({ block: 'start' }); $('#np-name')?.focus(); }
     else if ('cancelnew' in d) { creating = false; render(); }
     else if (d.pf) { pfilter = d.pf; render(); }
