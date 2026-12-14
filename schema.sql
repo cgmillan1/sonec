@@ -691,3 +691,6 @@ grant execute on function public.client_siblings(text) to anon, authenticated;
 --   crew_pay (owner only) computes hours x rate on the server and books Labor in each project's expenses.
 --   pg_cron 'sonec-crew-close' closes shifts left open at the last confirmed moment.
 --   Edge Function crew-files (verify_jwt off): signed upload and view links for the crew's own photos.
+
+-- v18_crew_notes + v18b (applied 2026-12-14): crew_notes (RLS by owner) and crew_note(tok, pid, txt) for the crew page
+--   (max 500 characters, 20 a day). crew_me now also returns the person's own notes. Full SQL in supabase/migrations/v18_crew_notes.sql.
