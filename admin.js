@@ -62,13 +62,14 @@ const ICO = {
   home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   leads: '<path d="M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
   biz: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  team: '<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
 };
 const openLeads = () => leads.filter(l => ['new', 'contacted', 'quoted'].includes(l.status));
 function appnav() {
   const nl = openLeads(), hot = nl.filter(l => l.status === 'new' || isStale(l)).length, on = view === 'project' ? 'home' : view;
   const it = (k, label, badge) => `<button data-nav="${k}" class="${on === k ? 'on' : ''}"${on === k ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg><span>${label}</span>${badge ? `<b class="nbadge" aria-label="${badge}">${badge}</b>` : ''}</button>`;
-  return `<nav class="appnav" aria-label="${t('navMain')}">${it('home', t('projects'))}${it('leads', t('navLeads'), hot)}${it('biz', t('bizBtn'))}${it('settings', t('navSettings'))}</nav>`;
+  return `<nav class="appnav" aria-label="${t('navMain')}">${it('home', t('projects'))}${it('leads', t('navLeads'), hot)}${it('biz', t('bizBtn'))}${S.team ? it('team', S.team.navLabel()) : ''}${it('settings', t('navSettings'))}</nav>`;
 }
 function home() {
   const shown = B.filter(b => pfilter === 'all' || stOf(b.project) === pfilter);
@@ -538,7 +539,7 @@ function cProgress() {
   ${cur.updates.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).map(u => `<div class="upd" style="margin-top:16px"><small>${fdate(u.created_at)}</small><div class="row" style="grid-template-columns:minmax(0,1fr) 44px;border:0;padding:4px 0">${fld('updates', u, 'body')}${del('updates', u.id)}</div>${S.photos(u.photos)}</div>`).join('')}</div>
   <div class="card"><div class="cardhead"><h2>${t('steps')}</h2><button class="btn2 sm" data-stepedit aria-pressed="${stepEdit}">${stepEdit ? t('doneEdit') : t('edit')}</button></div><p class="sub">${c.sd} / ${cur.steps.length} · ${c.pct}%</p><div class="bar"><i style="width:${c.pct}%"></i></div>
   ${stepEdit ? sorted('steps').map(s => `<div class="row r-step">${chk('steps', s, 'done', t('f_done') + ': ' + (s.title || ''))}${fld('steps', s, 'title', 'text', 'tt')}${fld('steps', s, 'due_date', 'date', 'd')}${del('steps', s.id)}</div>`).join('') + `<button class="add" data-add="steps">${t('addStep')}</button>`
-    : `<ul class="checklist">${(() => { const ss = sorted('steps'), nx = ss.find(s => !s.done); return ss.map(s => `<li><button class="ckrow${s.done ? ' done' : ''}${nx && nx.id === s.id ? ' cur' : ''}" data-stepdone="${s.id}" data-id="${s.id}" aria-pressed="${!!s.done}"><span class="ckbox" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-9"/></svg></span><span class="ck-t"><b>${esc(s.title || '·')}</b>${s.due_date ? `<small class="${!s.done && s.due_date < S.today() ? 'late' : ''}">${fdate(s.due_date)}</small>` : ''}</span>${nx && nx.id === s.id ? `<span class="ck-now">${t('ckNow')}</span>` : ''}</button></li>`).join(''); })()}</ul>${cur.steps.length ? '' : `<button class="add" data-stepedit>${t('addStep')}</button>`}`}</div>`;
+    : `<ul class="checklist">${(() => { const ss = sorted('steps'), nx = ss.find(s => !s.done); return ss.map(s => `<li><button class="ckrow${s.done ? ' done' : ''}${nx && nx.id === s.id ? ' cur' : ''}" data-stepdone="${s.id}" data-id="${s.id}" aria-pressed="${!!s.done}"><span class="ckbox" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-9"/></svg></span><span class="ck-t"><b>${esc(s.title || '·')}</b>${S.team && S.team.doneBy(s) ? `<small>${esc(S.team.doneBy(s))}</small>` : ''}${s.due_date ? `<small class="${!s.done && s.due_date < S.today() ? 'late' : ''}">${fdate(s.due_date)}</small>` : ''}</span>${nx && nx.id === s.id ? `<span class="ck-now">${t('ckNow')}</span>` : ''}</button></li>`).join(''); })()}</ul>${cur.steps.length ? '' : `<button class="add" data-stepedit>${t('addStep')}</button>`}`}</div>`;
 }
 function cMats() {
   const c = S.calc(cur);
@@ -633,6 +634,7 @@ function cProj() {
   <label>${t('start')}${fld('projects', p, 'start_date', 'date')}</label><label>${t('end')}${fld('projects', p, 'end_date', 'date')}</label></div>
   <label>${t('details')}${tx('projects', p, 'details', 5, t('detailsPh'))}</label><p class="hint">${t('detailsHint')}</p>
   <label class="testsw"><input type="checkbox" data-t="projects" data-id="${p.id}" data-f="is_test"${p.is_test ? ' checked' : ''}> <span><b>${t('testToggle')}</b><small>${t('testHint')}</small></span></label></div>
+  ${S.team ? S.team.siteCard(p) : ''}
   <div class="card"><h2>${t('clientLink')}</h2><p class="sub">${t('linkHint')}</p><div class="linkbox"><code id="clink">${esc(link)}</code></div><p class="hint">${t('rotateHint')}</p><button class="btn2" data-rotate>${t('rotate')}</button></div>
   <div class="card"><div class="linkbox"><button class="btn2" data-dup>${t('duplicate')}</button></div></div>
   <div class="card"><h2>${t('deleteP')}</h2><p class="sub">${t('deleteConfirm')}</p><div class="linkbox"><input id="delc" style="flex:1 1 200px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;font-size:16px" aria-label="${t('deleteP')}"><button class="btn2 danger" data-delp>${t('deleteP')}</button></div></div>`;
@@ -645,7 +647,8 @@ function render() {
   const a = document.activeElement, ds = (a && a.dataset) || {};
   const key = ds.f ? `[data-t="${ds.t}"][data-id="${ds.id}"][data-f="${ds.f}"]` : ds.del ? `[data-del="${ds.del}"]` : (a && a.id ? '#' + a.id : null);
   const y = scrollY;
-  app.innerHTML = view === 'setup' ? setup() : view === 'login' ? login() : view === 'home' ? home() : view === 'leads' ? leadsView() : view === 'settings' ? settingsView() : view === 'biz' ? topbar() + S.biz.view(B, leads, { stOf, isStale }).replace('<main>', '<main class="withnav">') + appnav() : view === 'project' ? project() : S.skeleton(4);
+  app.innerHTML = view === 'setup' ? setup() : view === 'login' ? login() : view === 'home' ? home() : view === 'leads' ? leadsView() : view === 'settings' ? settingsView() : view === 'biz' ? topbar() + S.biz.view(B, leads, { stOf, isStale }).replace('<main>', '<main class="withnav">') + appnav() : view === 'team' && S.team ? topbar() + S.team.view(B, { rerender: () => { if (view === 'team' || view === 'project') render(); }, reload: async () => { await loadAll(); if (cur) cur = B.find(b => b.project.id === cur.project.id) || cur; } }).replace('<main>', '<main class="withnav">') + appnav() : view === 'project' ? project() : S.skeleton(4);
+  if (S.team) { S.team.state.B = B; if (view === 'team') S.team.mount(); }
   if (view === 'home' && /^#stripe/.test(location.hash)) { try { history.replaceState(null, '', location.pathname); } catch (_) {} view = 'settings'; setOpen = 'stripe'; loadStripe(); return render(); }
   if (view !== lastView) { const mn = app.querySelector('main.withnav'); if (mn) mn.classList.add('enter'); lastView = view; }
   document.title = 'Sonec · ' + t('contractor');
@@ -667,6 +670,7 @@ async function loadAll() {
   try {
     [settings, B, leads] = await Promise.all([API.getSettings(), API.loadAll(), API.listLeads().catch(() => [])]);
     offline = false;
+    if (S.team && API.crewLoad && !S.team.state.D) { S.team.state.B = B; S.team.load(); }
     try { localStorage.setItem(CACHE_K, JSON.stringify({ at: Date.now(), uid, settings, B, leads })); } catch (_) {}
   } catch (x) {
     const c = myCache(uid);

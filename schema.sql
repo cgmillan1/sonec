@@ -682,3 +682,12 @@ grant execute on function public.client_siblings(text) to anon, authenticated;
 --             (paid checkouts could not be recorded as payments).
 --   execute on client_project(text) for client-files (portal links to documents and receipts failed since v14).
 --   Rule: when an Edge Function reads or writes a new column, add its grant for service_role here in the same change.
+
+-- v17_crew + v17b (applied 2026-12-14): subcontractors. Full SQL in supabase/migrations/v17_crew.sql.
+--   Tables (RLS by owner): crew, crew_jobs, time_entries, crew_checks, crew_photos, crew_days, crew_pays.
+--   projects gets site_lat, site_lng, site_radius; steps gets done_by, done_at.
+--   The crew page (equipo.html?t=TOKEN) only calls token-checked functions: crew_me, crew_ping, crew_leave,
+--   crew_material, crew_claim, crew_step, crew_photo, crew_send. None return prices, rates or payments.
+--   crew_pay (owner only) computes hours x rate on the server and books Labor in each project's expenses.
+--   pg_cron 'sonec-crew-close' closes shifts left open at the last confirmed moment.
+--   Edge Function crew-files (verify_jwt off): signed upload and view links for the crew's own photos.

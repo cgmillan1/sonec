@@ -121,6 +121,26 @@
       if (error) { let code = 'error'; try { code = (await error.context.json()).error || code; } catch (_) {} throw new Error(code); }
       return data;
     },
+    /* subcontractors (team.js): everything the owner needs for the Team screen in one round trip */
+    async crewLoad() {
+      const since = new Date(Date.now() - 35 * 864e5).toISOString(), d2 = new Date(Date.now() - 2 * 864e5).toISOString(), d8 = new Date(Date.now() - 8 * 864e5).toISOString();
+      await sb.rpc('crew_tidy').then(() => {}, () => {});
+      const [crew, jobs, entries, checks, photos, days, pays] = await Promise.all([
+        sb.from('crew').select('id,name,phone,trade,rate,token,active,lang,created_at').order('name'),
+        sb.from('crew_jobs').select('crew_id,project_id'),
+        sb.from('time_entries').select('id,crew_id,project_id,in_at,out_at,how,last_ok_at,last_seen_at,cut,claimed,fixed,note,pay_id').or(`in_at.gte.${since},out_at.is.null`).order('in_at'),
+        sb.from('crew_checks').select('crew_id,project_id,at,ok').gte('at', d2).order('at'),
+        sb.from('crew_photos').select('id,crew_id,project_id,path,taken_at,ok').gte('taken_at', d8).order('taken_at'),
+        sb.from('crew_days').select('crew_id,day,sent_at').gte('day', since.slice(0, 10)),
+        sb.from('crew_pays').select('id,crew_id,amount,hours,method,paid_at').order('paid_at', { ascending: false }).limit(100)
+      ].map(q => q.then(ok)));
+      return { crew, jobs, entries, checks, photos, days, pays };
+    },
+    async crewJobs(crewId, projectIds) {
+      ok(await sb.from('crew_jobs').delete().eq('crew_id', crewId));
+      if (projectIds.length) ok(await sb.from('crew_jobs').insert(projectIds.map(project_id => ({ crew_id: crewId, project_id }))));
+    },
+    async crewPay(cid, through, m) { return ok(await sb.rpc('crew_pay', { cid, through, m })); },
     async clientSiblings(tok) { const r = ok(await sb.rpc('client_siblings', { tok })); return Array.isArray(r) ? r : null; },
     async clientProject(tok) { clientTok = tok; const r = ok(await sb.rpc('client_project', { tok })); if (r) { lastClientSign = Date.now(); await clientFiles(); } return r; },
     async clientComment(tok, who, msg) { ok(await sb.rpc('client_comment', { tok, who, msg })); },
