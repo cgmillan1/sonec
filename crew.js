@@ -20,6 +20,7 @@ es: {
   send: 'Enviar mi día a Victor', resend: 'Enviar cambios', sendWait: 'Podrás enviar tu día cuando salgas de la obra.', sent: 'Enviado a Victor', sentT: 'Tu día se envió a Victor',
   pending: 'Días sin enviar', sendDay: 'Enviar', myHours: 'Mis horas', thisWeek: 'Esta semana', lastWeek: 'Semana pasada', total: 'Total', notSent: 'sin enviar',
   invalid: 'Este link ya no funciona. Pídele a Victor uno nuevo.', offline: 'Sin conexión. Se volverá a intentar solo.', err: 'Algo falló. Inténtalo otra vez.', tooMany: 'Demasiados intentos. Espera unos minutos.', badTime: 'Esa hora no es válida.', notAllowed: 'Eso ya no se puede cambiar.',
+  phT: 'Fotos', phMax: 'Hasta 8 fotos por día. Se guardan con la hora y el lugar.', phTake: 'Tomar foto', phPick: 'Elegir de la galería', phFor: 'Para la obra', noteBtn: 'Nota para Victor', noteT: 'Nota para Victor', noteHelp: 'Escribe lo que Victor debe saber: si te quedaste más tiempo, si faltó material o si hay un problema.', notePh: 'Ej. Me quedé hasta las 6:30 para terminar el tape.', noteQuick: ['Me quedé más tiempo', 'Faltó material', 'Llegué más tarde', 'Hay un problema en la obra'], noteSend: 'Mandar nota', noteSent: 'Nota enviada a Victor', noteEmpty: 'Escribe la nota primero.', notesToday: 'Tus notas de hoy', noteAt: 'a las {t}', badText: 'La nota está vacía o es muy larga.',
   help: 'Ayuda', gT: 'Así funciona tu link', gSub: 'Es el mismo link todos los días. Son 4 pasos:', g1: 'Llega a la obra y abre este link. Déjalo abierto mientras trabajas.', g2: 'El tiempo empieza solo cuando estás en la obra y para solo cuando te vas. Si tarda, toca "Llegué a la obra".', g3: 'Toma fotos de tu trabajo y marca los pasos que termines.', g4: 'Al terminar el día toca "Enviar mi día". Victor ve tus horas.', gLoc: 'Cuando el celular pregunte, toca "Permitir" la ubicación. Sin eso no se cuenta tu tiempo.', gSave: 'Guarda este link en tu pantalla de inicio para abrirlo rápido.', gGo: 'Empezar', gOk: 'Entendido',
   dayNames: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], privacy: 'Privacidad', terms: 'Términos', locNote: 'Tu ubicación solo se usa mientras esta página está abierta, para contar tus horas en la obra. Victor la ve.'
 },
@@ -40,6 +41,7 @@ en: {
   send: 'Send my day to Victor', resend: 'Send changes', sendWait: 'You can send your day after you leave the job.', sent: 'Sent to Victor', sentT: 'Your day was sent to Victor',
   pending: 'Days not sent', sendDay: 'Send', myHours: 'My hours', thisWeek: 'This week', lastWeek: 'Last week', total: 'Total', notSent: 'not sent',
   invalid: "This link doesn't work anymore. Ask Victor for a new one.", offline: "You're offline. It will try again by itself.", err: 'Something went wrong. Try again.', tooMany: 'Too many tries. Wait a few minutes.', badTime: "That time isn't valid.", notAllowed: "That can't be changed anymore.",
+  phT: 'Photos', phMax: 'Up to 8 photos a day. They are saved with the time and place.', phTake: 'Take photo', phPick: 'Choose from gallery', phFor: 'For the job', noteBtn: 'Note for Victor', noteT: 'Note for Victor', noteHelp: 'Write what Victor should know: if you stayed longer, if material was missing or if there is a problem.', notePh: 'E.g. I stayed until 6:30 to finish the tape.', noteQuick: ['I stayed longer', 'Material was missing', 'I arrived later', 'There is a problem at the job'], noteSend: 'Send note', noteSent: 'Note sent to Victor', noteEmpty: 'Write the note first.', notesToday: 'Your notes today', noteAt: 'at {t}', badText: 'The note is empty or too long.',
   help: 'Help', gT: 'How your link works', gSub: "It's the same link every day. Just 4 steps:", g1: 'Get to the job and open this link. Keep it open while you work.', g2: 'Time starts by itself when you are at the job and stops when you leave. If it takes long, tap "I arrived at the job".', g3: 'Take photos of your work and check off the steps you finish.', g4: 'At the end of the day tap "Send my day". Victor sees your hours.', gLoc: 'When the phone asks, tap "Allow" for location. Without it your time is not counted.', gSave: 'Save this link to your Home Screen to open it fast.', gGo: 'Start', gOk: 'Got it',
   dayNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], privacy: 'Privacy', terms: 'Terms', locNote: 'Your location is only used while this page is open, to count your hours at the job. Victor sees it.'
 }};
@@ -79,6 +81,7 @@ function errMsg(e) {
   if (/bad_time/.test(m)) return t('badTime');
   if (/not_allowed/.test(m)) return t('notAllowed');
   if (/not_yours/.test(m)) return t('notYours');
+  if (/bad_text/.test(m)) return t('badText');
   if (/Failed to fetch|NetworkError|network/i.test(m) || !navigator.onLine) return t('offline');
   return t('err');
 }
@@ -167,10 +170,12 @@ const IC = {
   pin: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   cam: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
   list: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M5 20h15"/></svg>',
+  note: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
   send: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-6z"/></svg>'
 };
 const chk = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="ck" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+const notesToday = () => (D.notes || []).filter(n => dkey(n.created_at) === todayK());
 function curJob() {
   const o = openE(); if (o) return job(o.project_id);
   const es = dayE(todayK()); if (es.length && job(es[es.length - 1].project_id)) return job(es[es.length - 1].project_id);
@@ -214,6 +219,7 @@ function render() {
       <button class="tile" data-act="photo" ${j ? '' : 'disabled'}><span class="ic">${IC.cam}</span><b>${t('qPh')}</b><span class="v">${ph.length}</span><span class="mute">${t('qPhDo')}</span></button>
       <button class="tile" data-act="steps" ${j ? '' : 'disabled'}><span class="ic">${IC.list}</span><b>${t('qSteps')}</b><span class="v">${esc(t('qStepsToday', { n: stToday.length }))}</span><span class="mute">${t('qStepsDo')}</span></button>
     </div>
+    ${D.jobs.length ? `<button class="btn sec notebtn" data-act="note">${IC.note}${t('noteBtn')}${notesToday().length ? ` <span class="pill cu">${notesToday().length}</span>` : ''}</button>` : ''}
     ${ph.length ? `<section class="card"><h3>${t('photosT')}</h3><div class="thumbs">${ph.map(p => `<span class="pic"><img data-path="${esc(p.path)}" ${urls[p.path] ? `src="${esc(urls[p.path])}"` : ''} alt="${esc(tm(p.taken_at))}">${p.ok != null ? `<span class="pdot ${p.ok ? 'ok' : 'wa'}"></span>` : ''}</span>`).join('')}</div></section>` : ''}
     ${pend.length ? `<section class="card"><h3>${t('pending')}</h3><ul class="list">${pend.map(k => `<li><span class="grow">${dname(k)}</span><span class="num">${hm(dayE(k).reduce((a, e) => a + hrs(e), 0))}</span><button class="btn sec" style="width:auto;min-height:40px" data-act="send" data-day="${k}">${t('sendDay')}</button></li>`).join('')}</ul></section>` : ''}
     <details class="card"><summary><h3>${t('myHours')}</h3></summary><p class="sub2">${t('thisWeek')}</p>${weekRows(wk)}<p class="sub2">${t('lastWeek')}</p>${weekRows(prevWk)}</details>
@@ -233,6 +239,7 @@ function openSheet(kind, keep) {
   if (kind === 'day') {
     const es = dayE(tk);
     body = `<h2>${t('myDay')}</h2>${es.length ? `<ul class="list">${es.map(segRow).join('')}</ul><div class="tot"><span>${t('total')}</span><span>${hm(es.reduce((a, e) => a + hrs(e), 0))}</span></div>` : `<p class="mute">${t('noTime')}</p>`}
+      ${notesToday().length ? `<p class="sub2">${t('notesToday')}</p><ul class="list">${notesToday().map(n => `<li><span class="grow">${esc(n.body)}<br><span class="mute">${t('noteAt', { t: tm(n.created_at) })}</span></span></li>`).join('')}</ul>` : ''}
       <div class="row2" style="margin-top:12px">${o ? `<button class="btn sec" data-act="stop">${t('stopNow')}</button>` : ''}<button class="btn sec" data-act="mat">${t('material')}</button></div>`;
   } else if (kind === 'steps') {
     const jobSel = D.jobs.length > 1 ? `<label class="mute" for="sj">${t('job')}</label><select id="sj" data-act="stepjob">${D.jobs.map(x => `<option value="${x.id}" ${x.id === (sheetJob || j.id) ? 'selected' : ''}>${esc(short(x.title))}</option>`).join('')}</select>` : '';
@@ -243,6 +250,16 @@ function openSheet(kind, keep) {
     body = `<h2>${t('matT')}</h2><p class="mute">${t('matHelp')}</p><form id="matf"><label for="mj">${t('job')}</label><select id="mj" name="j">${D.jobs.map(x => `<option value="${x.id}" ${x.id === j.id ? 'selected' : ''}>${esc(short(x.title))}</option>`).join('')}</select>
       <div class="row2"><div><label for="ma">${t('from')}</label><input id="ma" name="a" type="time" required value="${hh(new Date(now - 36e5))}"></div><div><label for="mb">${t('until')}</label><input id="mb" name="b" type="time" required value="${hh(now)}"></div></div>
       <label for="mn">${t('noteL')}</label><input id="mn" name="n" maxlength="200"><div class="row2" style="margin-top:14px"><button type="button" class="btn sec" data-act="close">${t('cancel')}</button><button class="btn">${t('save')}</button></div></form>`;
+  } else if (kind === 'photo') {
+    const jobSel = D.jobs.length > 1 ? `<label for="pj">${t('phFor')}</label><select id="pj" data-act="phjob">${D.jobs.map(x => `<option value="${x.id}" ${x.id === (photoJob || j.id) ? 'selected' : ''}>${esc(short(x.title))}</option>`).join('')}</select>` : '';
+    body = `<h2>${t('phT')}</h2>${jobSel}<div class="phbtns"><button class="btn" data-act="cam">${IC.cam}${t('phTake')}</button><button class="btn sec" data-act="gallery">${t('phPick')}</button></div><p class="mute">${t('phMax')}</p>`;
+  } else if (kind === 'note') {
+    const mine = notesToday();
+    body = `<h2>${t('noteT')}</h2><p class="mute">${t('noteHelp')}</p><form id="notef">${D.jobs.length > 1 ? `<label for="nj">${t('job')}</label><select id="nj" name="j">${D.jobs.map(x => `<option value="${x.id}" ${x.id === j.id ? 'selected' : ''}>${esc(short(x.title))}</option>`).join('')}</select>` : `<input type="hidden" name="j" value="${j.id}">`}
+      <div class="chips" role="group">${t('noteQuick').map(q => `<button type="button" class="chip" data-act="quick" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+      <label for="nt" class="sr">${t('noteT')}</label><textarea id="nt" name="t" rows="4" maxlength="500" placeholder="${esc(t('notePh'))}"></textarea>
+      <button class="btn" style="margin-top:12px">${t('noteSend')}</button></form>
+      ${mine.length ? `<p class="sub2">${t('notesToday')}</p><ul class="list">${mine.map(n => `<li><span class="grow">${esc(n.body)}<br><span class="mute">${t('noteAt', { t: tm(n.created_at) })}</span></span></li>`).join('')}</ul>` : ''}`;
   } else if (kind === 'guide') {
     const row = (ic, n, txt) => `<li class="gstep"><span class="gnum">${n}</span><span class="gic">${ic}</span><span>${esc(txt)}</span></li>`;
     body = `<h2>${t('gT')}</h2><p class="mute">${t('gSub')}</p><ol class="guide">${row(IC.pin, 1, t('g1'))}${row(IC.clock, 2, t('g2'))}${row(IC.cam, 3, t('g3'))}${row(IC.send, 4, t('g4'))}</ol>
@@ -255,9 +272,9 @@ function openSheet(kind, keep) {
   const el = document.createElement('div'); el.className = 'sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
   el.innerHTML = `<div>${body}${kind === 'guide' ? '' : `<button class="btn sec" style="margin-top:10px" data-act="close">${t('close')}</button>`}</div>`;
   document.body.append(el);
-  if (!keep) el.querySelector('button,select,input')?.focus();
+  if (!keep) (el.querySelector('[data-act=cam], textarea') || el.querySelector('button,select,input'))?.focus();
 }
-let sheetJob = null;
+let sheetJob = null, photoJob = null;
 
 /* ---------- photos ---------- */
 const picker = document.getElementById('picker');
@@ -269,9 +286,11 @@ async function shrink(file) {
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('img')), 'image/jpeg', 0.8));
 }
-picker.addEventListener('change', async () => {
-  const files = [...picker.files]; picker.value = '';
-  const j = curJob(); if (!j || !files.length) return;
+const cam = document.getElementById('cam');
+async function onFiles(input) {
+  const files = [...input.files]; input.value = '';
+  const j = job(photoJob) || curJob(); if (!j || !files.length) return;
+  closeSheet();
   for (const f of files) {
     if (D.photos.filter(p => dkey(p.taken_at) === todayK()).length >= 8) { toast(t('maxPh')); break; }
     toast(t('saving'));
@@ -288,7 +307,9 @@ picker.addEventListener('change', async () => {
       render();
     } catch (e) { const m = errMsg(e); if (m === 'invalid') return showInvalid(); toast(/too_many/.test(String(e && e.message)) ? t('maxPh') : t('photoErr')); }
   }
-});
+}
+picker.addEventListener('change', () => onFiles(picker));
+cam.addEventListener('change', () => onFiles(cam));
 
 /* ---------- actions ---------- */
 async function guarded(el, fn) { if (busy) return; busy = true; el && el.classList.add('busy'); try { await fn(); } catch (e) { fail(e); } finally { busy = false; el && el.classList.remove('busy'); } }
@@ -302,7 +323,11 @@ document.addEventListener('click', e => {
   if (a === 'day' || a === 'mat') return openSheet(a);
   if (a === 'steps') { sheetJob = null; return openSheet('steps'); }
   if (a === 'claim') return openSheet('claim:' + b.dataset.id);
-  if (a === 'photo') return picker.click();
+  if (a === 'photo') { photoJob = null; return openSheet('photo'); }
+  if (a === 'cam') return cam.click();
+  if (a === 'gallery') return picker.click();
+  if (a === 'note') return openSheet('note');
+  if (a === 'quick') { const ta = document.getElementById('nt'); if (ta) { ta.value = (ta.value ? ta.value.trim() + '. ' : '') + b.dataset.q + ': '; ta.focus(); } return; }
   if (a === 'arrive' || a === 'check') return guarded(b, async () => { await ping(true); });
   if (a === 'stop') { if (!confirm(t('stopQ'))) return; return guarded(b, async () => { await rpc('crew_leave'); closeSheet(); toast(t('stopped')); await load(); }); }
   if (a === 'send') return guarded(b, async () => { await rpc('crew_send', { d: b.dataset.day }); toast(t('sentT')); await load(); });
@@ -314,7 +339,7 @@ document.addEventListener('click', e => {
     const nb = document.querySelector(`.step[data-id="${s.id}"]`); if (nb && on) { nb.classList.add('pop'); nb.focus(); }
   });
 });
-document.addEventListener('change', e => { if (e.target.dataset.act === 'stepjob') { sheetJob = e.target.value; openSheet('steps', true); } });
+document.addEventListener('change', e => { if (e.target.dataset.act === 'stepjob') { sheetJob = e.target.value; openSheet('steps', true); } if (e.target.dataset.act === 'phjob') photoJob = e.target.value; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet) closeSheet(); });
 document.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target, fd = new FormData(f);
@@ -324,6 +349,8 @@ document.addEventListener('submit', e => {
     await rpc('crew_material', { pid: fd.get('j'), a: a.toISOString(), b: b.toISOString(), txt: fd.get('n') || '' });
     closeSheet(); toast(t('matSaved')); await load();
   });
+  if (f.id === 'notef') { const txt = String(fd.get('t') || '').trim(); if (!txt) { toast(t('noteEmpty')); document.getElementById('nt')?.focus(); return; }
+    return guarded(f, async () => { await rpc('crew_note', { pid: fd.get('j') || null, txt }); closeSheet(); toast(t('noteSent')); await load(); }); }
   if (f.id === 'claimf') return guarded(f, async () => {
     const e2 = D.entries.find(x => x.id === f.dataset.id), x = at(fd.get('t'));
     if (e2 && x < new Date(e2.in_at)) x.setDate(x.getDate() + 1);

@@ -962,3 +962,5 @@ details[open]>summary::after,details[open]>summary b::after{transform:rotate(-13
 .tmpa .wa{background:#1f7a45;border-color:#1f7a45;color:#fff}
 .tmpa .iconx{width:40px;padding:0;color:var(--mute)}
 .tmassign select{width:100%;min-height:48px;margin-top:10px;border:1.5px dashed var(--cu2);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink);font-size:16px;font-weight:600}
+.tmnew{display:inline-block;background:var(--cu);color:#fff;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700;line-height:20px;vertical-align:1px}
+.tmnotes li{align-items:flex-start}
