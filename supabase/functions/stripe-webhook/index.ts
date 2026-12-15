@@ -1,5 +1,5 @@
 // Sonec: Stripe avisa aqui cuando un cobro se paga, queda en proceso (banco), falla o vence,
-// y cuando cambia la cuenta conectada. Se verifica la firma con STRIPE_WEBHOOK_SECRET antes de tocar nada.
+// y cuando cambia la cuenta conectada. Se verifica la firma (STRIPE_WEBHOOK_SECRET o STRIPE_CONNECT_WEBHOOK_SECRET) antes de tocar nada.
 // Al pagarse, agrega el pago al proyecto una sola vez (payments.stripe_session es unico).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -33,10 +33,13 @@ async function markPaid(sessionId: string) {
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("method", { status: 405 });
-  const secret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
-  if (!secret) return new Response("not configured", { status: 503 });
-  const raw = await req.text();
-  if (!(await verify(raw, req.headers.get("Stripe-Signature") || "", secret))) return new Response("bad signature", { status: 400 });
+  // Two endpoints point here: one for the platform account, one for connected contractor accounts.
+  const secrets = [Deno.env.get("STRIPE_WEBHOOK_SECRET"), Deno.env.get("STRIPE_CONNECT_WEBHOOK_SECRET")].filter(Boolean) as string[];
+  if (!secrets.length) return new Response("not configured", { status: 503 });
+  const raw = await req.text(), sig = req.headers.get("Stripe-Signature") || "";
+  let ok = false;
+  for (const sec of secrets) if (await verify(raw, sig, sec)) { ok = true; break; }
+  if (!ok) return new Response("bad signature", { status: 400 });
   const ev = JSON.parse(raw);
   const o = ev.data?.object || {};
   try {
