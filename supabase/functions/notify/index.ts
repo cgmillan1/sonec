@@ -1,5 +1,5 @@
 // Sonec: manda notificaciones al celular (Web Push). Solo la llaman los triggers de la base de datos
-// (send_push) y el resumen de los lunes, con el secreto hook_secret de private_config.
+// (send_push para el equipo, send_client_push para el cliente del portal) y el resumen de los lunes, con el secreto hook_secret de private_config.
 // Las llaves VAPID se crean aqui la primera vez y se guardan en private_config: nadie las copia a mano.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -41,11 +41,18 @@ Deno.serve(async (req) => {
   const body = await req.json().catch(() => ({}));
   if (body.init) return Response.json({ ok: true });
   const users: string[] = (Array.isArray(body.users) ? body.users : []).filter((u: unknown) => typeof u === "string" && UUID.test(u)).slice(0, 20);
-  if (!users.length) return Response.json({ sent: 0 });
-  const { data: subs, error } = await db.from("push_subscriptions").select("id, endpoint, p256dh, auth, lang").in("user_id", users);
+  // Clients of a project (portal proyecto.html, no login): subscriptions saved through their private token.
+  const clients: string[] = (Array.isArray(body.clients) ? body.clients : []).filter((u: unknown) => typeof u === "string" && UUID.test(u)).slice(0, 5);
+  if (!users.length && !clients.length) return Response.json({ sent: 0 });
+  const table = clients.length ? "client_push" : "push_subscriptions";
+  const { data: subs, error } = clients.length
+    ? await db.from("client_push").select("id, endpoint, p256dh, auth, lang").in("project_id", clients)
+    : await db.from("push_subscriptions").select("id, endpoint, p256dh, auth, lang").in("user_id", users);
   if (error) return new Response(error.message, { status: 500 });
 
-  const url = typeof body.url === "string" && /^admin\.html(#[0-9a-f-]{36})?$/i.test(body.url) ? body.url : "admin.html";
+  const url = clients.length
+    ? (typeof body.url === "string" && /^proyecto\.html\?p=[A-Za-z0-9_-]{16,200}$/.test(body.url) ? body.url : "proyecto.html")
+    : (typeof body.url === "string" && /^admin\.html(#[0-9a-f-]{36})?$/i.test(body.url) ? body.url : "admin.html");
   let sent = 0, removed = 0;
   await Promise.all((subs ?? []).map(async (s) => {
     const m = (s.lang === "en" ? body.en : body.es) || body.es || {};
@@ -55,7 +62,7 @@ Deno.serve(async (req) => {
       sent++;
     } catch (e) {
       const code = (e as { statusCode?: number }).statusCode;
-      if (code === 404 || code === 410) { await db.from("push_subscriptions").delete().eq("id", s.id); removed++; }
+      if (code === 404 || code === 410) { await db.from(table).delete().eq("id", s.id); removed++; }
       else console.error("push", code, (e as Error).message);
     }
   }));

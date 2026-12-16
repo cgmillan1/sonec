@@ -10,6 +10,7 @@ let payFor = null, paying = false;
 let myName = ''; try { myName = localStorage.getItem('sonec-name') || ''; } catch (_) {}
 S.setLang(S.L);
 let NEED = [];
+const SEEN = {}, STORIED = {}; // last visit per project (read once per page load) and whether the story already showed
 if (qTab) tab = qTab;
 let visits = 0; try { visits = +(localStorage.getItem('sonec-visits') || 0) + 1; localStorage.setItem('sonec-visits', String(visits)); } catch (_) {}
 const keepName = v => { myName = v; try { localStorage.setItem('sonec-name', v); } catch (_) {} };
@@ -18,7 +19,7 @@ function shell(inner) { return S.header() + inner; }
 function message(txt, retry) { return shell(`<div class="center"><div class="box">${S.MARK('l')}<p class="sub" style="font-size:18px;margin-top:16px">${esc(txt)}</p>${retry ? `<button class="primary" data-reload>${t('retry')}</button>` : ''}</div></div>`); }
 
 // 5 pestanas arriba; Dinero y Obra tienen un selector corto adentro.
-const CGROUPS = { overview: ['overview'], money: ['pays', 'estimate', 'changes'], work: ['steps', 'updates', 'materials'], docs: ['docs'], messages: ['messages'] };
+const CGROUPS = { overview: ['overview'], work: ['updates', 'steps', 'materials'], money: ['pays', 'estimate', 'changes'], docs: ['docs'], messages: ['messages'] };
 const cgOf = k => Object.keys(CGROUPS).find(g => CGROUPS[g].includes(k)) || 'overview';
 const cgLast = {};
 function page() {
@@ -26,9 +27,9 @@ function page() {
   const secs = { overview, estimate, pays, changes, materials, steps, updates, messages, docs };
   if (!secs[tab]) tab = 'overview';
   const g = cgOf(tab); cgLast[g] = tab;
-  const gl = { overview: t('overview'), money: t('cgMoney'), work: t('cgWork'), docs: t('docs'), messages: t('messages') };
+  const gl = { overview: t('overview'), money: t('cnTabMoney'), work: t('cnTabWork'), docs: t('docs'), messages: t('messages') };
   const gBadge = k => k === 'money' && pend ? `<span class="badge">${pend}</span>` : k === 'docs' && toSign ? `<span class="badge">${toSign}</span>` : '';
-  const sub = CGROUPS[g].length > 1 ? `<div class="subseg" role="group" aria-label="${esc(gl[g])}">${CGROUPS[g].map(k => `<button data-tab="${k}" aria-pressed="${tab === k}" class="${tab === k ? 'on' : ''}">${t(k)}${k === 'changes' && pend ? `<span class="badge">${pend}</span>` : ''}</button>`).join('')}</div>` : '';
+  const sub = CGROUPS[g].length > 1 ? `<div class="subseg" role="group" aria-label="${esc(gl[g])}">${CGROUPS[g].map(k => `<button data-tab="${k}" aria-pressed="${tab === k}" class="${tab === k ? 'on' : ''}">${k === 'updates' ? t('cnTabHist') : t(k)}${k === 'changes' && pend ? `<span class="badge">${pend}</span>` : ''}</button>`).join('')}</div>` : '';
   const dates = [p.start_date && `${t('start')}: ${fdate(p.start_date)}`, p.end_date && `${t('end')}: ${fdate(p.end_date)}`].filter(Boolean).join(' · ');
   return shell(`${switcher()}<section class="hero hero-c"><div class="wrap"><div class="hc-txt"><div class="who">${esc(p.client_name)}</div><h1>${esc(p.title)}</h1>
   <div class="hc-meta"><span class="chip">${t('st_' + p.status)}</span>${dates ? `<small>${esc(dates)}</small>` : ''}</div></div>
@@ -82,11 +83,24 @@ function overview(c) {
   const acts = NEED.filter(x => !x.ok), okx = NEED.find(x => x.ok);
   const needCard = `<section class="card need${okx && !acts.some(x => !x.info) ? ' ok' : ''}">${okx ? `<div class="nd-ok"><span class="nx-ico k-done" aria-hidden="true"><svg viewBox="0 0 24 24">${ICN.done}</svg></span><div><b>${esc(okx.txt)}</b><small>${esc(okx.sub)}</small></div></div>` : `<h2>${t('ncT')}</h2>`}
     ${acts.map(x => `<div class="nd-row${x.info ? ' info' : ''}"><span class="nx-ico k-${x.k === 'payinfo' ? 'pay' : x.k}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICN[x.k]}</svg></span><div class="nd-t"><b>${esc(x.txt)}</b><small>${esc(x.sub)}</small></div>${x.btn ? `<button class="primary" data-ncgo="${NEED.indexOf(x)}">${esc(x.btn)}</button>` : ''}</div>`).join('')}</section>`;
-  return `${needCard}${inCard}${rv}
-  ${b.project.details ? `<div class="card about"><h2>${t('aboutProject')}</h2>${b.project.details.length > 220 ? `<details class="more"><summary><p class="clamp">${esc(b.project.details)}</p><span class="moreBtn"><span class="m1">${t('seeMore')}</span><span class="m2">${t('seeLess')}</span></span></summary></details>` : `<p style="white-space:pre-wrap;margin:6px 0 0">${esc(b.project.details)}</p>`}</div>` : ''}
-  <div class="kpis"><div class="kpi"><small>${t('total')}</small><b>${money(c.tot)}</b></div><div class="kpi pos"><small>${t('paidSoFar')}</small><b>${money(c.paid)}</b></div><div class="kpi"><small>${t('remaining')}</small><b>${money(c.bal)}</b></div><div class="kpi"><small>${t('materials')}</small><b>${c.mb} / ${b.materials.length}</b></div></div>
-  <div class="cols"><div class="card"><h2>${t('next')}</h2>${nx ? `<p class="sub">${esc(nx.title)}${nx.due_date ? ' · ' + fdate(nx.due_date) : ''}</p>` : `<p class="sub">${t('st_done')}</p>`}<div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.sd} / ${b.steps.length} ${t('steps').toLowerCase()}</small></div>
-  <div class="card"><h2>${t('updates')}</h2>${u ? `<div class="upd"><small>${fdate(u.created_at)}</small><p>${esc(u.body)}</p></div>` : `<p class="sub">${t('none')}</p>`}</div></div>${contactCard()}`;
+  const prev = SEEN[b.project.id], since = prev ? prev.at : Date.now(), ts = S.cn.ts;
+  const fresh = S.cn.feed(b, contact).filter(e => e.at > since), F = S.cn.feed(b, contact);
+  const newsBar = fresh.length ? `<button class="card newsbar" data-story>${S.cn.ico('photos')}<span><b>${fresh.length === 1 ? t('cnNews1') : t('cnNews').replace('{n}', fresh.length)}</b></span><span class="nb-go">${t('cnSee')} ›</span></button>` : '';
+  const prog = `<div class="card prog"><h2>${t('cnProgT')}</h2><div class="prog-row"><b class="prog-pct">${c.pct}%</b><div class="prog-main"><div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${t('cnStepsDone').replace('{a}', c.sd).replace('{b}', b.steps.length)}</small></div></div>
+    ${nx ? `<p class="prog-now"><small>${t('cnStepNow')}</small><b>${esc(nx.title)}</b></p>` : b.steps.length ? `<p class="prog-now"><b>${t('cnDoneAll')}</b></p>` : ''}<div class="acts"><button class="btn2" data-tab="updates">${t('cnHistory')}</button></div></div>`;
+  const allPh = b.updates.flatMap(x => (x.photos || []).map(p => ({ p, at: ts(x.created_at) })));
+  const phCard = `<div class="card phc"><div class="hd2"><h2>${t('cnPhotosCard')}</h2>${allPh.length > 6 ? `<button class="linkbtn" data-tab="updates">${t('cnSeeAll').replace('{n}', allPh.length)}</button>` : ''}</div>
+    ${allPh.length ? `<div class="phgrid">${allPh.slice(0, 6).map(x => { const u = API.photoUrl(x.p); return `<button class="ph" data-photo="${esc(u)}" aria-label="${t('open')}"><img src="${esc(u)}" alt="" loading="lazy">${x.at > since ? `<span class="newpill">${t('cnNew')}</span>` : ''}</button>`; }).join('')}</div>` : `<p class="sub">${t('cnNoPhotos')}</p>`}</div>`;
+  let acc = 0, nextPay = null; for (const m of (b.milestones || []).slice().sort((x, y) => x.sort - y.sort)) { acc += +m.amount || 0; if (acc > c.paid + 0.5) { nextPay = m; break; } }
+  const due = nextPay ? msDue(nextPay.id) : 0, canPay = nextPay && b.pay && b.pay.on && due >= 1 && !procFor(nextPay.id) && !acts.some(x => x.k === 'pay');
+  const pc = c.tot ? Math.min(100, Math.round(c.paid / c.tot * 100)) : 0;
+  const payCard = c.tot ? `<div class="card payc"><h2>${t('cnPayCard')}</h2><p class="payc-l">${t('cnPaidOf').replace('{a}', `<b class="pos">${money(c.paid)}</b>`).replace('{b}', `<b>${money(c.tot)}</b>`)}</p><div class="bar"><i style="width:${pc}%;background:var(--ok)"></i></div>
+    ${nextPay && due >= 1 ? `<div class="payc-next"><span><small>${t('cnNextPay')}</small><b>${money(due)}</b><em>${esc(nextPay.label)}</em></span>${canPay ? `<button class="primary" data-paynow="${nextPay.id}">${t('payBtn').replace('{a}', money(due))}</button>` : ''}</div>` : c.bal < 1 ? `<p class="payc-next"><b class="pos">✓ ${t('cnAllPaid')}</b></p>` : ''}
+    <div class="acts"><button class="btn2" data-tab="pays">${t('cnSeePays')}</button></div></div>` : '';
+  const feedCard = `<div class="card feedc"><div class="hd2"><h2>${t('cnFeedT')}</h2>${F.length > 4 ? `<button class="linkbtn" data-tab="updates">${t('cnFeedAll')}</button>` : ''}</div>
+    ${F.length ? `<ul class="evl">${F.slice(0, 4).map(e => `<li><button data-evtab="${S.cn.evTab(e)}">${S.cn.ico(e.k)}<span><b>${esc(S.cn.evTitle(e))}</b>${S.cn.evSub(e) ? `<small class="clamp1">${esc(S.cn.evSub(e))}</small>` : ''}</span><span class="ev-when">${e.at > since ? `<span class="newpill">${t('cnNew')}</span>` : ''}<small>${esc(S.cn.ago(e.at))}</small></span></button></li>`).join('')}</ul>` : `<p class="sub">${t('cnNone')}</p>`}</div>`;
+  const about = b.project.details ? `<div class="card about"><h2>${t('aboutProject')}</h2>${b.project.details.length > 220 ? `<details class="more"><summary><p class="clamp">${esc(b.project.details)}</p><span class="moreBtn"><span class="m1">${t('seeMore')}</span><span class="m2">${t('seeLess')}</span></span></summary></details>` : `<p style="white-space:pre-wrap;margin:6px 0 0">${esc(b.project.details)}</p>`}</div>` : '';
+  return `${acts.length ? needCard : ''}${newsBar}${prog}${phCard}${payCard}${feedCard}${S.cn.pushCard(b)}${inCard}${rv}${about}${contactCard()}`;
 }
 function contactCard(onHub) { const k = contact; return `<div class="card"><h2>${t('contact')}</h2><div class="contact">${k.name ? `<b>${esc(k.name)}</b>` : ''}${k.phone ? `<a href="tel:+1${esc(k.phone.replace(/\D/g, '').slice(-10))}">${t('call')} · ${esc(k.phone)}</a>` : ''}${k.whatsapp || k.phone ? `<a href="https://wa.me/1${esc((k.whatsapp || k.phone).replace(/\D/g, '').slice(-10))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${k.email ? `<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ''}${onHub ? '' : `<button class="btn2" data-tab="messages">${t('messages')}</button>`}</div></div>`; }
 function estimate(c) {
@@ -140,7 +154,7 @@ function steps() {
   <div class="card"><h2>${t('next')}</h2><p class="sub">${n.length}</p><ol class="tl todo">${n.map((s, i) => li(s, i + 1)).join('') || `<p class="sub">${t('none')}</p>`}</ol></div></div>`;
 }
 function docs() { return S.docPathHtml(b, { client: true, act: x => x.doc && x.doc.snapshot && x.doc.snapshot.ds ? S.dsTrack(x.doc, { client: true }) + (x.state === 'done' && x.doc.file ? `<a class="btn2 dp-btn" href="${esc(API.docUrl(x.doc.file))}" target="_blank" rel="noopener">${t('dlSigned')}</a>` : '') : x.state === 'wait' && x.doc && x.doc.snapshot && x.doc.snapshot.via === 'docusign' ? `<p class="dp-ds">${t('pDocuSign')}</p>` : x.state === 'wait' && x.doc && !x.doc.file && x.doc.snapshot && x.doc.snapshot.items && signFor !== 'doc:' + x.doc.id ? `<button class="primary dp-btn" data-signdoc="${x.doc.id}">${t('signT')}</button>` : x.state === 'done' && x.doc && x.doc.file ? `<a class="btn2 dp-btn" href="${esc(API.docUrl(x.doc.file))}" target="_blank" rel="noopener">${t('dlSigned')}</a>` : '' }) + (b.documents.length ? `<div class="card"><h2>${t('docs')}</h2><p class="sub">${t('docsClient')}</p>${b.documents.map(x => `<div class="co"><div class="top2"><b>${t('doc_' + x.kind)}${x.file ? ' ✓' : ''}</b><b class="amt">${money(x.total)}</b></div><small class="sub">${fdate(x.created_at)} · ${t('ds_' + x.status)}${x.signed_by ? ' · ' + esc(x.signed_by) : ''}</small><div class="acts">${x.file ? `<a class="primary" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(API.docUrl(x.file))}" target="_blank" rel="noopener">${t('dlSigned')}</a>` : ''}${x.snapshot && x.snapshot.items ? `<button class="btn2" data-dl="${x.id}">${x.file ? t('dlOriginal') : t('download')}</button>` : ''}${x.status === 'sent' && !x.file && x.snapshot && x.snapshot.items && x.snapshot.via !== 'docusign' && signFor !== 'doc:' + x.id ? `<button class="primary" data-signdoc="${x.id}">${t('signT')}</button>` : ''}</div>${signForm('doc', x.id, true)}${signedLine(x)}</div>`).join('')}</div>` : ''); }
-function updates() { return `<div class="card"><h2>${t('updates')}</h2><p class="sub">${t('updSub')}</p>${b.updates.map(u => `<div class="upd" style="margin-bottom:22px"><small>${fdate(u.created_at)}</small>${u.body ? `<p>${esc(u.body)}</p>` : ''}</div>`).join('') || `<p class="sub">${t('none')}</p>`}</div>`; }
+function updates(c) { return S.cn.history(b, c, contact, SEEN[b.project.id]); }
 function messages() {
   const who = contact.name || 'Sonec';
   return `<div class="card"><h2>${t('messages')}</h2><p class="sub">${t('msgSub')}</p><div class="chat" id="chat">${b.comments.map(m => `<div class="bub ${m.author === 'client' ? 'me' : ''}"><small>${esc(m.author === 'client' ? (m.name || t('you')) : (m.name || who))} · ${fdate(m.created_at)}</small><p>${esc(m.body)}</p></div>`).join('')}</div>
@@ -163,14 +177,37 @@ async function load() {
     if (sib && sib.length > 1) { const i = sib.findIndex(x => x.tok === curTok); if (i >= 0) sib[i] = { tok: curTok, d }; }
     contact = d.contact || {}; b = { project: d.project, items: d.items, materials: d.materials, steps: d.steps, updates: d.updates, payments: d.payments, milestones: d.milestones, change_orders: d.change_orders, comments: d.comments, documents: d.documents || [], pay: d.pay || { on: false, processing: [] } };
     state = 'ok';
+    const pid = b.project.id;
+    if (!(pid in SEEN)) { SEEN[pid] = S.cn.lastSeen(b); S.cn.markSeen(b, S.calc(b).pct); }
   } catch (e) { console.error(e); if (API.logError) API.logError(e.message || e, e.stack || ''); if (state !== 'ok') state = 'error'; }
   render();
+  if (state === 'ok' && !(hub && sib && sib.length > 1) && tab === 'overview' && !STORIED[b.project.id]) {
+    STORIED[b.project.id] = 1;
+    const L = S.cn.slides(b, S.calc(b), SEEN[b.project.id], contact, NEED);
+    if (L.length) { const when = () => document.getElementById('splash') ? setTimeout(when, 300) : setTimeout(() => { if (!hub && tab === 'overview' && !document.getElementById('splash')) S.cn.story(L, storyAct); }, 500); setTimeout(when, 300); }
+  }
+}
+function storyAct(a) {
+  if (!a || a.close) return;
+  if (a.need && a.need.go) { tab = a.need.go.tab; if (a.need.go.act === 'pay') payFor = a.need.go.id; }
+  else if (a.tab) tab = a.tab;
+  render(); $('.tabs')?.scrollIntoView({ block: 'start' });
 }
 
 app.addEventListener('click', async e => {
   const x = e.target.closest('button'); if (!x || (x.type === 'submit' && x.form)) return; const d = x.dataset;
   if (d.lang) { S.setLang(d.lang); render(); }
   else if (d.payms) { payFor = d.payms; render(); }
+  else if ('story' in d) { S.cn.story(S.cn.slides(b, S.calc(b), SEEN[b.project.id], contact, NEED), storyAct); }
+  else if (d.paynow) { S.vt(() => { tab = 'pays'; payFor = d.paynow; render(); }); $('.tabs')?.scrollIntoView({ block: 'start' }); }
+  else if (d.evtab) { S.vt(() => { tab = d.evtab; render(); }); $('.tabs')?.scrollIntoView({ block: 'start' }); }
+  else if (d.push === 'ios') S.installSheet('client', true);
+  else if (d.push) {
+    x.disabled = true;
+    try { if (d.push === 'on') { await S.cn.pushOn(curTok, b); S.toast(t('pushOk')); } else await S.cn.pushOff(curTok, b); }
+    catch (er) { console.error(er); S.toast(t('pushNo')); }
+    render();
+  }
   else if ('paycancel' in d) { payFor = null; render(); }
   else if (d.paywith) {
     if (paying) return; paying = true; render();
