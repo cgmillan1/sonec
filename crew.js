@@ -21,6 +21,7 @@ es: {
   pending: 'Días sin enviar', sendDay: 'Enviar', myHours: 'Mis horas', thisWeek: 'Esta semana', lastWeek: 'Semana pasada', total: 'Total', notSent: 'sin enviar',
   invalid: 'Este link ya no funciona. Pídele a Victor uno nuevo.', offline: 'Sin conexión. Se volverá a intentar solo.', err: 'Algo falló. Inténtalo otra vez.', tooMany: 'Demasiados intentos. Espera unos minutos.', badTime: 'Esa hora no es válida.', notAllowed: 'Eso ya no se puede cambiar.',
   phT: 'Fotos', phMax: 'Hasta 8 fotos por día. Se guardan con la hora y el lugar.', phTake: 'Tomar foto', phPick: 'Elegir de la galería', phFor: 'Para la obra', noteBtn: 'Nota para Victor', noteT: 'Nota para Victor', noteHelp: 'Escribe lo que Victor debe saber: si te quedaste más tiempo, si faltó material o si hay un problema.', notePh: 'Ej. Me quedé hasta las 6:30 para terminar el tape.', noteQuick: ['Me quedé más tiempo', 'Faltó material', 'Llegué más tarde', 'Hay un problema en la obra'], noteSend: 'Mandar nota', noteSent: 'Nota enviada a Victor', noteEmpty: 'Escribe la nota primero.', notesToday: 'Tus notas de hoy', noteAt: 'a las {t}', badText: 'La nota está vacía o es muy larga.',
+  myJob: 'Tu obra', myJobs: 'Tus obras', hereNow: 'Estás aquí', countingHere: 'Contando tiempo aquí', away2: 'A {d} de aquí', noLoc: 'Activa tu ubicación para ver qué tan lejos estás', noSitePin: 'Todavía sin ubicación: Victor tiene que ponerla para que se cuente tu tiempo.', go: 'Cómo llegar', zoneNote: 'Tu tiempo cuenta dentro del círculo ({r} m alrededor de la obra).', youAre: 'Tú',
   help: 'Ayuda', gT: 'Así funciona tu link', gSub: 'Es el mismo link todos los días. Son 4 pasos:', g1: 'Llega a la obra y abre este link. Déjalo abierto mientras trabajas.', g2: 'El tiempo empieza solo cuando estás en la obra y para solo cuando te vas. Si tarda, toca "Llegué a la obra".', g3: 'Toma fotos de tu trabajo y marca los pasos que termines.', g4: 'Al terminar el día toca "Enviar mi día". Victor ve tus horas.', gLoc: 'Cuando el celular pregunte, toca "Permitir" la ubicación. Sin eso no se cuenta tu tiempo.', gSave: 'Guarda este link en tu pantalla de inicio para abrirlo rápido.', gGo: 'Empezar', gOk: 'Entendido',
   dayNames: ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], privacy: 'Privacidad', terms: 'Términos', locNote: 'Tu ubicación solo se usa mientras esta página está abierta, para contar tus horas en la obra. Victor la ve.'
 },
@@ -42,6 +43,7 @@ en: {
   pending: 'Days not sent', sendDay: 'Send', myHours: 'My hours', thisWeek: 'This week', lastWeek: 'Last week', total: 'Total', notSent: 'not sent',
   invalid: "This link doesn't work anymore. Ask Victor for a new one.", offline: "You're offline. It will try again by itself.", err: 'Something went wrong. Try again.', tooMany: 'Too many tries. Wait a few minutes.', badTime: "That time isn't valid.", notAllowed: "That can't be changed anymore.",
   phT: 'Photos', phMax: 'Up to 8 photos a day. They are saved with the time and place.', phTake: 'Take photo', phPick: 'Choose from gallery', phFor: 'For the job', noteBtn: 'Note for Victor', noteT: 'Note for Victor', noteHelp: 'Write what Victor should know: if you stayed longer, if material was missing or if there is a problem.', notePh: 'E.g. I stayed until 6:30 to finish the tape.', noteQuick: ['I stayed longer', 'Material was missing', 'I arrived later', 'There is a problem at the job'], noteSend: 'Send note', noteSent: 'Note sent to Victor', noteEmpty: 'Write the note first.', notesToday: 'Your notes today', noteAt: 'at {t}', badText: 'The note is empty or too long.',
+  myJob: 'Your job', myJobs: 'Your jobs', hereNow: "You're here", countingHere: 'Counting time here', away2: '{d} from here', noLoc: 'Turn on your location to see how far you are', noSitePin: "No location yet: Victor has to set it so your time counts.", go: 'Directions', zoneNote: 'Your time counts inside the circle ({r} m around the job).', youAre: 'You',
   help: 'Help', gT: 'How your link works', gSub: "It's the same link every day. Just 4 steps:", g1: 'Get to the job and open this link. Keep it open while you work.', g2: 'Time starts by itself when you are at the job and stops when you leave. If it takes long, tap "I arrived at the job".', g3: 'Take photos of your work and check off the steps you finish.', g4: 'At the end of the day tap "Send my day". Victor sees your hours.', gLoc: 'When the phone asks, tap "Allow" for location. Without it your time is not counted.', gSave: 'Save this link to your Home Screen to open it fast.', gGo: 'Start', gOk: 'Got it',
   dayNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], privacy: 'Privacy', terms: 'Terms', locNote: 'Your location is only used while this page is open, to count your hours at the job. Victor sees it.'
 }};
@@ -171,6 +173,7 @@ const IC = {
   cam: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
   list: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M5 20h15"/></svg>',
   note: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+  nav: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
   send: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-6z"/></svg>'
 };
 const chk = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="ck" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -184,6 +187,57 @@ function curJob() {
 }
 const segRow = e => { const j = job(e.project_id); const tag = e.how === 'material' ? t('mat') : e.fixed ? t('fixed') : e.claimed ? t('claimedTag') : e.cut ? t('cutTag') : '';
   return `<li><span class="dot ${tag ? 'wa' : 'ok'}"></span><span class="grow">${esc(short(j ? j.title : ''))}<br><span class="mute">${tm(e.in_at)} ${t('to')} ${e.out_at ? tm(e.out_at) : t('open')}${e.note ? ' · ' + esc(e.note) : ''}</span></span>${tag ? `<span class="pill wa">${esc(tag)}</span>` : ''}<span class="num">${hm(hrs(e))}</span></li>`; };
+
+/* ---------- assigned jobs: address, distance, directions, and a small map of the time zone ---------- */
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function navLinks(j) {
+  const dest = j.lat != null ? `${j.lat},${j.lng}` : encodeURIComponent(j.address || '');
+  const g = `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
+  const a = `https://maps.apple.com/?daddr=${dest}`;
+  const w = j.lat != null ? `https://waze.com/ul?ll=${dest}&navigate=yes` : `https://waze.com/ul?q=${dest}&navigate=yes`;
+  return `<div class="navbtns"><a class="btn" href="${esc(isIOS ? a : g)}" target="_blank" rel="noopener">${IC.nav}${t('go')}</a><a class="btn sec" href="${esc(isIOS ? g : a)}" target="_blank" rel="noopener">${isIOS ? 'Google Maps' : 'Apple Maps'}</a><a class="btn sec" href="${esc(w)}" target="_blank" rel="noopener">Waze</a></div>`;
+}
+function jobOrder() {
+  const o = openE(); const list = D.jobs.slice();
+  return list.sort((a, b) => (o && a.id === o.project_id ? -1 : 0) - (o && b.id === o.project_id ? -1 : 0) || (lastPos && a.lat != null && b.lat != null ? dist(a, lastPos) - dist(b, lastPos) : 0));
+}
+function jobCards(o) {
+  if (!D.jobs.length) return '';
+  const js = jobOrder();
+  return `<section class="card jobs" aria-label="${esc(js.length > 1 ? t('myJobs') : t('myJob'))}"><h3>${js.length > 1 ? t('myJobs') : t('myJob')}</h3>${js.map((j, i) => {
+    const here = inside(j, lastPos), counting = o && o.project_id === j.id, d = j.lat != null && lastPos ? dist(j, lastPos) : null;
+    const st = j.lat == null ? `<span class="pill wa">${t('noSitePin')}</span>` : counting ? `<span class="pill ok">${t('countingHere')}</span>` : here ? `<span class="pill ok">${t('hereNow')}</span>` : d != null ? `<span class="pill">${esc(t('away2', { d: fmtD(d) }))}</span>` : `<span class="mute small">${t('noLoc')}</span>`;
+    return `<div class="jobc${i ? ' more' : ''}"><div class="jobh"><span class="jpin" aria-hidden="true">${IC.pin}</span><span class="grow"><b>${esc(short(j.title))}</b><br><span class="addr">${esc(j.address || '')}</span></span></div>
+      <div class="jst">${st}</div>
+      ${i === 0 && j.lat != null ? `<div id="jobmap-slot" class="jmap" role="img" aria-label="${esc(t('zoneNote', { r: j.radius }))}"></div><p class="mute small">${esc(t('zoneNote', { r: j.radius }))}</p>` : ''}
+      ${navLinks(j)}</div>`; }).join('')}</section>`;
+}
+let jmap = null, jmapEl = null, jmapFor = null, meMark = null;
+function mountMap() {
+  const slot = document.getElementById('jobmap-slot'); if (!slot || !window.L) return;
+  const j = jobOrder()[0]; if (!j || j.lat == null) return;
+  if (!jmapEl) { jmapEl = document.createElement('div'); jmapEl.className = 'jmap-in'; }
+  slot.appendChild(jmapEl);
+  if (!jmap) {
+    jmap = L.map(jmapEl, { zoomControl: false, attributionControl: true, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, touchZoom: false, keyboard: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(jmap);
+  }
+  if (jmapFor !== j.id) {
+    jmap.eachLayer(l => { if (!(l instanceof L.TileLayer)) jmap.removeLayer(l); }); meMark = null;
+    L.circle([j.lat, j.lng], { radius: j.radius, color: '#a24c1c', weight: 2, fillColor: '#ec9259', fillOpacity: .15 }).addTo(jmap);
+    L.marker([j.lat, j.lng], { icon: L.divIcon({ className: 'jpinm', html: '<span></span>', iconSize: [22, 22] }), title: j.title }).addTo(jmap);
+    jmapFor = j.id;
+  }
+  if (lastPos) {
+    if (!meMark) meMark = L.marker([lastPos.lat, lastPos.lng], { icon: L.divIcon({ className: 'mem', html: `<span></span><b>${esc(t('youAre'))}</b>`, iconSize: [18, 18] }), title: t('youAre') }).addTo(jmap);
+    else meMark.setLatLng([lastPos.lat, lastPos.lng]);
+  }
+  setTimeout(() => {
+    jmap.invalidateSize();
+    const pts = [[j.lat, j.lng]]; if (lastPos && dist(j, lastPos) < 30000) pts.push([lastPos.lat, lastPos.lng]);
+    if (pts.length > 1) jmap.fitBounds(pts, { padding: [36, 36], maxZoom: 17 }); else jmap.setView([j.lat, j.lng], 16);
+  }, 0);
+}
 
 function render() {
   if (!D) return;
@@ -211,6 +265,7 @@ function render() {
         <p class="locline ${d == null ? '' : okHere ? 'ok' : 'wa'}">${IC.pin}<span>${gps === 'wait' ? t('checking') : d == null ? t('locNone') : okHere ? t('locOk', { d: fmtD(d) }) : t('locFar', { d: fmtD(d) })}</span></p>
       </div>
     </section>
+    ${jobCards(o)}
     ${cut ? `<button class="note wa cutb" data-act="claim" data-id="${cut.id}">${esc(t('cutT', { t: tm(cut.out_at) }))}<br><b>${t('cutFix')}</b></button>` : ''}
     ${!o && D.jobs.length ? `<button class="btn arrive glow" data-act="arrive">${IC.pin}${t('arriveBtn')}</button>` : ''}
     <div class="tiles">
@@ -227,6 +282,7 @@ function render() {
     <p class="mute" style="text-align:center"><a href="privacidad.html">${t('privacy')}</a> · <a href="terminos.html">${t('terms')}</a></p>
   </main>
   ${es.length ? `<div class="dock"><div>${o ? `<p class="dockmsg">${t('sendWait')}</p>` : sent && !changedSince ? `<p class="dockmsg ok">${t('sent')} · ${tm(sent)}</p>` : `<button class="btn glow" data-act="send" data-day="${tk}">${IC.send}${sent ? t('resend') : t('send')}</button>`}</div></div>` : ''}`;
+  mountMap();
   if (sheet) openSheet(sheet, true);
 }
 

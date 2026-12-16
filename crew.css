@@ -163,3 +163,17 @@ details[open].card>summary::after{transform:rotate(-135deg)}
 .sheet textarea{width:100%;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);resize:vertical}
 .sheet select{margin-bottom:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Tu obra: address, distance, directions and the time zone map */
+.jobs h3{margin:0 0 8px}
+.jobc+.jobc{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.jobh{display:flex;gap:10px;align-items:flex-start}
+.jpin{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:light-dark(#fbe9dc,#2a1a10);color:var(--cu2);flex:none}
+.jobh b{font-size:17px}.addr{color:var(--mute);font-size:15px}
+.jst{margin:8px 0}.small{font-size:13px}
+.jmap{height:190px;border-radius:12px;overflow:hidden;margin:6px 0 4px;background:var(--line);position:relative;z-index:0}
+.jmap-in{width:100%;height:100%}
+.jpinm span{display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#a24c1c;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.mem{overflow:visible}.mem span{display:block;width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 6px rgba(37,99,235,.25)}
+.mem b{position:absolute;left:22px;top:-2px;background:#fff;color:#111;font-size:12px;padding:1px 6px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.navbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.navbtns .btn:first-child{grid-column:1/-1}
+.navbtns .btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:15px;padding:0 8px;min-height:46px;white-space:nowrap}
